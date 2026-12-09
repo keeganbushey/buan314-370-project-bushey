@@ -79,7 +79,8 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | Claim | Support |
 |---|---|
 | File names, sizes, SHA-256 checksums, rows and columns | [P] Download record below, written by `scripts/01_download_data.R`. |
-| The public file should have 21,800 rows for 4,360 families. | [L] "there are 21,800 records in the public data set for 4,360 families." The script's count is in the Download record. |
+| The public file should have 21,800 rows for 4,360 families. | [L] "there are 21,800 records in the public data set for 4,360 families." On every run, the script compares its own count with this figure and writes the result in the Download record. |
+| The publisher states no column count, so the column count cannot be matched. | [P] No number of columns or variables for the Summary Extract was found on [L] or in [DICT] (checked 2026-12-09). The column count in the Download record is as counted by `scripts/01_download_data.R`. |
 
 ## 7. What it covers
 
@@ -135,7 +136,7 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 ## Download record
 
 *Written automatically by `scripts/01_download_data.R`; do not edit by hand.*
-*Last run: 2026-12-09 13:53:35 PST.*
+*Last run: 2026-12-09 13:57:40 PST.*
 
 | File (in data/raw/) | Address | Obtained (date and time) | Size (bytes) | SHA-256 checksum |
 |---|---|---|---|---|
@@ -144,6 +145,11 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | `bulletin.macro.txt` | https://www.federalreserve.gov/econres/files/bulletin.macro.txt | 2026-12-09 13:42:27 PST (file timestamp) | 168,270 | `c94aa215f1293d84c3c99452dcc587659df1145fa37791fe42fb5931404173e0` |
 
 **Data file `SCFP2025.csv`:** 21,800 rows and 362 columns. Each family appears in five rows (five imputations), so the rows represent 4,360 families.
+
+| Count | This file | Publisher's statement | Result |
+|---|---|---|---|
+| Rows | 21,800 | 21,800 (landing page: "there are 21,800 records in the public data set for 4,360 families.") | Matches |
+| Columns | 362 | None stated | Cannot be compared; recorded as counted by this script (see File facts above) |
 
 To check the raw files are untouched, run `shasum -a 256 data/raw/*` and compare with the table above.
 <!-- <<< download record <<< -->

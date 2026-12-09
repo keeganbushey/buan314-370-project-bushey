@@ -153,6 +153,16 @@ n_rows <- nrow(scf)
 n_cols <- ncol(scf)
 message("SCFP2025.csv: ", n_rows, " rows, ", n_cols, " columns.")
 
+# Compare with the row count the publisher states on the landing page:
+# "there are 21,800 records in the public data set for 4,360 families."
+# The publisher states no column count, so columns cannot be compared.
+publisher_rows <- 21800
+rows_match <- n_rows == publisher_rows
+if (!rows_match) {
+  warning("SCFP2025.csv has ", n_rows, " rows but the publisher states ",
+          publisher_rows, ". The difference is noted in the provenance record.")
+}
+
 # --- 5. Write the download record into data_provenance.md --------------------
 fmt_n <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 address <- ifelse(is.na(files$url), "unzipped from `scfp2025excel.zip`", files$url)
@@ -173,6 +183,19 @@ block <- c(
          fmt_n(n_cols), " columns. Each family appears in five rows ",
          "(five imputations), so the rows represent ", fmt_n(n_rows / 5),
          " families."),
+  "",
+  "| Count | This file | Publisher's statement | Result |",
+  "|---|---|---|---|",
+  paste0("| Rows | ", fmt_n(n_rows), " | ", fmt_n(publisher_rows),
+         " (landing page: \"there are 21,800 records in the public data set for 4,360 families.\") | ",
+         if (rows_match) "Matches" else paste0(
+           "**Does not match**: the file has ", fmt_n(abs(n_rows - publisher_rows)),
+           if (n_rows > publisher_rows) " more" else " fewer",
+           " rows than stated. Check whether the publisher has released a ",
+           "new version before using the data."),
+         " |"),
+  paste0("| Columns | ", fmt_n(n_cols), " | None stated | Cannot be compared; ",
+         "recorded as counted by this script (see File facts above) |"),
   "",
   "To check the raw files are untouched, run `shasum -a 256 data/raw/*` and compare with the table above.",
   end_mk
