@@ -25,6 +25,9 @@
 # --- Scratch folder for quick trials -----------------------------------------
 scratch/
 
+# --- Temporary download holding folder (scripts/01_download_data.R) --------
+data/downloading/
+
 # --- Operating-system clutter ------------------------------------------------
 .DS_Store
 ._*

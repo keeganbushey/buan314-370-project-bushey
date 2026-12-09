@@ -14,7 +14,7 @@ if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
 }
 
 # --- 2. Packages the project needs (add new ones here) -----------------------
-packages <- c("tidyverse", "janitor", "knitr")
+packages <- c("tidyverse", "janitor", "knitr", "openssl")
 
 missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing) > 0) {

@@ -20,6 +20,10 @@ Read this file at the start of every session and follow it.
 
 ## Reproducibility (non-negotiable)
 - **Never edit, overwrite, rename or delete anything in `data/raw/`.** Raw files stay exactly as downloaded. All changes happen in code.
+- Downloads (set by the owner, 2026-12-09):
+  - If a raw file is already present with the recorded checksum, do not download it again.
+  - If a download cannot be scripted (click-through, sign-in), stop and tell the owner exactly what to click. After the owner places the file in `data/raw/`, record those manual steps in `documentation/data_provenance.md`.
+  - No passwords, keys or tokens in any script.
 - Every number, table and figure must come from a script. No hand-edited outputs, no copy-pasting values from the console.
 - Scripts live in `scripts/`, are numbered (`01_`, `02_`, …) and run in order via `scripts/00_run_all.R`. When you add a script, add it to the master script's list.
 - Run `Rscript scripts/00_run_all.R` from the project root after any change and confirm it finishes without errors before saying the work is done.
