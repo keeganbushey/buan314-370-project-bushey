@@ -1,0 +1,23 @@
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS Golden Gate 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US/en_US/en_US/C/en_US/en_US
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] lubridate_1.9.5  xfun_0.60        tidyselect_1.2.1 magrittr_2.0.5  
+ [5] glue_1.8.1       stringr_1.6.0    knitr_1.51       timechange_0.4.0
+ [9] generics_0.1.4   lifecycle_1.0.5  cli_3.6.6        snakecase_0.11.1
+[13] compiler_4.6.1   tools_4.6.1      janitor_2.2.1    evaluate_1.0.5  
+[17] otel_0.2.0       rlang_1.3.0      stringi_1.8.9    tidyverse_2.0.0 

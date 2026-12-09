@@ -1,0 +1,63 @@
+# =============================================================================
+# Files Git should never track for this project
+# =============================================================================
+
+# --- Temporary files (R, editors, Office, LaTeX) -----------------------------
+.Rhistory
+.RData
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# --- Scratch folder for quick trials -----------------------------------------
+scratch/
+
+# --- Operating-system clutter ------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Passwords, keys and credentials -----------------------------------------
+.env
+.env.*
+.Renviron
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*secret*
+*secrets*
+*credential*
+*credentials*
+*password*
+*passwords*
+*token*
+*apikey*
+*api_key*
+
+# --- Files over 50 MB --------------------------------------------------------
+# Git cannot filter by size, so scripts/00_run_all.R scans the project on every
+# run and lists any file over 50 MB between the two marker lines below.
+# Do not edit between the markers by hand.
+# >>> large files (auto-generated) >>>
+# <<< large files (auto-generated) <<<
