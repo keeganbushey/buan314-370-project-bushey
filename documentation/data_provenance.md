@@ -6,7 +6,7 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 - `SCFP2025.csv`: the data. It is the zip's only file, unzipped unchanged.
 - `bulletin.macro.txt`: the data dictionary.
 
-**How to read this file.** Every claim is followed by the publisher's own words, in quotation marks, and a source code from the list below. Claims about what this project did, such as download times, are marked **[P]**; they are project records, not publisher statements. Anything the publisher's pages do not support is marked **UNVERIFIED** and left for the project owner to check. Nothing is filled in from general knowledge. Quotes were checked on 2026-12-09.
+**How to read this file.** Every claim is followed by the publisher's own words, in quotation marks, and a source code from the list below. Claims about what this project did, such as download times, are marked **[P]**; they are project records, not publisher statements. Where the publisher's pages are silent, the record says so and makes no claim; nothing is filled in from general knowledge. Quotes were checked on 2026-12-09.
 
 **Sources**
 
@@ -15,6 +15,9 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | [L] | Landing page: https://www.federalreserve.gov/econres/scfindex.htm |
 | [A] | About the SCF: https://www.federalreserve.gov/econres/aboutscf.htm |
 | [CB] | 2025 codebook: https://www.federalreserve.gov/econres/files/codebk2025.txt |
+| [CB22] | 2022 codebook: https://www.federalreserve.gov/econres/files/codebk2022.txt |
+| [OUT] | 2025 Questionnaire Outline (PDF): https://www.federalreserve.gov/econres/files/scfoutline.2025.pdf |
+| [ART] | The article the Citation box's DOI leads to: https://www.federalreserve.gov/publications/changes-in-us-family-finances-from-2022-to-2025.htm |
 | [DICT] | Data dictionary: `data/raw/bulletin.macro.txt` (https://www.federalreserve.gov/econres/files/bulletin.macro.txt) |
 | [RC] | Recent Changes: https://www.federalreserve.gov/econres/scf_recentchanges.htm |
 | [CH] | Changes for 2025 (PDF): https://www.federalreserve.gov/econres/files/2025_scf_changes.pdf |
@@ -48,9 +51,9 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | This release is the October 2026 final public version of the 2025 SCF. | [CB] "the final public version (October 2026 version) of the 2025 SCF data set" |
 | The Federal Reserve's summary report is dated October 9, 2026. | [L] "Changes in U.S. Family Finances from 2022 to 2025: Evidence from the Survey of Consumer Finances PDF October 9, 2026" |
 | The CSV extract was last updated 11/18/2026. | [L] Row "CSV", "CSV extract data (2 MB ZIP)", Last Updated "11/18/2026" |
-| The data dictionary was last updated on **conflicting dates**: 10/9/2026 or 11/18/2026. | [L] The row holding "SAS macro - Variable Definitions (TXT)" shows Last Updated "10/9/2026". However, [RC] under "November 18, 2026" lists "Summary Extract Files, SAS Macro File" with the note quoted in the next row. [P] The server reported the file as last modified 18 Nov 2026. **UNVERIFIED** which date is correct; the owner should decide how to record it. |
+| The landing page dates the data dictionary 10/9/2026, but the dictionary was revised on 11/18/2026; this project's copy is the revised one. | [L] The row holding "SAS macro - Variable Definitions (TXT)" shows Last Updated "10/9/2026". [RC] Under "November 18, 2026" the heading "Summary Extract Files, SAS Macro File" (the SAS macro file is the data dictionary). [P] The server reported the file as last modified 18 Nov 2026, and the project downloaded it on 2026-12-09, after the revision. The landing page's date appears not to have been updated; the project records the dictionary version as **11/18/2026**. |
 | A correction was made on November 18, 2026. | [RC] Under the date "November 18, 2026", the heading "Summary Extract Files, SAS Macro File" and the note "NHNFIN was being adjusted for inflation twice in the Summary Extract SAS macro program, and this has been corrected." |
-| NHNFIN is non-financial assets minus the value of the primary residence. | [DICT] "NHNFIN=NFIN-HOUSES;" and, above the HOUSES calculation, the comment "value of primary residence;" |
+| NHNFIN is non-financial assets minus the value of the primary residence. | [DICT] The comment "total nonfinancial assets excluding principal residences;" followed by "NHNFIN=NFIN-HOUSES;" |
 
 ## 4. License and citation
 
@@ -58,14 +61,15 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 |---|---|
 | The data are public domain and may be copied and shared without permission, citing the Board. | [D] "Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information." |
 | The publisher's citation fields | [L] Citation box: "URL https://www.federalreserve.gov/econres/scfindex.htm"; "DOI Identifier https://doi.org/10.17016/8799.1"; "Creator Board of Governors of the Federal Reserve Board"; "Name 2025 Survey of Consumer Finances"; "Publisher Board of Governors of the Federal Reserve System"; "Publication Year 2026" |
+| The DOI in the Citation box belongs to the Federal Reserve's report article, not to the data files. | [P] On 2026-12-09, https://doi.org/10.17016/8799.1 led to [ART], the Federal Reserve Bulletin article "Changes in U.S. Family Finances from 2022 to 2025" (October 2026). The DOI's registration record (Crossref) lists it as a journal article. No separate DOI for the data set was found. |
 | The survey team is credited as the Division of Research and Statistics, Microeconomic Surveys. | [L] The page's machine-readable data: "creditText":"Division of Research and Statistics, Microeconomic Surveys" |
 | The publisher gives no further citation guidance. | [P] No citation guidance was found on the [FAQ] page or elsewhere on [L] beyond the Citation box. |
 
-**Suggested citation.** Every element below is copied from the [L] Citation box:
+**Suggested citation.** The publisher gives the fields, not a formatted citation, so this project arranges them in APA style [P]. Every element is copied from the [L] Citation box. The data set is cited by its URL, because the DOI belongs to the article (see above):
 
-> Board of Governors of the Federal Reserve Board (2026). *2025 Survey of Consumer Finances*. Board of Governors of the Federal Reserve System. https://doi.org/10.17016/8799.1
+> Board of Governors of the Federal Reserve Board (2026). *2025 Survey of Consumer Finances* [Data set]. Board of Governors of the Federal Reserve System. https://www.federalreserve.gov/econres/scfindex.htm
 
-**UNVERIFIED:** the publisher lists the fields but does not give a formatted citation. The order used here (Creator (Year). Name. Publisher. DOI) is the project's arrangement, not the publisher's. The creator name ("…Federal Reserve Board") is kept exactly as listed, although the publisher's own name is "…Federal Reserve System".
+The creator name ("…Federal Reserve Board") is kept exactly as listed, although the publisher's own name is "…Federal Reserve System". When the report's findings are quoted, cite the article separately by its DOI, https://doi.org/10.17016/8799.1 [ART].
 
 ## 5. How obtained
 
@@ -93,7 +97,7 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | The weights represent 128.6 million households per implicate. | [CB] "the population defined by the weights for *each implicate* (see above) is 128.6 million households" |
 | The extract's weight `WGT` is the full weight divided by 5. | [DICT] A comment split over two lines, "divide weight by 5 so totals estimated on the 5 implicates" / "jointly are correct;", followed by "WGT=X42001/5;" |
 | Period: survey year 2025 | [L] "The 2025 Survey of Consumer Finances (SCF) is the most recent survey conducted." |
-| Interview dates (when in 2025 the fieldwork happened) | **UNVERIFIED.** No sentence giving the interview dates was found. |
+| Interview dates are not stated by the publisher, so this project claims only the survey year (2025, row above). | [P] No interview dates were found on [L] or [A], in [CB] or [OUT] (searched 2026-12-09). The record makes no claim about when in the year interviews took place. |
 | Income refers to calendar year 2024. | [DICT] The extract's `INCOME` is built from question X5729: "INCOME=MAX(0,X5729);". [CB] Question X5729 reads: "How much was the total income you (and your family living here) received in 2024 from all sources, before taxes and other deductions were made?" |
 | 2024 income is adjusted to survey-year dollars. | [DICT] "ADJINC: set=YES (default) to adjust lagged income to survey year dollars" |
 | All dollar amounts are in 2025 dollars. | [L] "all dollar variables inflation-adjusted to 2025 dollars." |
@@ -118,25 +122,21 @@ Data set: **2025 Survey of Consumer Finances (SCF), Summary Extract Public Data*
 | Many variables are highly skewed; means are sensitive to outliers, while medians compare better. | [CB] "many of the variables collected in the SCF are highly skewed in their distributions … estimates of characteristics of such variables may be distorted by outliers." "medians of financial characteristics estimated from the SCF should compare well with medians estimated from other surveys … However, estimates of means will often differ" |
 | Public-data results may differ from the Federal Reserve's published report. | [CB] "Results users may obtain from using this release of the 2025 SCF data may differ from those reported in this article for several reasons." (Reasons given: trimmed weights, privacy alterations and corrected errors.) |
 | Data describe the family, not individuals. | [CB] "it is not possible, in general, to make direct separate estimates of the financial characteristics of the individuals in the survey households unless one is prepared to make a number of fairly complex assumptions." |
-| Income is for 2024 (see section 7); assets and debts are measured as of the 2025 interview. | **UNVERIFIED** for the assets-and-debts part. No sentence was found stating the date to which assets and debts refer. |
+| Income is for 2024 (see section 7), while assets and debts are current values at the time of the interview, so the two refer to different dates. | [CB] The asset and debt questions ask about the present: "How much is in this account?" (X3506); "about what would it bring if it were sold today?" (X604); "How much is still owed on this loan?" (X1005). [OUT] Lists "Current value for owners" and "Amount still owed", against "last calendar year" for income. |
 | The 2025 questionnaire changed from 2022. | [CB] "The 2025 questionnaire had several changes from the 2022 version. A new hypothetical financial emergency option was added, where respondents could indicate that they would work more or get another job in times of financial stress. More education loan mop-up questions were added" "The previous set of questions asking about the impacts of the pandemic were removed and replaced with a new set of variables asking about the household's financial challenges in general." "The education loan section was reworked." |
 | Items listed in "Changes for 2025" | [CH] The document's section headings: "Economic Experiences"; "Home Insurance"; "Current Education Loan Questions"; "Past Student Loans"; "Spending"; "Dependency"; "Telework"; "Other Household Members Social Security and SSI Payments"; "Unexpected Payment"; "Type of Assistance Income"; "Financial Support Received"; "Expected Age"; "Health Insurance Payer (Only NPEU variable, X7799, added)". The caregiving and health questions are untitled items listed after "Economic Experiences". |
-| These items are new in 2025 and cannot be compared with earlier years. | **UNVERIFIED.** The document lists the questions but does not say in words that each one is new or has no earlier equivalent. |
+| The question numbers listed in "Changes for 2025" did not exist in 2022, so these items have no 2022 values under the same number. | [P] On 2026-12-09, all 91 question numbers that [CH] lists as new were searched for in [CB22]: X25001–X25018, X728, X9320–X9358, X9360–X9378, X7790, X7791, X7792, X7793, X7797, X7798, X7799, X6498, X4142, X4742, X7972, X7979, X7390 and X7391. None appears anywhere in [CB22]; all 91 appear in [CB]. (X6351–X6356, shown in [CH] beside X7799, are left out because [CH] says "Only NPEU variable, X7799, added".) As a control, questions asked in both years (X3506, X513, X805, X5729, X42001) were found in [CB22]. Whether an older question asked something similar under another number is not stated by the publisher. |
 | An extract variable has been recoded across years before. | [RC] "Changed recoding on summary variable EDUC. Those with professional and doctorate degrees are coded as "14" (the maximal unit) in the 1989-2013 data but were being coded as "15" in the 2016." |
 
-## Items left for the owner (UNVERIFIED)
+## Open items
 
-1. Which "last updated" date to record for the data dictionary: 10/9/2026 (landing page) or 11/18/2026 (Recent Changes and the server).
-2. The interview dates for the 2025 survey.
-3. The date to which assets and debts refer.
-4. Whether the items in "Changes for 2025" are new questions with no earlier equivalent.
-5. The order of fields in the suggested citation; the publisher gives the fields, not a format.
+None. Every field is supported by a publisher quote or by a project record [P]. Where the publisher is silent (interview dates, a column count), the record says so instead of making a claim.
 
 <!-- >>> download record (written by scripts/01_download_data.R) >>> -->
 ## Download record
 
 *Written automatically by `scripts/01_download_data.R`; do not edit by hand.*
-*Last run: 2026-12-09 13:57:40 PST.*
+*Last run: 2026-12-09 14:01:53 PST.*
 
 | File (in data/raw/) | Address | Obtained (date and time) | Size (bytes) | SHA-256 checksum |
 |---|---|---|---|---|
