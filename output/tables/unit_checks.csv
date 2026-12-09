@@ -1,0 +1,9 @@
+check,expected,found,passed
+"Rows in the file (publisher: 21,800)",21800,21800,TRUE
+"Families, i.e. distinct YY1 (publisher: 4,360)",4360,4360,TRUE
+Rows with a missing YY1 or Y1,0,0,TRUE
+Y1 values that appear more than once,0,0,TRUE
+Families that do not have exactly 5 rows,0,0,TRUE
+Rows whose last digit of Y1 is not 1 to 5,0,0,TRUE
+Rows where Y1 is not YY1 x 10 + last digit,0,0,TRUE
+Families missing one of the implicates 1-5,0,0,TRUE
