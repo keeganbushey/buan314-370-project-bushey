@@ -11,6 +11,12 @@ Read this file at the start of every session and follow it.
 - **Create nothing outside this project folder.** No files in temp folders, the home folder, or anywhere else. Quick trials go in `scratch/` inside this folder.
 - **Do not write analysis code until the owner says to start.** Setup, documentation and the master script are fine; no data loading, cleaning or analysis scripts yet.
 
+## Git and GitHub (set by the owner, 2026-12-09)
+- Repository: https://github.com/keeganbushey/buan314-370-project-bushey (public; GitHub Pages serves `docs/` at https://keeganbushey.github.io/buan314-370-project-bushey/).
+- **Before anything is created or changed on GitHub (push, repository, setting), say exactly what it will be and wait for the owner's yes.**
+- **Before every commit, list any file larger than 50 MB and leave it out of the commit.**
+- Explain each Git/GitHub step in one plain sentence.
+
 ## Reproducibility (non-negotiable)
 - **Never edit, overwrite, rename or delete anything in `data/raw/`.** Raw files stay exactly as downloaded. All changes happen in code.
 - Every number, table and figure must come from a script. No hand-edited outputs, no copy-pasting values from the console.

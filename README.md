@@ -13,7 +13,7 @@ A fully reproducible exploratory data analysis (EDA) in R. Every number, table a
 |---|---|
 | Static report (PDF) | [LINK TO PDF REPORT] |
 | Static report (Overleaf project) | [LINK TO OVERLEAF PROJECT] |
-| Interactive report (GitHub Pages) | [LINK TO GITHUB PAGES SITE] |
+| Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ |
 | Presentation slides | [LINK TO SLIDES] |
 | Video recording | [LINK TO VIDEO] |
 
