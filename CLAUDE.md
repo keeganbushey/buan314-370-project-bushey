@@ -16,6 +16,7 @@ Read this file at the start of every session and follow it.
 - **Before anything is created or changed on GitHub (push, repository, setting), say exactly what it will be and wait for the owner's yes.**
 - **Before every commit, list any file larger than 50 MB and leave it out of the commit.**
 - Explain each Git/GitHub step in one plain sentence.
+- **Show the commit message to the owner before committing, and wait for approval.** It must say what changed and why, in a sentence a classmate would understand.
 
 ## Reproducibility (non-negotiable)
 - **Never edit, overwrite, rename or delete anything in `data/raw/`.** Raw files stay exactly as downloaded. All changes happen in code.
