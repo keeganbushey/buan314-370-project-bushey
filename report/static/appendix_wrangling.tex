@@ -1,0 +1,13 @@
+% appendix_wrangling.tex -- written by scripts/16_report_assets.R from documentation/wrangling_log.md. Do not edit.
+{\scriptsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}rr}
+\toprule Step & What was done & Why & Rows before & Rows after \\ \midrule \endhead
+1 & Kept only version 1 of each family (rows where Y1 ends in 1); removed versions 2-5. & Owner's statements are about households; one row per household. The report must note that this uses one of the five imputed versions. & 21,800 & 4,360 \\
+2 & Kept the 15 project columns (YY1, Y1, WGT, RETQLIQ, HRETQLIQ, AGE, AGECL, INCOME, INCCAT, EDCL, OCCAT1, MARRIED, KIDS, HOUSECL, NETWORTH); left out the other 347. & Smaller file, easier to check. NETWORTH kept for reference. & 4,360 & 4,360 \\
+3 & Confirmed WILSH is not in the file (already left out by step 2); no further change. & WILSH is the letter "B" in every row: the dictionary's missing code for 2025. & 4,360 & 4,360 \\
+4 & Recoded 2 to 0 in MARRIED (1,647 values) and HOUSECL (1,438 values); 1 unchanged. Now 1 = married/living with partner, 0 = neither; 1 = owns home, 0 = does not. & Yes/no as 1/0 is needed for the correlation matrix and the regressions. & 4,360 & 4,360 \\
+5 & Replaced the codes in AGECL, EDCL and OCCAT1 with "code = label", using the dictionary's wording (e.g. "4 = Bachelors degree or higher"). & Readable categories; labels come from bulletin.macro.txt, not guessed (the script checks each label against the file). & 4,360 & 4,360 \\
+6 & Added RETQLIQ\_LOG1P = natural log of (1 + RETQLIQ). & Balances are extremely lopsided: in this file (version 1, unweighted) median \$21,000, mean \$687,505. For charts and the regression. & 4,360 & 4,360 \\
+7 & Not done: no extreme balances or incomes removed. & Rejected by the owner: they are real households, not errors; the survey intentionally samples wealthy families. Handled later with medians and log scales. & 4,360 & 4,360 \\
+8 & Not done: checked that the file has no missing values (0 found). & Not needed: the owner's decision, confirmed by this check. & 4,360 & 4,360 \\
+\bottomrule\end{longtable}}

@@ -1,0 +1,36 @@
+% appendix_codebook.tex -- written by scripts/16_report_assets.R from documentation/codebook.md. Do not edit.
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
+\toprule Variable & Label (Federal Reserve's words) & Type & Units & Values in the analysis file & Missing \\ \midrule \endhead
+YY1 & Owner's label: "random identification number for the family" (source: publisher's codebook, quoted in data\_provenance.md) & whole number & none (identifier) & 1 to 4,379 & 0.0\% (0 of 4,360) \\
+Y1 & Owner's label: "case ID number times 10, plus the number of the implicate" (source: publisher's codebook, quoted in data\_provenance.md) & whole number & none (identifier) & 11 to 43,791 & 0.0\% (0 of 4,360) \\
+WGT & "divide weight by 5 so totals estimated on the 5 implicates jointly are correct;" & decimal number & UNDOCUMENTED in the dictionary (households represented; see notes) & 3.489977 to 32,396.71 & 0.0\% (0 of 4,360) \\
+RETQLIQ & "total quasi-liquid: sum of IRAs, thrift accounts, and future pensions; this version includes currently received benefits;" & whole number & US dollars, 2025 dollars (not stated in the dictionary; publisher's landing page, see data\_provenance.md section 7) & 0 to 192,176,000 & 0.0\% (0 of 4,360) \\
+HRETQLIQ & "have quasi-liquid assets: 1=yes, 0=no;" & whole number & none (yes/no) & 0 (1,736); 1 (2,624) & 0.0\% (0 of 4,360) \\
+AGE & "age of the reference person" & whole number & years (UNDOCUMENTED: the dictionary says only "age") & 18 to 95 & 0.0\% (0 of 4,360) \\
+AGECL & "age of the reference person, and categorical variable: 1:<35, 2:35-44, 3:45-54, 4:55-64, 5:65-74, 6:>=75;" & text & none (category) & 1 = <35 (628); 2 = 35-44 (779); 3 = 45-54 (832); 4 = 55-64 (841); 5 = 65-74 (776); 6 = >=75 (504) & 0.0\% (0 of 4,360) \\
+INCOME & "HH income in previous calendar year;" & decimal number & US dollars, 2025 dollars (not stated in the dictionary; publisher's landing page, see data\_provenance.md section 7); refers to 2024 & 0 to 244,483,800 & 0.0\% (0 of 4,360) \\
+INCCAT & "compute net worth and income quantiles and merge with main dataset;" & whole number & none (category) & 1 (735); 2 (736); 3 (672); 4 (703); 5 (386); 6 (1,128) & 0.0\% (0 of 4,360) \\
+EDCL & "education of the reference person, and categorical variable: 1=no high school diploma/GED, 2=high school diploma or GED, 3=some college or Assoc. degree, 4=Bachelors degree or higher;" & text & none (category) & 1 = no high school diploma/GED (390); 2 = high school diploma or GED (885); 3 = some college or Assoc. degree (958); 4 = Bachelors degree or higher (2,127) & 0.0\% (0 of 4,360) \\
+OCCAT1 & "work status categories for reference person: 1=work for someone else, 2=self-employed/partnership, 3=retired/disabled + (student/homemaker/misc. not working and age 65 or older), 4=other groups not working (mainly those under 65 and out of the labor force);" & text & none (category) & 1 = work for someone else (2,160); 2 = self-employed/partnership (932); 3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older) (1,070); 4 = other groups not working (mainly those under 65 and out of the labor force) (198) & 0.0\% (0 of 4,360) \\
+MARRIED & "marital status of the reference person: 1=married/living with partner, 2=neither married nor living with partner;" & whole number & none (yes/no) & 0 (1,647); 1 (2,713) & 0.0\% (0 of 4,360) \\
+KIDS & "number of children (including natural children/step-children/ foster children of reference person/spouse/partner);" & whole number & count of children (number) & 0 (2,519); 1 (764); 2 (656); 3 (290); 4 (94); 5 (23); 6 (6); 7 (5); 8 (1); 10 (2) & 0.0\% (0 of 4,360) \\
+HOUSECL & "homeownership class: 1=owns ranch/farm/mobile home/house/condo/ coop/etc., 2=otherwise;" & whole number & none (yes/no) & 0 (1,438); 1 (2,922) & 0.0\% (0 of 4,360) \\
+NETWORTH & "total net worth;" & decimal number & US dollars, 2025 dollars (not stated in the dictionary; publisher's landing page, see data\_provenance.md section 7) & -221,190 to 3,077,095,000 & 0.0\% (0 of 4,360) \\
+RETQLIQ\_LOG1P & Owner's label: "Retirement balance on a log scale: natural log of (1 + RETQLIQ)" (source: this project, 04\_clean\_data.R step 6) & decimal number & natural log of (1 + US dollars) & 0 to 19.07393 & 0.0\% (0 of 4,360) \\
+\bottomrule\end{longtable}}
+{\small
+Counts are rows of the processed file (4,360 rows in all). Written as a list, not a table, because \texttt{06\_validate.R} reads the one table above.\par
+\noindent\textbullet\ \textbf{HRETQLIQ}: 1 = RETQLIQ above \$0 (dictionary: \texttt{HRETQLIQ=(RETQLIQ>0);}, "1=yes"); 0 = RETQLIQ equal to \$0 ("0=no"). Coding unchanged from the dictionary. Rows: 0 = 1,736, 1 = 2,624.\par
+\noindent\textbullet\ \textbf{MARRIED}: 1 = married/living with partner (dictionary code 1, unchanged); 0 = neither married nor living with partner (dictionary code 2, recoded to 0 by \texttt{04\_clean\_data.R} step 4). Rows: 0 = 1,647, 1 = 2,713.\par
+\noindent\textbullet\ \textbf{HOUSECL}: 1 = owns ranch/farm/mobile home/house/condo/coop/etc. (dictionary code 1, unchanged); 0 = otherwise (dictionary code 2, recoded to 0 by \texttt{04\_clean\_data.R} step 4). Rows: 0 = 1,438, 1 = 2,922.\par
+\paragraph{Indicator variables made inside the regression (11\_regression.R)}
+Built in memory by \texttt{scripts/11\_regression.R} for the Part 8 regression and not saved to the processed file. Each is 1 when the condition holds and 0 otherwise; the category with no indicator is the baseline the slopes are compared with.\par
+\noindent\textbullet\ \textbf{edu\_hs}: 1 = EDCL is 2 (high school diploma or GED). \textbf{edu\_somecoll}: 1 = EDCL is 3 (some college or associate degree). \textbf{edu\_bachelor}: 1 = EDCL is 4 (bachelor's degree or higher). Baseline: EDCL 1 (no high school diploma/GED).\par
+\noindent\textbullet\ \textbf{work\_selfemp}: 1 = OCCAT1 is 2 (self-employed/partnership). \textbf{work\_retired}: 1 = OCCAT1 is 3 (retired/disabled or not working and 65+). \textbf{work\_notwork}: 1 = OCCAT1 is 4 (other not working, mainly under 65). Baseline: OCCAT1 1 (works for someone else).\par
+\noindent\textbullet\ INCOME and AGE enter the regression as numbers (US dollars; years); INCCAT is not used in it.\par
+\paragraph{Variables made inside the linear probability model (12\_lpm.R)}
+\noindent\textbullet\ \textbf{target} (the 0/1 outcome of the linear probability model): 1 = RETQLIQ above \$0, i.e. the household has quasi-liquid retirement assets (any retirement account); 0 = RETQLIQ equal to \$0. Built in \texttt{scripts/12\_lpm.R} from RETQLIQ; the script stops unless it equals HRETQLIQ in every row (1 = yes: 2,624 rows; 0 = no: 1,736 rows).\par
+\noindent\textbullet\ \textbf{INCOME\_LOG1P}: natural log of (1 + INCOME), INCOME in US dollars; owner's choice of predictor (2026-12-17). 1 is added so that an income of \$0 gives 0.\par
+\noindent\textbullet\ EDCL and OCCAT1 use the same indicators and baselines as the regression (above).\par
+}

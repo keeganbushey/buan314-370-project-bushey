@@ -61,7 +61,7 @@ for (d in c("data/processed", "output/tables", "output/figures")) {
 }
 
 # --- 4. Helper: every file's last-change time (to see what a step wrote) ------
-watched <- c("data", "output", "documentation", "docs")
+watched <- c("data", "output", "documentation", "docs", "report")
 snapshot <- function() {
   f <- list.files(watched, recursive = TRUE, full.names = TRUE, all.files = TRUE)
   f <- f[!grepl("(^|/)\\.gitkeep$|(^|/)\\.DS_Store$", f)]

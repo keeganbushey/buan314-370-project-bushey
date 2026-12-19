@@ -61,7 +61,7 @@ Full record, with the publisher's own wording for every claim: [data_provenance.
 2. **Open the project.** In the unzipped folder, double-click `buan314-370-project-bushey.Rproj`. RStudio opens with the project folder as its working folder.
 3. **Start clean.** In RStudio's menu choose **Session → Restart R**.
 4. **Run.** In the RStudio **Console**, type `source("scripts/00_run_all.R")` and press Enter. On the first run, renv installs the exact package versions in `renv.lock` before the analysis starts, which can take several minutes.
-5. **Check.** The run first prints `All 49 packages match renv.lock.` Then each step prints a line like `[ 9/15] done  09_figures.R  2.7 s  18 file(s) written`, followed by the files that step wrote. The run ends with `All done: 15 scripts in … seconds`. Results are in `output/`, and the full list of files written is in `output/run_report.csv`.
+5. **Check.** The run first prints `All 49 packages match renv.lock.` Then each step prints a line like `[ 9/16] done  09_figures.R  2.7 s  18 file(s) written`, followed by the files that step wrote. The run ends with `All done: 16 scripts in … seconds`. Results are in `output/`, and the full list of files written is in `output/run_report.csv`.
 
 The master script runs each numbered script in its own fresh R session, with `set.seed(314)`. No script can depend on anything left in memory by an earlier one. If a step fails, the run stops at that step and prints the last lines of its log (`output/run_logs/`).
 
@@ -92,7 +92,7 @@ buan314-370-project-bushey/
 ├── data/
 │   ├── raw/                           files exactly as downloaded; never edited
 │   └── processed/                     analysis file and the two fitted models (.rds)
-├── scripts/                           00_run_all.R, numbered steps 01–15, and style.R
+├── scripts/                           00_run_all.R, numbered steps 01–16, and style.R
 ├── output/
 │   ├── tables/                        every summary table (CSV) and model equation (TXT)
 │   ├── figures/                       figures 1–9 and the palette sheet (PNG 300 dpi + PDF)
@@ -101,7 +101,7 @@ buan314-370-project-bushey/
 │   └── session_info.txt               R and package versions of the last run
 ├── documentation/                     provenance, audit, codebook, wrangling log, plans, prompt log
 ├── docs/                              interactive report and shared palette (GitHub Pages)
-├── report/static/                     LaTeX source and compiled PDF of the static report
+├── report/static/                     LaTeX source of the static report (main.tex, numbers.tex, figures/) for Overleaf
 ├── presentation/                      slides and link to the recording
 └── scratch/                           quick trials; not tracked, not part of the analysis
 ```
@@ -112,7 +112,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
-| `00_run_all.R` | Installs and checks the exact package versions in `renv.lock`; runs 01–15 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/`, `renv.lock` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
+| `00_run_all.R` | Installs and checks the exact package versions in `renv.lock`; runs 01–16 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/`, `renv.lock` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
 | `01_download_data.R` | Downloads the raw files only if missing, checks their SHA-256 fingerprints, never overwrites; writes the download record | Federal Reserve website (only for missing files) | `data/raw/*` (only if missing); download record in `documentation/data_provenance.md` |
 | `02_check_unit.R` | Tests that one raw row is one family in one of five imputed versions, and that `Y1` identifies each row | `data/raw/SCFP2025.csv` | `output/tables/unit_checks.csv` |
 | `03_profile_data.R` | Profiles every raw column and lists the problems found (report only) | `data/raw/SCFP2025.csv`, `bulletin.macro.txt`, `unit_checks.csv` | `documentation/data_audit.md` |
@@ -128,6 +128,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 | `13_scenarios.R` | Both models' predictions for the owner's three intake-form cases; range check of every predictor value; case 2 worked by hand | both `.rds` models, processed file | `output/tables/scenario_predictions.csv`, `scenario_range_check.csv`, `scenario_worked_case2.csv` |
 | `14_direction_check.R` | Expected (one-at-a-time) vs fitted direction of every slope; facts behind the reversals | processed file, both `.rds` models | `output/tables/slope_direction_check.csv`, `slope_direction_support.csv` |
 | `15_package_record.R` | Reads the scripts to find every package they load or call; compares with `renv.lock`; lists any missing; writes the plain-text version record | `scripts/*.R`, `renv.lock`, `DESCRIPTION` | `documentation/package_versions.txt`, `output/tables/package_record.csv` |
+| `16_report_assets.R` | Copies the nine report figures into the LaTeX report folder; writes every number the report quotes as a LaTeX command; writes Appendices A–C (codebook, wrangling log, AI-use statement) from the documentation; zips the report for Overleaf | `output/figures/fig01`–`fig09` (.pdf), `output/tables/*.csv`, processed file, `documentation/codebook.md`, `documentation/wrangling_log.md`, `README.md` | `report/static/figures/`, `report/static/numbers.tex`, `report/static/appendix_*.tex`, `output/report_overleaf.zip` |
 | `style.R` | Shared labels, colours, theme and caption (not a numbered step; loaded by figure scripts) | — | — |
 
 ## Documentation
