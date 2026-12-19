@@ -1,63 +1,142 @@
-# buan314-370-project-bushey
+# Who Has Retirement Savings? Describing and Predicting US Households' Retirement Accounts from the 2025 Survey of Consumer Finances
 
-**Author:** [First name] Bushey
+**Author:** [YOUR FIRST NAME] Bushey
 **Course:** BUAN 314-370, Descriptive Analytics
 
-A fully reproducible exploratory data analysis (EDA) in R. Every number, table and figure is produced by the scripts in `scripts/`, starting from the untouched files in `data/raw/`.
+A fully reproducible exploratory and predictive analysis in R. Every number, table and figure comes from the scripts in `scripts/`, starting from the untouched files in `data/raw/`. One command rebuilds all of it.
 
-> *Research question and dataset: to be added once the proposal is approved (see [documentation/proposal.md](documentation/proposal.md)).*
+## Problem statements
 
-## Reports and video
+**1. Descriptive.** "For this project, I'm looking at retirement savings from the point of view of a business development manager at a wealth management firm. Using the Federal Reserve's 2025 Survey of Consumer Finances, where each row is one US household, I want to see how much households have in retirement accounts (in US dollars) and what percent have no retirement account at all. I'll break this down by age, income, education, work status, marital status, and homeownership. This would show the manager which groups already hold retirement balances the firm could manage and which groups have no retirement account yet."
+
+**2. Predictive: regression, and 3. Predictive: classification** (one statement defines both). "When a new prospective client fills out the firm's intake form, the business development manager only knows their age, income, education, work status, marital status, number of children, and whether they own a home. Using the 2025 Survey of Consumer Finances, where each row is one US household, I want to use just those variables to predict two things. The regression problem is how much the household has in retirement accounts (in US dollars), and the classification problem is whether the household has a retirement account or not (yes or no). I'm leaving out net worth on purpose, because it already includes retirement savings and would leak the answer into the predictors. This would let the manager rank new prospects by their predicted retirement balance before the first meeting."
+
+Both predictive models are ordinary linear regressions weighted by the survey weight `WGT`, fitted to and judged on all 4,360 households. Details: [predictive_problem.md](documentation/predictive_problem.md).
+
+## Reports and recording
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | [LINK TO PDF REPORT] |
-| Static report (Overleaf project) | [LINK TO OVERLEAF PROJECT] |
+| Static report (PDF) | [LINK TO STATIC REPORT] |
 | Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ |
-| Presentation slides | [LINK TO SLIDES] |
-| Video recording | [LINK TO VIDEO] |
+| Video recording | [LINK TO RECORDING] |
+
+## Data: source, license and how to obtain it
+
+- **Source.** Board of Governors of the Federal Reserve System, *2025 Survey of Consumer Finances*, Summary Extract Public Data. Landing page: https://www.federalreserve.gov/econres/scfindex.htm
+- **Files** (in `data/raw/`, never edited):
+  - `scfp2025excel.zip`, the data as published: https://www.federalreserve.gov/econres/files/scfp2025excel.zip
+  - `SCFP2025.csv`, the zip's only file, unzipped unchanged. It has 21,800 rows: 4,360 households × 5 imputed versions.
+  - `bulletin.macro.txt`, the data dictionary: https://www.federalreserve.gov/econres/files/bulletin.macro.txt
+- **License.** Public domain. The Board's website policy says: "Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information." (https://www.federalreserve.gov/disclaimer.htm)
+- **Citation.** Board of Governors of the Federal Reserve Board (2026). *2025 Survey of Consumer Finances* [Data set]. Board of Governors of the Federal Reserve System. https://www.federalreserve.gov/econres/scfindex.htm
+- **How to obtain it.** You don't need to do anything. The raw files come with this project. `scripts/01_download_data.R` checks each file's SHA-256 fingerprint, and downloads a file from the addresses above only if it is missing. No sign-in or key is needed.
+
+Full record, with the publisher's own wording for every claim: [data_provenance.md](documentation/data_provenance.md).
+
+## Software needed
+
+| Software | Version used | Notes |
+|---|---|---|
+| R | 4.6.1 | R 4.3 or newer should work. https://cran.r-project.org |
+| RStudio Desktop | any recent version | https://posit.co/download/rstudio-desktop/ |
+| tidyverse (dplyr, readr, tidyr, stringr, tibble, ggplot2) | 2.0.0 (ggplot2 4.0.3) | installed automatically |
+| scales | 1.4.0 | installed automatically |
+| janitor | 2.2.1 | installed automatically |
+| knitr | 1.51 | installed automatically |
+| openssl | 2.4.2 | installed automatically |
+| colorspace | 2.1-4 | installed automatically |
+| jsonlite | 2.0.0 | installed automatically |
+
+The exact versions from the last run are in `output/session_info.txt`. The first run needs internet access to install packages.
+
+## How to run everything (R and RStudio only)
+
+1. **Download.** On https://github.com/keeganbushey/buan314-370-project-bushey, click the green **Code** button, choose **Download ZIP**, and unzip it.
+2. **Open the project.** In the unzipped folder, double-click `buan314-370-project-bushey.Rproj`. RStudio opens with the project folder as its working folder.
+3. **Start clean.** In RStudio's menu choose **Session → Restart R**.
+4. **Run.** In the RStudio **Console**, type `source("scripts/00_run_all.R")` and press Enter. On the first run, missing packages are installed first, which takes a few minutes.
+5. **Check.** Each step prints a line like `[ 9/14] done  09_figures.R  2.7 s  18 file(s) written`, followed by the files that step wrote. The run ends with `All done: 14 scripts in … seconds`. Results are in `output/`, and the full list of files written is in `output/run_report.csv`.
+
+The master script runs each numbered script in its own fresh R session, with `set.seed(314)`. No script can depend on anything left in memory by an earlier one. If a step fails, the run stops at that step and prints the last lines of its log (`output/run_logs/`).
+
+**Expected run time:** about 25 seconds once packages are installed. That was measured on 2026-12-19 on an Apple-silicon Mac, from a fresh copy with every output deleted. The slowest step is `03_profile_data.R` (about 8 s). Add a few minutes on the first run for package installation.
+
+**How to tell it worked.** Step 6 must pass, because the run stops otherwise. These key numbers should match:
+
+| Result | Expected | File |
+|---|---|---|
+| Households in the analysis file | 4,360 rows, 16 columns | `data/processed/scf2025_households.csv` |
+| Regression R² / root mean squared error (weighted) | 0.214 / $656,022 | `output/tables/regression_fit.csv` |
+| Linear probability model R² (weighted) | 0.328 | `output/tables/lpm_fit.csv` |
+| Share classified correctly vs always guessing "yes" (weighted) | 76.2% vs 54.5% | `output/tables/lpm_fit.csv` |
+
+On Windows or Linux, the PDF figures are drawn with R's built-in `pdf()` device, so their fonts may differ slightly. The numbers and PNG figures are unaffected.
+
+## Folder map
+
+```
+buan314-370-project-bushey/
+├── README.md                          this file
+├── buan314-370-project-bushey.Rproj   open this in RStudio
+├── CLAUDE.md                          standing rules given to the AI assistant
+├── .gitignore                         files Git never tracks
+├── data/
+│   ├── raw/                           files exactly as downloaded; never edited
+│   └── processed/                     analysis file and the two fitted models (.rds)
+├── scripts/                           00_run_all.R, numbered steps 01–14, and style.R
+├── output/
+│   ├── tables/                        every summary table (CSV) and model equation (TXT)
+│   ├── figures/                       figures 1–9 and the palette sheet (PNG 300 dpi + PDF)
+│   ├── run_report.csv                 files written by the last run, by step
+│   ├── run_logs/                      one log per step (not tracked by Git)
+│   └── session_info.txt               R and package versions of the last run
+├── documentation/                     provenance, audit, codebook, wrangling log, plans, prompt log
+├── docs/                              interactive report and shared palette (GitHub Pages)
+├── report/static/                     LaTeX source and compiled PDF of the static report
+├── presentation/                      slides and link to the recording
+└── scratch/                           quick trials; not tracked, not part of the analysis
+```
+
+## Scripts
+
+What each script does, what it reads and what it writes. The "Reads" column comes from each script's header. The "Writes" column is what the script actually wrote in the clean test run, as listed in `output/run_report.csv`.
+
+| Script | What it does | Reads | Writes |
+|---|---|---|---|
+| `00_run_all.R` | Runs 01–14 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
+| `01_download_data.R` | Downloads the raw files only if missing, checks their SHA-256 fingerprints, never overwrites; writes the download record | Federal Reserve website (only for missing files) | `data/raw/*` (only if missing); download record in `documentation/data_provenance.md` |
+| `02_check_unit.R` | Tests that one raw row is one family in one of five imputed versions, and that `Y1` identifies each row | `data/raw/SCFP2025.csv` | `output/tables/unit_checks.csv` |
+| `03_profile_data.R` | Profiles every raw column and lists the problems found (report only) | `data/raw/SCFP2025.csv`, `bulletin.macro.txt`, `unit_checks.csv` | `documentation/data_audit.md` |
+| `04_clean_data.R` | Applies the owner's 8 approved cleaning decisions in order: keeps version 1 (21,800 → 4,360 rows), keeps project columns, recodes and labels, adds log balance; stops if a row count is off | `data/raw/SCFP2025.csv`, `bulletin.macro.txt` | `data/processed/scf2025_households.csv`, `documentation/wrangling_log.md` |
+| `05_write_codebook.R` | One row per variable, with labels quoted from the data dictionary and computed ranges | processed file, `bulletin.macro.txt` | `documentation/codebook.md` |
+| `06_validate.R` | 25 checks: unique IDs, 4,360 rows, values within codebook ranges and categories, row accounting; stops if any fail | processed file, codebook, wrangling log, raw CSV | `output/tables/validation_results.csv` |
+| `07_explore.R` | Weighted summary table for each of the 12 EDA sub-questions, hand-check cells, weighted correlation matrix | processed file, codebook | `output/tables/q01_…`–`q12_…csv`, `hand_check_cells.csv`, `correlation_*.csv` (17 files) |
+| `08_style_sheet.R` | Checks every category has a label and colour; exports colours for the HTML report; colour-vision check | `scripts/style.R`, processed file | `output/tables/category_colors.csv`, `color_contrast_check.csv`, `output/figures/style_palette.png`, `docs/assets/palette.json`, `palette.css` |
+| `09_figures.R` | Report figures 1–6, each with its data table; stops if a number in a title does not match the data | processed file, `style.R`, correlation tables | `output/figures/fig01`–`fig06` (.png, .pdf), `output/tables/fig01`–`fig06_…_data.csv` |
+| `10_predictor_candidates.R` | Evidence for each candidate predictor of each target, with flags (not known at intake, version of target, pairs above 0.8); fits nothing | processed file, `style.R` | `output/tables/predictor_candidates.csv`, `predictor_candidate_groups.csv`, `predictor_candidate_pairs.csv` |
+| `11_regression.R` | Weighted linear regression of `RETQLIQ` (US dollars) on the owner's 7 predictors, all rows; fit, baselines, missing rows, three worked rows | processed file, `style.R` | `data/processed/model_regression.rds`; `output/tables/regression_estimates.csv`, `_equation.txt`, `_fit.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figures 7–8 |
+| `12_lpm.R` | Weighted linear probability model of `HRETQLIQ` (1 = yes); predictions not trimmed; share outside 0–1; two-by-two table at 0.5; share correct vs majority guess | processed file, `style.R` | `data/processed/model_lpm.rds`; `output/tables/lpm_estimates.csv`, `_equation.txt`, `_fit.csv`, `_two_by_two.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figure 9 |
+| `13_scenarios.R` | Both models' predictions for the owner's three intake-form cases; range check of every predictor value; case 2 worked by hand | both `.rds` models, processed file | `output/tables/scenario_predictions.csv`, `scenario_range_check.csv`, `scenario_worked_case2.csv` |
+| `14_direction_check.R` | Expected (one-at-a-time) vs fitted direction of every slope; facts behind the reversals | processed file, both `.rds` models | `output/tables/slope_direction_check.csv`, `slope_direction_support.csv` |
+| `style.R` | Shared labels, colours, theme and caption (not a numbered step; loaded by figure scripts) | — | — |
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [proposal.md](documentation/proposal.md) | Three problem statements and the viability scorecard |
-| [data_provenance.md](documentation/data_provenance.md) | Where the data came from |
+| [data_provenance.md](documentation/data_provenance.md) | Where the data came from, license, citation, download record |
 | [data_audit.md](documentation/data_audit.md) | What the raw data looked like before cleaning |
-| [codebook.md](documentation/codebook.md) | One row per variable |
-| [wrangling_log.md](documentation/wrangling_log.md) | One row per cleaning step |
-| [prompt_log.md](documentation/prompt_log.md) | What was asked of the AI assistant and what came back |
+| [wrangling_log.md](documentation/wrangling_log.md) | One row per cleaning step, with rows before and after |
+| [codebook.md](documentation/codebook.md) | One row per variable, and how model variables are coded |
+| [eda_plan.md](documentation/eda_plan.md) | Sub-questions, expectations, and the figure that answers each |
+| [figure_notes.md](documentation/figure_notes.md) | What each figure shows and the first comparison to make |
+| [style_guide.md](documentation/style_guide.md) | Colours, labels and figure conventions |
+| [interactive_plan.md](documentation/interactive_plan.md) | Plan for the interactive report |
+| [predictive_problem.md](documentation/predictive_problem.md) | Predictive question, predictor choices, expected directions, interpretation |
+| [prompt_log.md](documentation/prompt_log.md) | Every request to the AI assistant and what was kept or changed |
 | [postmortem.md](documentation/postmortem.md) | Assessment of the AI assistant as a partner |
 
-## How to run it
+## AI-use statement
 
-1. Install R (version 4.3 or newer; developed on R 4.6.1).
-2. Open a terminal in this folder (the one containing this README).
-3. Run:
-
-   ```bash
-   Rscript scripts/00_run_all.R
-   ```
-
-The master script installs any missing R packages, runs every numbered script in `scripts/` in order, writes results to `data/processed/`, `output/tables/` and `output/figures/`, and records the software versions in `output/session_info.txt`.
-
-## Folder layout
-
-```
-buan314-370-project-bushey/
-├── README.md            this file
-├── CLAUDE.md            standing rules for the AI assistant
-├── .gitignore           files Git should never track
-├── data/
-│   ├── raw/             files exactly as downloaded; never edited
-│   └── processed/       analysis-ready files written by the scripts
-├── documentation/       proposal, provenance, audit, codebook, logs, postmortem
-├── scripts/             numbered R scripts, run in order by 00_run_all.R
-├── output/
-│   ├── tables/          summary tables
-│   └── figures/         figures for the reports
-├── report/static/       LaTeX source for Overleaf, and the compiled PDF
-├── presentation/        slides and the link to the recording
-├── docs/index.html      interactive report (served by GitHub Pages)
-└── scratch/             quick trials; ignored by Git, not part of the analysis
-```
+[YOUR AI-USE STATEMENT]

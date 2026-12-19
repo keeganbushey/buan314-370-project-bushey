@@ -1,0 +1,7 @@
+INCCAT (compute net worth and income quantiles and merge with main dataset),n rows (sample households),"estimated U.S. households, millions (sum of WGT x 5)",% of households with HRETQLIQ (have quasi-liquid assets) = 0 (weighted),n rows with HRETQLIQ (have quasi-liquid assets) = 1 (holders),"25th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","median of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","75th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","mean of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)",flag (statistic based on fewer than 30 rows)
+1 = bottom 20%,735,27.16,85.9,100,1900,16000,69000,72571,
+2 = 20-40th pct,736,27.58,64.4,262,5500,24970,86600,85698,
+3 = 40-60th pct,672,26.96,42.2,383,17000,50000,140000,141737,
+4 = 60-80th pct,703,27.07,23.7,521,31000,100000,300000,269637,
+5 = 80-90th pct,386,13.12,12.8,333,79700,230000,570000,461770,
+6 = top 10%,1128,13.08,6.7,1025,287000,850000,2018000,1463671,

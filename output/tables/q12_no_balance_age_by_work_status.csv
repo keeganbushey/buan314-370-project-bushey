@@ -1,0 +1,17 @@
+AGECL (age of the reference person),OCCAT1 (work status categories for reference person),n rows (sample households),% of households with HRETQLIQ (have quasi-liquid assets) = 0 (weighted),n rows with HRETQLIQ (have quasi-liquid assets) = 0,"estimated U.S. households with HRETQLIQ (have quasi-liquid assets) = 0, millions (sum of WGT x 5)",flag (statistic based on fewer than 30 rows)
+1 = <35,1 = work for someone else,517,46.3,243,9.99,
+1 = <35,2 = self-employed/partnership,52,58.6,34,1.2,
+1 = <35,3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older),8,87,5,0.2,n rows < 30
+1 = <35,4 = other groups not working (mainly those under 65 and out of the labor force),51,84.4,43,2.2,
+2 = 35-44,1 = work for someone else,561,30.8,194,5.44,
+2 = 35-44,2 = self-employed/partnership,131,65,71,2.15,
+2 = 35-44,3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older),28,81.2,22,0.69,n rows < 30
+2 = 35-44,4 = other groups not working (mainly those under 65 and out of the labor force),59,76.5,48,1.2,
+3 = 45-54,1 = work for someone else,516,30.3,158,4.58,
+3 = 45-54,2 = self-employed/partnership,205,42.7,64,1.3,
+3 = 45-54,3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older),59,68.5,41,1.43,
+3 = 45-54,4 = other groups not working (mainly those under 65 and out of the labor force),52,56.5,28,0.89,
+4 = 55-64,1 = work for someone else,391,27.6,103,3.75,
+4 = 55-64,2 = self-employed/partnership,239,54,67,2.02,
+4 = 55-64,3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older),175,51.2,68,2.5,
+4 = 55-64,4 = other groups not working (mainly those under 65 and out of the labor force),36,46.5,19,0.47,

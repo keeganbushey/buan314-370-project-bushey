@@ -1,0 +1,15 @@
+Fitted equation: linear regression weighted by WGT, all 4,360 rows. Written by scripts/11_regression.R.
+
+Predicted RETQLIQ (retirement account balance, US dollars) =
+    -479,284
+    + 6,672 x AGE (age of reference person, years)
+    + 0.4847 x INCOME (household income in 2024, US dollars)
+    + 25,114 x EDCL = 2 (high school diploma or GED; base: no diploma)
+    + 80,018 x EDCL = 3 (some college or associate degree; base: no diploma)
+    + 333,376 x EDCL = 4 (bachelor's degree or higher; base: no diploma)
+    + 45,402 x OCCAT1 = 2 (self-employed/partnership; base: works for someone else)
+    - 17,810 x OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else)
+    + 74,790 x OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)
+    + 186,548 x MARRIED (1 = married or living with partner)
+    - 19,357 x KIDS (number of children)
+    + 61,174 x HOUSECL (1 = owns home)

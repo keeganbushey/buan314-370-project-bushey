@@ -1,0 +1,26 @@
+group,check,passed,detail
+1 identifier,YY1 (household ID) is unique,TRUE,0 duplicated YY1 values
+1 identifier,Y1 (row ID) is unique,TRUE,0 duplicated Y1 values
+2 row count,"processed file has 4,360 rows",TRUE,"found 4,360 rows"
+3/4 codebook,every column in the file has a codebook row,TRUE,no codebook row for: 
+3/4 codebook,every codebook row is a column in the file,TRUE,not in the file: 
+3 numeric range,"YY1 within 1 to 4,379 (codebook's observed range)",TRUE,"0 values outside; observed 1 to 4,379"
+3 numeric range,Y1 = YY1 × 10 + 1 (codebook project rule),TRUE,0 rows break the rule
+3 numeric range,"WGT within 3.489977 to 32,396.71 (codebook's observed range)",TRUE,"0 values outside; observed 3.489977 to 32,396.7"
+3 numeric range,"RETQLIQ within 0 to 192,176,000 (codebook's observed range)",TRUE,"0 values outside; observed 0 to 192,176,000"
+4 categorical values,HRETQLIQ takes only its 2 codebook values,TRUE,all values allowed
+3 numeric range,AGE within 18 to 95 (codebook's observed range),TRUE,0 values outside; observed 18 to 95
+4 categorical values,AGECL takes only its 6 codebook values,TRUE,all values allowed
+3 numeric range,INCOME within 0 to Inf (stated),TRUE,"0 values outside; observed 0 to 244,483,784"
+4 categorical values,INCCAT takes only its 6 codebook values,TRUE,all values allowed
+4 categorical values,EDCL takes only its 4 codebook values,TRUE,all values allowed
+4 categorical values,OCCAT1 takes only its 4 codebook values,TRUE,all values allowed
+4 categorical values,MARRIED takes only its 2 codebook values,TRUE,all values allowed
+3 numeric range,KIDS within 0 to 10 (stated),TRUE,0 values outside; observed 0 to 10
+4 categorical values,HOUSECL takes only its 2 codebook values,TRUE,all values allowed
+3 numeric range,"NETWORTH within -221,190 to 3,077,095,000 (codebook's observed range)",TRUE,"0 values outside; observed -221,190 to 3,077,095,000"
+3 numeric range,RETQLIQ_LOG1P within 0 to Inf (stated),TRUE,0 values outside; observed 0 to 19.07392
+5 row accounting,first step starts from the raw file's row count,TRUE,"log says 21,800; raw file has 21,800"
+5 row accounting,each step starts where the previous one ended,TRUE,breaks at step(s): 
+5 row accounting,raw rows minus rows removed at each step equals processed rows,TRUE,"21,800 - 17,440 = 4,360; processed file has 4,360"
+5 row accounting,the accounting block matches the step table and the files,TRUE,"block: raw 21,800, removed 17,440, final 4,360"

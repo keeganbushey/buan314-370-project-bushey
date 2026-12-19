@@ -1,0 +1,14 @@
+measure,weighted_by_WGT,unweighted_rows
+Rows used,4360,4360
+Rows left out for missing values,0,0
+R-squared,0.3282718709070136,NA
+Smallest predicted probability,-1.3413468248564646,-1.3413468248564646
+Largest predicted probability,1.719015508329512,1.719015508329512
+Predictions below 0 (rows),NA,141
+Predictions above 1 (rows),NA,610
+Predictions below 0 or above 1 (rows),NA,751
+Predictions below 0 or above 1 (share),0.0627191392563472,0.17224770642201834
+Share of yes rows (HRETQLIQ = 1),0.5445870820857154,0.6018348623853211
+Average predicted probability,0.5445870820857157,0.6223957500666825
+Share classified correctly (cut-off 0.5),0.7621243961723124,0.7864678899082569
+Share correct by always guessing the more common category (weighted: yes; unweighted: yes),0.5445870820857154,0.6018348623853211

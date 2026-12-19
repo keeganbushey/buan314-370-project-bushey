@@ -1,0 +1,23 @@
+rank,variable 1,variable 2,weighted correlation r,n rows,one variable built from the other
+1,HRETQLIQ (have quasi-liquid assets),RETQLIQ_LOG1P (Retirement balance on a log scale),0.966,4360,both computed from RETQLIQ
+2,INCOME (HH income in previous calendar year),NETWORTH (total net worth),0.705,4360,
+3,INCCAT (compute net worth and income quantiles and merge with main dataset),RETQLIQ_LOG1P (Retirement balance on a log scale),0.616,4360,
+4,HRETQLIQ (have quasi-liquid assets),INCCAT (compute net worth and income quantiles and merge with main dataset),0.539,4360,
+5,INCCAT (compute net worth and income quantiles and merge with main dataset),MARRIED (marital status of the reference person),0.5,4360,
+6,RETQLIQ (total quasi-liquid),RETQLIQ_LOG1P (Retirement balance on a log scale),0.432,4360,"RETQLIQ_LOG1P = log(1 + RETQLIQ), 04_clean_data.R step 6"
+7,RETQLIQ (total quasi-liquid),INCCAT (compute net worth and income quantiles and merge with main dataset),0.42,4360,
+8,INCCAT (compute net worth and income quantiles and merge with main dataset),HOUSECL (homeownership class),0.364,4360,
+9,RETQLIQ (total quasi-liquid),INCOME (HH income in previous calendar year),0.354,4360,
+10,RETQLIQ (total quasi-liquid),NETWORTH (total net worth),0.335,4360,"RETQLIQ is part of FIN (line 2246), FIN of ASSET (2525), ASSET of NETWORTH (2790)"
+11,AGE (age of the reference person),HOUSECL (homeownership class),0.332,4360,
+12,INCOME (HH income in previous calendar year),INCCAT (compute net worth and income quantiles and merge with main dataset),0.326,4360,"INCCAT = percentile band of INCOME, dictionary line 4011"
+13,HOUSECL (homeownership class),RETQLIQ_LOG1P (Retirement balance on a log scale),0.32,4360,
+14,RETQLIQ (total quasi-liquid),HRETQLIQ (have quasi-liquid assets),0.293,4360,"HRETQLIQ = (RETQLIQ > 0), dictionary line 1797"
+15,AGE (age of the reference person),KIDS (number of children (including natural children/step-children/ foster children of reference person/spouse/partner)),-0.286,4360,
+16,MARRIED (marital status of the reference person),RETQLIQ_LOG1P (Retirement balance on a log scale),0.284,4360,
+17,MARRIED (marital status of the reference person),HOUSECL (homeownership class),0.281,4360,
+18,HRETQLIQ (have quasi-liquid assets),HOUSECL (homeownership class),0.266,4360,
+19,HRETQLIQ (have quasi-liquid assets),MARRIED (marital status of the reference person),0.252,4360,
+20,MARRIED (marital status of the reference person),KIDS (number of children (including natural children/step-children/ foster children of reference person/spouse/partner)),0.223,4360,
+21,INCCAT (compute net worth and income quantiles and merge with main dataset),NETWORTH (total net worth),0.209,4360,
+22,INCOME (HH income in previous calendar year),RETQLIQ_LOG1P (Retirement balance on a log scale),0.206,4360,

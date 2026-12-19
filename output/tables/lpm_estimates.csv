@@ -1,0 +1,13 @@
+term,label,estimate,in_percentage_points
+(Intercept),Intercept,-1.28016085122854,-128.016085122854
+AGE,"AGE (age of reference person, years)",-6.813675243859834e-4,-0.06813675243859835
+INCOME_LOG1P,"INCOME_LOG1P (natural log of 1 + household income in 2024, US dollars)",0.13966726403378085,13.966726403378086
+edu_hs,EDCL = 2 (high school diploma or GED; base: no diploma),0.10764505707614877,10.764505707614877
+edu_somecoll,EDCL = 3 (some college or associate degree; base: no diploma),0.25783136497467535,25.783136497467535
+edu_bachelor,EDCL = 4 (bachelor's degree or higher; base: no diploma),0.3607055954851871,36.07055954851871
+work_selfemp,OCCAT1 = 2 (self-employed/partnership; base: works for someone else),-0.2191613237295663,-21.91613237295663
+work_retired,OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else),-0.12454214161898791,-12.454214161898792
+work_notwork,"OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)",-0.11553614589870065,-11.553614589870065
+MARRIED,MARRIED (1 = married or living with partner),0.07323210595065877,7.323210595065877
+KIDS,KIDS (number of children),-0.021170712917799317,-2.117071291779932
+HOUSECL,HOUSECL (1 = owns home),0.13447005419796307,13.447005419796307

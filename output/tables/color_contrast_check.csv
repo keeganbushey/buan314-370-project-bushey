@@ -1,0 +1,29 @@
+variable,vision,closest_pair,min_delta_e,passes
+HRETQLIQ,Normal vision,Yes vs No,114.6,TRUE
+HRETQLIQ,Deuteranopia (green-weak),Yes vs No,108.3,TRUE
+HRETQLIQ,Protanopia (red-weak),Yes vs No,91.9,TRUE
+HRETQLIQ,Tritanopia (blue-weak),Yes vs No,102,TRUE
+HOUSECL,Normal vision,Owns vs Does not own,88.7,TRUE
+HOUSECL,Deuteranopia (green-weak),Owns vs Does not own,66.3,TRUE
+HOUSECL,Protanopia (red-weak),Owns vs Does not own,51.5,TRUE
+HOUSECL,Tritanopia (blue-weak),Owns vs Does not own,83.4,TRUE
+OCCAT1,Normal vision,"Works for someone else vs Other not working, mainly under 65",53.6,TRUE
+OCCAT1,Deuteranopia (green-weak),"Retired/disabled or not working and 65+ vs Other not working, mainly under 65",18.1,TRUE
+OCCAT1,Protanopia (red-weak),"Works for someone else vs Other not working, mainly under 65",22.5,TRUE
+OCCAT1,Tritanopia (blue-weak),Works for someone else vs Retired/disabled or not working and 65+,16.5,TRUE
+AGECL,Normal vision,35–44 vs 45–54,12.9,TRUE
+AGECL,Deuteranopia (green-weak),55–64 vs 65–74,12.2,TRUE
+AGECL,Protanopia (red-weak),35–44 vs 45–54,12.4,TRUE
+AGECL,Tritanopia (blue-weak),35–44 vs 45–54,9.1,TRUE
+INCCAT,Normal vision,40–60th vs 60–80th,11.8,TRUE
+INCCAT,Deuteranopia (green-weak),20–40th vs 40–60th,10.1,TRUE
+INCCAT,Protanopia (red-weak),20–40th vs 40–60th,11.2,TRUE
+INCCAT,Tritanopia (blue-weak),40–60th vs 60–80th,12.1,TRUE
+EDCL,Normal vision,No high school diploma/GED vs High school diploma or GED,15.2,TRUE
+EDCL,Deuteranopia (green-weak),No high school diploma/GED vs High school diploma or GED,14,TRUE
+EDCL,Protanopia (red-weak),No high school diploma/GED vs High school diploma or GED,14.3,TRUE
+EDCL,Tritanopia (blue-weak),No high school diploma/GED vs High school diploma or GED,11.9,TRUE
+DEGREE,Normal vision,Bachelor's degree or higher vs No bachelor's degree,72.3,TRUE
+DEGREE,Deuteranopia (green-weak),Bachelor's degree or higher vs No bachelor's degree,58,TRUE
+DEGREE,Protanopia (red-weak),Bachelor's degree or higher vs No bachelor's degree,59.7,TRUE
+DEGREE,Tritanopia (blue-weak),Bachelor's degree or higher vs No bachelor's degree,33,TRUE

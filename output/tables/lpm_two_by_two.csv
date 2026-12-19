@@ -1,0 +1,5 @@
+Actual,Predicted,rows,weighted_share_of_households
+Actual yes (1),Predicted yes (0.5 or more),2234,0.442597313196741
+Actual yes (1),Predicted no (below 0.5),390,0.10198976888897585
+Actual no (0),Predicted yes (0.5 or more),541,0.13588583493871226
+Actual no (0),Predicted no (below 0.5),1195,0.3195270829755731

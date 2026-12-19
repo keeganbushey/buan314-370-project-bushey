@@ -1,0 +1,9 @@
+measure,value,unit
+Rows used,4360,households
+Rows left out for missing values,0,none: no model variable has a missing value
+R-squared (weighted),0.214,"share of the variation in RETQLIQ explained, 0 to 1"
+Root mean squared error (weighted),656022,US dollars
+"Root mean squared error (unweighted, sample rows)",3483599,US dollars
+"Mean of RETQLIQ (weighted), for scale",237292,US dollars
+"Median of RETQLIQ (weighted), for scale",4800,US dollars
+Rows with a predicted balance below $0,783,households (impossible predictions)

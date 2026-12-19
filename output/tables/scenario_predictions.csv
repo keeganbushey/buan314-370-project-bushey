@@ -1,0 +1,4 @@
+case,description,AGE,INCOME,EDCL,OCCAT1,MARRIED,KIDS,HOUSECL,predicted_RETQLIQ_usd,predicted_probability_HRETQLIQ_1,predicted_class_at_0.5,balance_below_0,probability_outside_0_1,surveyed_rows_same_categories,predictors_outside_data_range,reaches_beyond_data
+1,Young professional,28,85000,4,1,0,0,0,82114.75636483959,0.6467483231890396,yes (1),FALSE,FALSE,86,none,FALSE
+2,Mid-career family,45,160000,4,1,1,2,1,440903.43496000767,0.8888677345899089,yes (1),FALSE,FALSE,161,none,FALSE
+3,Self-employed pre-retiree,60,120000,2,2,1,0,1,297454.58816646814,0.4085873084215501,no (0),FALSE,FALSE,17,none,FALSE

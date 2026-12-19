@@ -1,0 +1,8 @@
+pair,built_from
+RETQLIQ|HRETQLIQ,"HRETQLIQ = (RETQLIQ > 0), dictionary line 1797"
+RETQLIQ|RETQLIQ_LOG1P,"RETQLIQ_LOG1P = log(1 + RETQLIQ), 04_clean_data.R step 6"
+HRETQLIQ|RETQLIQ_LOG1P,both computed from RETQLIQ
+INCOME|INCCAT,"INCCAT = percentile band of INCOME, dictionary line 4011"
+RETQLIQ|NETWORTH,"RETQLIQ is part of FIN (line 2246), FIN of ASSET (2525), ASSET of NETWORTH (2790)"
+NETWORTH|RETQLIQ_LOG1P,"RETQLIQ_LOG1P is computed from RETQLIQ, which is part of NETWORTH"
+HRETQLIQ|NETWORTH,"HRETQLIQ is computed from RETQLIQ, which is part of NETWORTH"

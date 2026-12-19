@@ -1,0 +1,23 @@
+model,term,expected_direction,pre_fit_evidence,fitted_slope,fitted_direction,came_out_other_way
+"Regression (RETQLIQ, US dollars)",AGE,+,weighted correlation r = 0.174 (4360 rows),6672.313758134442,+,FALSE
+"Regression (RETQLIQ, US dollars)",INCOME,+,weighted correlation r = 0.354 (4360 rows),0.4846867872016701,+,FALSE
+"Regression (RETQLIQ, US dollars)",edu_hs,+,"category minus baseline, weighted mean balance: $59,975 (885 rows) vs $16,206 (390 rows)",25113.68206251323,+,FALSE
+"Regression (RETQLIQ, US dollars)",edu_somecoll,+,"category minus baseline, weighted mean balance: $121,892 (958 rows) vs $16,206 (390 rows)",80017.88117337358,+,FALSE
+"Regression (RETQLIQ, US dollars)",edu_bachelor,+,"category minus baseline, weighted mean balance: $465,511 (2127 rows) vs $16,206 (390 rows)",333375.7045641692,+,FALSE
+"Regression (RETQLIQ, US dollars)",work_selfemp,+,"category minus baseline, weighted mean balance: $369,739 (932 rows) vs $188,926 (2160 rows)",45401.80243396154,+,FALSE
+"Regression (RETQLIQ, US dollars)",work_retired,+,"category minus baseline, weighted mean balance: $304,458 (1070 rows) vs $188,926 (2160 rows)",-17810.343969214024,-,TRUE
+"Regression (RETQLIQ, US dollars)",work_notwork,-,"category minus baseline, weighted mean balance: $76,176 (198 rows) vs $188,926 (2160 rows)",74790.25380853556,+,TRUE
+"Regression (RETQLIQ, US dollars)",MARRIED,+,"category minus baseline, weighted mean balance: $360,093 (2713 rows) vs $86,423 (1647 rows)",186547.87645422824,+,FALSE
+"Regression (RETQLIQ, US dollars)",KIDS,-,weighted correlation r = -0.036 (4360 rows),-19357.069195102576,-,FALSE
+"Regression (RETQLIQ, US dollars)",HOUSECL,+,"category minus baseline, weighted mean balance: $338,966 (2922 rows) vs $43,792 (1438 rows)",61174.097602734146,+,FALSE
+Linear probability (HRETQLIQ),AGE,-,weighted correlation r = -0.030 (4360 rows),-6.813675243859834e-4,-,FALSE
+Linear probability (HRETQLIQ),INCOME_LOG1P,+,weighted correlation r = 0.478 (4360 rows),0.13966726403378085,+,FALSE
+Linear probability (HRETQLIQ),edu_hs,+,"category minus baseline, weighted share with an account: 35.8% (885 rows) vs 15.3% (390 rows)",0.10764505707614877,+,FALSE
+Linear probability (HRETQLIQ),edu_somecoll,+,"category minus baseline, weighted share with an account: 52.5% (958 rows) vs 15.3% (390 rows)",0.25783136497467535,+,FALSE
+Linear probability (HRETQLIQ),edu_bachelor,+,"category minus baseline, weighted share with an account: 75.2% (2127 rows) vs 15.3% (390 rows)",0.3607055954851871,+,FALSE
+Linear probability (HRETQLIQ),work_selfemp,-,"category minus baseline, weighted share with an account: 45.9% (932 rows) vs 64.1% (2160 rows)",-0.2191613237295663,-,FALSE
+Linear probability (HRETQLIQ),work_retired,-,"category minus baseline, weighted share with an account: 43.5% (1070 rows) vs 64.1% (2160 rows)",-0.12454214161898791,-,FALSE
+Linear probability (HRETQLIQ),work_notwork,-,"category minus baseline, weighted share with an account: 29.6% (198 rows) vs 64.1% (2160 rows)",-0.11553614589870065,-,FALSE
+Linear probability (HRETQLIQ),MARRIED,+,"category minus baseline, weighted share with an account: 65.8% (2713 rows) vs 40.5% (1647 rows)",0.07323210595065877,+,FALSE
+Linear probability (HRETQLIQ),KIDS,+,weighted correlation r = 0.023 (4360 rows),-0.021170712917799317,-,TRUE
+Linear probability (HRETQLIQ),HOUSECL,+,"category minus baseline, weighted share with an account: 64.1% (2922 rows) vs 36.2% (1438 rows)",0.13447005419796307,+,FALSE

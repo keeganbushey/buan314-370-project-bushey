@@ -1,0 +1,46 @@
+Variable 1,Variable 2,Weighted correlation r,Rows,One built from the other
+Has a retirement balance (1 = yes),"Retirement balance, log scale",0.966,4360,yes
+Household income ($),Net worth ($),0.705,4360,
+"Retirement balance, log scale","Income group (1 = lowest, 6 = highest)",0.616,4360,
+Has a retirement balance (1 = yes),"Income group (1 = lowest, 6 = highest)",0.539,4360,
+"Income group (1 = lowest, 6 = highest)",Married or partnered (1 = yes),0.5,4360,
+Retirement balance ($),"Retirement balance, log scale",0.432,4360,yes
+Retirement balance ($),"Income group (1 = lowest, 6 = highest)",0.42,4360,
+"Income group (1 = lowest, 6 = highest)",Owns home (1 = yes),0.364,4360,
+Retirement balance ($),Household income ($),0.354,4360,
+Retirement balance ($),Net worth ($),0.335,4360,yes
+Owns home (1 = yes),Age of reference person (years),0.332,4360,
+Household income ($),"Income group (1 = lowest, 6 = highest)",0.326,4360,yes
+"Retirement balance, log scale",Owns home (1 = yes),0.32,4360,
+Has a retirement balance (1 = yes),Retirement balance ($),0.293,4360,yes
+Number of children,Age of reference person (years),-0.286,4360,
+"Retirement balance, log scale",Married or partnered (1 = yes),0.284,4360,
+Owns home (1 = yes),Married or partnered (1 = yes),0.281,4360,
+Has a retirement balance (1 = yes),Owns home (1 = yes),0.266,4360,
+Has a retirement balance (1 = yes),Married or partnered (1 = yes),0.252,4360,
+Married or partnered (1 = yes),Number of children,0.223,4360,
+"Income group (1 = lowest, 6 = highest)",Net worth ($),0.209,4360,
+"Retirement balance, log scale",Household income ($),0.206,4360,
+Retirement balance ($),Owns home (1 = yes),0.19,4360,
+Retirement balance ($),Married or partnered (1 = yes),0.184,4360,
+Retirement balance ($),Age of reference person (years),0.174,4360,
+Has a retirement balance (1 = yes),Household income ($),0.156,4360,
+Household income ($),Married or partnered (1 = yes),0.151,4360,
+"Retirement balance, log scale",Net worth ($),0.148,4360,yes
+"Income group (1 = lowest, 6 = highest)",Number of children,0.13,4360,
+Household income ($),Owns home (1 = yes),0.117,4360,
+Net worth ($),Owns home (1 = yes),0.102,4360,
+Has a retirement balance (1 = yes),Net worth ($),0.1,4360,yes
+Net worth ($),Married or partnered (1 = yes),0.089,4360,
+Net worth ($),Age of reference person (years),0.088,4360,
+"Retirement balance, log scale",Age of reference person (years),0.049,4360,
+Married or partnered (1 = yes),Age of reference person (years),-0.046,4360,
+Owns home (1 = yes),Number of children,0.045,4360,
+Retirement balance ($),Number of children,-0.036,4360,
+Household income ($),Number of children,0.036,4360,
+Has a retirement balance (1 = yes),Age of reference person (years),-0.03,4360,
+Household income ($),Age of reference person (years),0.029,4360,
+Has a retirement balance (1 = yes),Number of children,0.023,4360,
+"Retirement balance, log scale",Number of children,0.013,4360,
+Net worth ($),Number of children,-0.005,4360,
+"Income group (1 = lowest, 6 = highest)",Age of reference person (years),-0.001,4360,

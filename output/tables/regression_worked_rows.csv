@@ -1,0 +1,46 @@
+row_in_processed_file,YY1,term,label,value,estimate,estimate_x_value,running_total
+1084,1090,(Intercept),Intercept,1,-479284.1103392359,-479284.1103392359,-479284.1103392359
+1084,1090,AGE,"AGE (age of reference person, years)",67,6672.313758134442,447045.0217950076,-32239.088544228347
+1084,1090,INCOME,"INCOME (household income in 2024, US dollars)",41081.081081,0.4846867872016701,19911.4572039212,-12327.631340307147
+1084,1090,edu_hs,EDCL = 2 (high school diploma or GED; base: no diploma),0,25113.68206251323,0,-12327.631340307147
+1084,1090,edu_somecoll,EDCL = 3 (some college or associate degree; base: no diploma),1,80017.88117337358,80017.88117337358,67690.24983306642
+1084,1090,edu_bachelor,EDCL = 4 (bachelor's degree or higher; base: no diploma),0,333375.7045641692,0,67690.24983306642
+1084,1090,work_selfemp,OCCAT1 = 2 (self-employed/partnership; base: works for someone else),0,45401.80243396154,0,67690.24983306642
+1084,1090,work_retired,OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else),0,-17810.343969214024,-0,67690.24983306642
+1084,1090,work_notwork,"OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)",0,74790.25380853556,0,67690.24983306642
+1084,1090,MARRIED,MARRIED (1 = married or living with partner),0,186547.87645422824,0,67690.24983306642
+1084,1090,KIDS,KIDS (number of children),0,-19357.069195102576,-0,67690.24983306642
+1084,1090,HOUSECL,HOUSECL (1 = owns home),1,61174.097602734146,61174.097602734146,128864.34743580056
+1084,1090,PREDICTED,NA,NA,NA,NA,128864.34743580036
+1084,1090,ACTUAL,NA,NA,NA,NA,2000
+1084,1090,ERROR (actual - predicted),NA,NA,NA,NA,-126864.34743580036
+1408,1416,(Intercept),Intercept,1,-479284.1103392359,-479284.1103392359,-479284.1103392359
+1408,1416,AGE,"AGE (age of reference person, years)",33,6672.313758134442,220186.35401843657,-259097.75632079935
+1408,1416,INCOME,"INCOME (household income in 2024, US dollars)",102702.7027,0.4846867872016701,49778.64300859129,-209319.11331220806
+1408,1416,edu_hs,EDCL = 2 (high school diploma or GED; base: no diploma),1,25113.68206251323,25113.68206251323,-184205.43124969484
+1408,1416,edu_somecoll,EDCL = 3 (some college or associate degree; base: no diploma),0,80017.88117337358,0,-184205.43124969484
+1408,1416,edu_bachelor,EDCL = 4 (bachelor's degree or higher; base: no diploma),0,333375.7045641692,0,-184205.43124969484
+1408,1416,work_selfemp,OCCAT1 = 2 (self-employed/partnership; base: works for someone else),0,45401.80243396154,0,-184205.43124969484
+1408,1416,work_retired,OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else),0,-17810.343969214024,-0,-184205.43124969484
+1408,1416,work_notwork,"OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)",0,74790.25380853556,0,-184205.43124969484
+1408,1416,MARRIED,MARRIED (1 = married or living with partner),1,186547.87645422824,186547.87645422824,2342.4452045334037
+1408,1416,KIDS,KIDS (number of children),2,-19357.069195102576,-38714.13839020515,-36371.69318567175
+1408,1416,HOUSECL,HOUSECL (1 = owns home),0,61174.097602734146,0,-36371.69318567175
+1408,1416,PREDICTED,NA,NA,NA,NA,-36371.69318567049
+1408,1416,ACTUAL,NA,NA,NA,NA,50000
+1408,1416,ERROR (actual - predicted),NA,NA,NA,NA,86371.69318567049
+3491,3505,(Intercept),Intercept,1,-479284.1103392359,-479284.1103392359,-479284.1103392359
+3491,3505,AGE,"AGE (age of reference person, years)",46,6672.313758134442,306926.43287418433,-172357.6774650516
+3491,3505,INCOME,"INCOME (household income in 2024, US dollars)",79081.081081,0.4846867872016701,38329.55511758466,-134028.12234746694
+3491,3505,edu_hs,EDCL = 2 (high school diploma or GED; base: no diploma),0,25113.68206251323,0,-134028.12234746694
+3491,3505,edu_somecoll,EDCL = 3 (some college or associate degree; base: no diploma),1,80017.88117337358,80017.88117337358,-54010.24117409336
+3491,3505,edu_bachelor,EDCL = 4 (bachelor's degree or higher; base: no diploma),0,333375.7045641692,0,-54010.24117409336
+3491,3505,work_selfemp,OCCAT1 = 2 (self-employed/partnership; base: works for someone else),0,45401.80243396154,0,-54010.24117409336
+3491,3505,work_retired,OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else),0,-17810.343969214024,-0,-54010.24117409336
+3491,3505,work_notwork,"OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)",0,74790.25380853556,0,-54010.24117409336
+3491,3505,MARRIED,MARRIED (1 = married or living with partner),0,186547.87645422824,0,-54010.24117409336
+3491,3505,KIDS,KIDS (number of children),0,-19357.069195102576,-0,-54010.24117409336
+3491,3505,HOUSECL,HOUSECL (1 = owns home),0,61174.097602734146,0,-54010.24117409336
+3491,3505,PREDICTED,NA,NA,NA,NA,-54010.241174092625
+3491,3505,ACTUAL,NA,NA,NA,NA,10000
+3491,3505,ERROR (actual - predicted),NA,NA,NA,NA,64010.241174092625

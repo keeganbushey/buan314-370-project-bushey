@@ -1,0 +1,13 @@
+term,label,estimate,estimate_rounded,unit,note
+(Intercept),Intercept,-479284.1103392359,-479284,US dollars,
+AGE,"AGE (age of reference person, years)",6672.313758134442,6672,US dollars per year of age,
+INCOME,"INCOME (household income in 2024, US dollars)",0.4846867872016701,0.4847,US dollars of balance per US dollar of income,"Per $10,000 of income: 4,847 dollars of balance"
+edu_hs,EDCL = 2 (high school diploma or GED; base: no diploma),25113.68206251323,25114,US dollars versus the base group,
+edu_somecoll,EDCL = 3 (some college or associate degree; base: no diploma),80017.88117337358,80018,US dollars versus the base group,
+edu_bachelor,EDCL = 4 (bachelor's degree or higher; base: no diploma),333375.7045641692,333376,US dollars versus the base group,
+work_selfemp,OCCAT1 = 2 (self-employed/partnership; base: works for someone else),45401.80243396154,45402,US dollars versus the base group,
+work_retired,OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else),-17810.343969214024,-17810,US dollars versus the base group,
+work_notwork,"OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)",74790.25380853556,74790,US dollars versus the base group,
+MARRIED,MARRIED (1 = married or living with partner),186547.87645422824,186548,US dollars versus the base group,
+KIDS,KIDS (number of children),-19357.069195102576,-19357,US dollars per child,
+HOUSECL,HOUSECL (1 = owns home),61174.097602734146,61174,US dollars versus the base group,

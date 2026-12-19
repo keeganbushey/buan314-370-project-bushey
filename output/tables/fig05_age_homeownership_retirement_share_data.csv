@@ -1,0 +1,13 @@
+Age group (AGECL),Homeownership (HOUSECL),Households (rows),Households with HRETQLIQ = 1 (rows),"% with HRETQLIQ = 1, weighted (drawn)","% with HRETQLIQ = 1, unweighted share of rows (not drawn)","Owners minus non-owners, percentage points (weighted)",Flag (fewer than 30 rows)
+Under 35,Owns,186,125,65.8,67.2,26.6,
+Under 35,Does not own,442,178,39.1,40.3,26.6,
+35–44,Owns,413,307,72.4,74.3,33.5,
+35–44,Does not own,366,137,38.9,37.4,33.5,
+45–54,Owns,582,443,71.6,76.1,30.4,
+45–54,Does not own,250,98,41.2,39.2,30.4,
+55–64,Owns,657,519,72.5,79,38.2,
+55–64,Does not own,184,65,34.3,35.3,38.2,
+65–74,Owns,649,438,55.7,67.5,35.7,
+65–74,Does not own,127,27,20,21.3,35.7,
+75 and older,Owns,435,268,47.6,61.6,19.3,
+75 and older,Does not own,69,19,28.3,27.5,19.3,

@@ -1,0 +1,5 @@
+EDCL (education of the reference person),n rows (sample households),"estimated U.S. households, millions (sum of WGT x 5)",% of households with HRETQLIQ (have quasi-liquid assets) = 0 (weighted),n rows with HRETQLIQ (have quasi-liquid assets) = 1 (holders),"25th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","median of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","75th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","mean of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)",flag (statistic based on fewer than 30 rows)
+1 = no high school diploma/GED,390,11.46,84.7,73,9100,38000,95000,105968,
+2 = high school diploma or GED,885,33.48,64.2,327,17000,50000,164000,167320,
+3 = some college or Assoc. degree,958,35.14,47.5,508,18000,66000,233000,232131,
+4 = Bachelors degree or higher,2127,54.88,24.8,1716,40000,170000,641000,618705,

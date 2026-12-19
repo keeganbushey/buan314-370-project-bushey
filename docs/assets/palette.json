@@ -1,0 +1,181 @@
+{
+  "note": "Written by scripts/08_style_sheet.R from scripts/style.R. Do not edit by hand.",
+  "variables": {
+    "HRETQLIQ": {
+      "title": "Has a retirement account",
+      "categories": [
+        {
+          "stored_value": "1",
+          "label": "Yes",
+          "color": "#0072B2"
+        },
+        {
+          "stored_value": "0",
+          "label": "No",
+          "color": "#D55E00"
+        }
+      ]
+    },
+    "EDCL": {
+      "title": "Education",
+      "categories": [
+        {
+          "stored_value": "1 = no high school diploma/GED",
+          "label": "No high school diploma/GED",
+          "color": "#BCBDDC"
+        },
+        {
+          "stored_value": "2 = high school diploma or GED",
+          "label": "High school diploma or GED",
+          "color": "#9E9AC8"
+        },
+        {
+          "stored_value": "3 = some college or Assoc. degree",
+          "label": "Some college or associate degree",
+          "color": "#756BB1"
+        },
+        {
+          "stored_value": "4 = Bachelors degree or higher",
+          "label": "Bachelor's degree or higher",
+          "color": "#54278F"
+        }
+      ]
+    },
+    "AGECL": {
+      "title": "Age group",
+      "categories": [
+        {
+          "stored_value": "1 = <35",
+          "label": "Under 35",
+          "color": "#9ECAE1"
+        },
+        {
+          "stored_value": "2 = 35-44",
+          "label": "35–44",
+          "color": "#6BAED6"
+        },
+        {
+          "stored_value": "3 = 45-54",
+          "label": "45–54",
+          "color": "#4292C6"
+        },
+        {
+          "stored_value": "4 = 55-64",
+          "label": "55–64",
+          "color": "#2171B5"
+        },
+        {
+          "stored_value": "5 = 65-74",
+          "label": "65–74",
+          "color": "#08519C"
+        },
+        {
+          "stored_value": "6 = >=75",
+          "label": "75 and older",
+          "color": "#08306B"
+        }
+      ]
+    },
+    "INCCAT": {
+      "title": "Income group by percentile",
+      "categories": [
+        {
+          "stored_value": "1",
+          "label": "0–20th",
+          "color": "#FDAE6B"
+        },
+        {
+          "stored_value": "2",
+          "label": "20–40th",
+          "color": "#FD8D3C"
+        },
+        {
+          "stored_value": "3",
+          "label": "40–60th",
+          "color": "#F16913"
+        },
+        {
+          "stored_value": "4",
+          "label": "60–80th",
+          "color": "#D94801"
+        },
+        {
+          "stored_value": "5",
+          "label": "80–90th",
+          "color": "#A63603"
+        },
+        {
+          "stored_value": "6",
+          "label": "90–100th",
+          "color": "#7F2704"
+        }
+      ]
+    },
+    "OCCAT1": {
+      "title": "Work status",
+      "categories": [
+        {
+          "stored_value": "1 = work for someone else",
+          "label": "Works for someone else",
+          "color": "#0072B2"
+        },
+        {
+          "stored_value": "2 = self-employed/partnership",
+          "label": "Self-employed/partnership",
+          "color": "#E69F00"
+        },
+        {
+          "stored_value": "3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older)",
+          "label": "Retired/disabled or not working and 65+",
+          "color": "#009E73"
+        },
+        {
+          "stored_value": "4 = other groups not working (mainly those under 65 and out of the labor force)",
+          "label": "Other not working, mainly under 65",
+          "color": "#CC79A7"
+        }
+      ]
+    },
+    "HOUSECL": {
+      "title": "Homeownership",
+      "categories": [
+        {
+          "stored_value": "1",
+          "label": "Owns",
+          "color": "#009E73"
+        },
+        {
+          "stored_value": "0",
+          "label": "Does not own",
+          "color": "#E69F00"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "DEGREE": {
+      "title": "Education",
+      "categories": [
+        {
+          "label": "Bachelor's degree or higher",
+          "color": "#54278F"
+        },
+        {
+          "label": "No bachelor's degree",
+          "color": "#8C8C8C"
+        }
+      ]
+    }
+  },
+  "diverging": {
+    "low": "#5E3C99",
+    "mid": "#FFFFFF",
+    "high": "#E66101"
+  },
+  "neutral": {
+    "ink": "#222222",
+    "muted": "#6B6B6B",
+    "grid": "#E5E5E5",
+    "single_series": "#0072B2"
+  }
+}

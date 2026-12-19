@@ -1,0 +1,49 @@
+target,column,group,rows,measure,value
+RETQLIQ,AGECL,Under 35,628,weighted mean balance (US dollars),22782
+RETQLIQ,AGECL,35–44,779,weighted mean balance (US dollars),103787
+RETQLIQ,AGECL,45–54,832,weighted mean balance (US dollars),252622
+RETQLIQ,AGECL,55–64,841,weighted mean balance (US dollars),411430
+RETQLIQ,AGECL,65–74,776,weighted mean balance (US dollars),356749
+RETQLIQ,AGECL,75 and older,504,weighted mean balance (US dollars),336017
+RETQLIQ,INCCAT,0–20th,735,weighted mean balance (US dollars),10252
+RETQLIQ,INCCAT,20–40th,736,weighted mean balance (US dollars),30466
+RETQLIQ,INCCAT,40–60th,672,weighted mean balance (US dollars),81865
+RETQLIQ,INCCAT,60–80th,703,weighted mean balance (US dollars),205804
+RETQLIQ,INCCAT,80–90th,386,weighted mean balance (US dollars),402460
+RETQLIQ,INCCAT,90–100th,1128,weighted mean balance (US dollars),1364949
+RETQLIQ,EDCL,No high school diploma/GED,390,weighted mean balance (US dollars),16206
+RETQLIQ,EDCL,High school diploma or GED,885,weighted mean balance (US dollars),59975
+RETQLIQ,EDCL,Some college or associate degree,958,weighted mean balance (US dollars),121892
+RETQLIQ,EDCL,Bachelor's degree or higher,2127,weighted mean balance (US dollars),465511
+RETQLIQ,OCCAT1,Works for someone else,2160,weighted mean balance (US dollars),188926
+RETQLIQ,OCCAT1,Self-employed/partnership,932,weighted mean balance (US dollars),369739
+RETQLIQ,OCCAT1,Retired/disabled or not working and 65+,1070,weighted mean balance (US dollars),304458
+RETQLIQ,OCCAT1,"Other not working, mainly under 65",198,weighted mean balance (US dollars),76176
+RETQLIQ,MARRIED,MARRIED = 0,1647,weighted mean balance (US dollars),86423
+RETQLIQ,MARRIED,MARRIED = 1,2713,weighted mean balance (US dollars),360093
+RETQLIQ,HOUSECL,HOUSECL = 0,1438,weighted mean balance (US dollars),43792
+RETQLIQ,HOUSECL,HOUSECL = 1,2922,weighted mean balance (US dollars),338966
+HRETQLIQ,AGECL,Under 35,628,weighted % with a balance,48.6
+HRETQLIQ,AGECL,35–44,779,weighted % with a balance,59.4
+HRETQLIQ,AGECL,45–54,832,weighted % with a balance,62.4
+HRETQLIQ,AGECL,55–64,841,weighted % with a balance,62.4
+HRETQLIQ,AGECL,65–74,776,weighted % with a balance,48.4
+HRETQLIQ,AGECL,75 and older,504,weighted % with a balance,44.2
+HRETQLIQ,INCCAT,0–20th,735,weighted % with a balance,14.1
+HRETQLIQ,INCCAT,20–40th,736,weighted % with a balance,35.6
+HRETQLIQ,INCCAT,40–60th,672,weighted % with a balance,57.8
+HRETQLIQ,INCCAT,60–80th,703,weighted % with a balance,76.3
+HRETQLIQ,INCCAT,80–90th,386,weighted % with a balance,87.2
+HRETQLIQ,INCCAT,90–100th,1128,weighted % with a balance,93.3
+HRETQLIQ,EDCL,No high school diploma/GED,390,weighted % with a balance,15.3
+HRETQLIQ,EDCL,High school diploma or GED,885,weighted % with a balance,35.8
+HRETQLIQ,EDCL,Some college or associate degree,958,weighted % with a balance,52.5
+HRETQLIQ,EDCL,Bachelor's degree or higher,2127,weighted % with a balance,75.2
+HRETQLIQ,OCCAT1,Works for someone else,2160,weighted % with a balance,64.1
+HRETQLIQ,OCCAT1,Self-employed/partnership,932,weighted % with a balance,45.9
+HRETQLIQ,OCCAT1,Retired/disabled or not working and 65+,1070,weighted % with a balance,43.5
+HRETQLIQ,OCCAT1,"Other not working, mainly under 65",198,weighted % with a balance,29.6
+HRETQLIQ,MARRIED,MARRIED = 0,1647,weighted % with a balance,40.5
+HRETQLIQ,MARRIED,MARRIED = 1,2713,weighted % with a balance,65.8
+HRETQLIQ,HOUSECL,HOUSECL = 0,1438,weighted % with a balance,36.2
+HRETQLIQ,HOUSECL,HOUSECL = 1,2922,weighted % with a balance,64.1

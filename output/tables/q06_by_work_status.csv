@@ -1,0 +1,5 @@
+OCCAT1 (work status categories for reference person),n rows (sample households),"estimated U.S. households, millions (sum of WGT x 5)",% of households with HRETQLIQ (have quasi-liquid assets) = 0 (weighted),n rows with HRETQLIQ (have quasi-liquid assets) = 1 (holders),"25th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","median of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","75th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","mean of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)",flag (statistic based on fewer than 30 rows)
+1 = work for someone else,2160,74.22,35.9,1402,19000,70000,251000,294511,
+2 = self-employed/partnership,932,16.17,54.1,615,40000,200000,740000,805361,
+3 = retired/disabled + (student/homemaker/misc. not working and age 65 or older),1070,37.8,56.5,547,75000,239000,950000,699274,
+4 = other groups not working (mainly those under 65 and out of the labor force),198,6.77,70.4,60,17000,40100,275000,257008,

@@ -1,0 +1,37 @@
+AGECL (age of the reference person),INCCAT (compute net worth and income quantiles and merge with main dataset),n rows with HRETQLIQ (have quasi-liquid assets) = 1 (holders),"median of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)",flag (statistic based on fewer than 30 rows)
+1 = <35,1 = bottom 20%,22,1700,n holder rows < 30
+1 = <35,2 = 20-40th pct,61,8000,
+1 = <35,3 = 40-60th pct,86,16000,
+1 = <35,4 = 60-80th pct,80,30000,
+1 = <35,5 = 80-90th pct,34,55000,
+1 = <35,6 = top 10%,20,92000,n holder rows < 30
+2 = 35-44,1 = bottom 20%,21,6900,n holder rows < 30
+2 = 35-44,2 = 20-40th pct,48,5150,
+2 = 35-44,3 = 40-60th pct,70,30000,
+2 = 35-44,4 = 60-80th pct,122,51000,
+2 = 35-44,5 = 80-90th pct,76,167000,
+2 = 35-44,6 = top 10%,107,460000,
+3 = 45-54,1 = bottom 20%,17,30000,n holder rows < 30
+3 = 45-54,2 = 20-40th pct,42,20000,
+3 = 45-54,3 = 40-60th pct,68,70000,
+3 = 45-54,4 = 60-80th pct,107,100000,
+3 = 45-54,5 = 80-90th pct,80,199900,
+3 = 45-54,6 = top 10%,227,593000,
+4 = 55-64,1 = bottom 20%,18,69000,n holder rows < 30
+4 = 55-64,2 = 20-40th pct,40,28000,
+4 = 55-64,3 = 40-60th pct,68,75000,
+4 = 55-64,4 = 60-80th pct,92,234000,
+4 = 55-64,5 = 80-90th pct,72,535000,
+4 = 55-64,6 = top 10%,294,1134000,
+5 = 65-74,1 = bottom 20%,14,70000,n holder rows < 30
+5 = 65-74,2 = 20-40th pct,48,100000,
+5 = 65-74,3 = 40-60th pct,66,183000,
+5 = 65-74,4 = 60-80th pct,72,308000,
+5 = 65-74,5 = 80-90th pct,40,520000,
+5 = 65-74,6 = top 10%,225,1740000,
+6 = >=75,1 = bottom 20%,8,66000,n holder rows < 30
+6 = >=75,2 = 20-40th pct,23,80000,n holder rows < 30
+6 = >=75,3 = 40-60th pct,25,106000,n holder rows < 30
+6 = >=75,4 = 60-80th pct,48,273000,
+6 = >=75,5 = 80-90th pct,31,601000,
+6 = >=75,6 = top 10%,152,1600000,

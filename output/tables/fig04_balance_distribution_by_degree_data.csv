@@ -1,0 +1,55 @@
+Education,Balance from ($),Balance to ($),Rows in bin,% of the group's households with a balance (weighted)
+Bachelor's degree or higher,40,63,1,0.03
+Bachelor's degree or higher,100,158,3,0.17
+Bachelor's degree or higher,158,251,3,0.31
+Bachelor's degree or higher,398,631,11,1.27
+Bachelor's degree or higher,1000,1585,8,0.76
+Bachelor's degree or higher,1585,2512,13,1.17
+Bachelor's degree or higher,2512,3981,12,1.6
+Bachelor's degree or higher,3981,6310,26,1.94
+Bachelor's degree or higher,6310,10000,25,2.99
+Bachelor's degree or higher,10000,15849,47,3.99
+Bachelor's degree or higher,15849,25119,58,5.56
+Bachelor's degree or higher,25119,39811,56,5.16
+Bachelor's degree or higher,39811,63096,66,7
+Bachelor's degree or higher,63096,100000,82,6.82
+Bachelor's degree or higher,100000,158489,121,9.43
+Bachelor's degree or higher,158489,251189,131,9.57
+Bachelor's degree or higher,251189,398107,118,8.33
+Bachelor's degree or higher,398107,630957,144,8.82
+Bachelor's degree or higher,630957,1000000,156,6.54
+Bachelor's degree or higher,1000000,1584893,168,7.49
+Bachelor's degree or higher,1584893,2511886,165,5.31
+Bachelor's degree or higher,2511886,3981072,132,3.28
+Bachelor's degree or higher,3981072,6309573,89,1.55
+Bachelor's degree or higher,6309573,10000000,55,0.75
+Bachelor's degree or higher,10000000,15848932,12,0.12
+Bachelor's degree or higher,15848932,25118864,11,0.02
+Bachelor's degree or higher,25118864,39810717,1,0
+Bachelor's degree or higher,39810717,63095734,1,0
+Bachelor's degree or higher,158489319,251188643,1,0
+No bachelor's degree,100,158,4,0.53
+No bachelor's degree,158,251,4,0.47
+No bachelor's degree,251,398,3,0.25
+No bachelor's degree,398,631,9,0.98
+No bachelor's degree,631,1000,7,0.87
+No bachelor's degree,1000,1585,18,1.46
+No bachelor's degree,1585,2512,28,3.3
+No bachelor's degree,2512,3981,15,1.76
+No bachelor's degree,3981,6310,50,5.06
+No bachelor's degree,6310,10000,31,2.99
+No bachelor's degree,10000,15849,59,6.79
+No bachelor's degree,15849,25119,62,7.59
+No bachelor's degree,25119,39811,80,9.76
+No bachelor's degree,39811,63096,79,9.08
+No bachelor's degree,63096,100000,74,10.83
+No bachelor's degree,100000,158489,83,11.24
+No bachelor's degree,158489,251189,74,6.82
+No bachelor's degree,251189,398107,63,6.19
+No bachelor's degree,398107,630957,62,6.34
+No bachelor's degree,630957,1000000,36,3.28
+No bachelor's degree,1000000,1584893,36,3.19
+No bachelor's degree,1584893,2511886,13,0.52
+No bachelor's degree,2511886,3981072,10,0.46
+No bachelor's degree,3981072,6309573,7,0.24
+No bachelor's degree,10000000,15848932,1,0.01

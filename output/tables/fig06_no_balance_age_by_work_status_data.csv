@@ -1,0 +1,17 @@
+Age group (AGECL),Work status (OCCAT1),Households (rows),% without a retirement balance (weighted),Flag
+Under 35,Works for someone else,517,46.3,
+Under 35,Self-employed/partnership,52,58.6,
+Under 35,Retired/disabled or not working and 65+,8,87,fewer than 30 rows
+Under 35,"Other not working, mainly under 65",51,84.4,
+35–44,Works for someone else,561,30.8,
+35–44,Self-employed/partnership,131,65,
+35–44,Retired/disabled or not working and 65+,28,81.2,fewer than 30 rows
+35–44,"Other not working, mainly under 65",59,76.5,
+45–54,Works for someone else,516,30.3,
+45–54,Self-employed/partnership,205,42.7,
+45–54,Retired/disabled or not working and 65+,59,68.5,
+45–54,"Other not working, mainly under 65",52,56.5,
+55–64,Works for someone else,391,27.6,
+55–64,Self-employed/partnership,239,54,
+55–64,Retired/disabled or not working and 65+,175,51.2,
+55–64,"Other not working, mainly under 65",36,46.5,

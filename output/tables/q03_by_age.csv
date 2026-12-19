@@ -1,0 +1,7 @@
+AGECL (age of the reference person),n rows (sample households),"estimated U.S. households, millions (sum of WGT x 5)",% of households with HRETQLIQ (have quasi-liquid assets) = 0 (weighted),n rows with HRETQLIQ (have quasi-liquid assets) = 1 (holders),"25th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","median of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","75th percentile of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)","mean of RETQLIQ (total quasi-liquid) among holders, US dollars (weighted)",flag (statistic based on fewer than 30 rows)
+1 = <35,628,26.45,51.4,303,6000,19000,52000,46866,
+2 = 35-44,779,23.38,40.6,444,17000,60000,204000,174592,
+3 = 45-54,832,21.8,37.6,541,45000,127000,410000,405016,
+4 = 55-64,841,23.21,37.6,584,60000,234000,657000,659753,
+5 = 65-74,776,22.02,51.6,465,80000,245000,801000,736394,
+6 = >=75,504,18.1,55.8,287,66000,250000,978000,760073,

@@ -1,0 +1,14 @@
+check,step,value
+"A: q04 bottom 20%, % with HRETQLIQ = 0",rows after filtering INCCAT = 1,735
+"A: q04 bottom 20%, % with HRETQLIQ = 0",of which rows with HRETQLIQ = 0,635
+"A: q04 bottom 20%, % with HRETQLIQ = 0","sum of WGT, all filtered rows",5432927.94
+"A: q04 bottom 20%, % with HRETQLIQ = 0","sum of WGT, filtered rows with HRETQLIQ = 0",4665413.89
+"A: q04 bottom 20%, % with HRETQLIQ = 0",weighted %: (sum WGT with HRETQLIQ = 0) / (sum WGT all) x 100,85.9
+"A: q04 bottom 20%, % with HRETQLIQ = 0",for comparison only: unweighted % (rows with 0 / all rows x 100),86.4
+"B: q03 age <35, median RETQLIQ among holders",rows after filtering AGECL = '1 = <35' and HRETQLIQ = 1,303
+"B: q03 age <35, median RETQLIQ among holders","sum of WGT, all filtered rows",2571294.51
+"B: q03 age <35, median RETQLIQ among holders",half of that sum,1285647.25
+"B: q03 age <35, median RETQLIQ among holders",position (after sorting RETQLIQ smallest first) of the first row whose running WGT total reaches half,149
+"B: q03 age <35, median RETQLIQ among holders",running WGT total at the row before,1284791.94
+"B: q03 age <35, median RETQLIQ among holders",running WGT total at that row,1294057.95
+"B: q03 age <35, median RETQLIQ among holders",RETQLIQ at that row = weighted median,19000

@@ -1,0 +1,15 @@
+Fitted equation: linear probability model (linear regression of the 0/1 target), weighted by WGT, all rows. Written by scripts/12_lpm.R.
+
+Predicted probability that HRETQLIQ = 1 (has a retirement account) =
+    -1.2802
+    - 0.0007 x AGE (age of reference person, years)
+    + 0.1397 x INCOME_LOG1P (natural log of 1 + household income in 2024, US dollars)
+    + 0.1076 x EDCL = 2 (high school diploma or GED; base: no diploma)
+    + 0.2578 x EDCL = 3 (some college or associate degree; base: no diploma)
+    + 0.3607 x EDCL = 4 (bachelor's degree or higher; base: no diploma)
+    - 0.2192 x OCCAT1 = 2 (self-employed/partnership; base: works for someone else)
+    - 0.1245 x OCCAT1 = 3 (retired/disabled or not working and 65+; base: works for someone else)
+    - 0.1155 x OCCAT1 = 4 (other not working, mainly under 65; base: works for someone else)
+    + 0.0732 x MARRIED (1 = married or living with partner)
+    - 0.0212 x KIDS (number of children)
+    + 0.1345 x HOUSECL (1 = owns home)

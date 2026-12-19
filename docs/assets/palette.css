@@ -1,0 +1,36 @@
+/* Written by scripts/08_style_sheet.R from scripts/style.R. Do not edit by hand. */
+:root {
+  --hretqliq-yes: #0072B2;
+  --hretqliq-no: #D55E00;
+  --edcl-no-high-school-diploma-ged: #BCBDDC;
+  --edcl-high-school-diploma-or-ged: #9E9AC8;
+  --edcl-some-college-or-associate-degree: #756BB1;
+  --edcl-bachelor-s-degree-or-higher: #54278F;
+  --agecl-under-35: #9ECAE1;
+  --agecl-35-44: #6BAED6;
+  --agecl-45-54: #4292C6;
+  --agecl-55-64: #2171B5;
+  --agecl-65-74: #08519C;
+  --agecl-75-and-older: #08306B;
+  --inccat-0-20th: #FDAE6B;
+  --inccat-20-40th: #FD8D3C;
+  --inccat-40-60th: #F16913;
+  --inccat-60-80th: #D94801;
+  --inccat-80-90th: #A63603;
+  --inccat-90-100th: #7F2704;
+  --occat1-works-for-someone-else: #0072B2;
+  --occat1-self-employed-partnership: #E69F00;
+  --occat1-retired-disabled-or-not-working-and-65: #009E73;
+  --occat1-other-not-working-mainly-under-65: #CC79A7;
+  --housecl-owns: #009E73;
+  --housecl-does-not-own: #E69F00;
+  --degree-bachelor-s-degree-or-higher: #54278F;
+  --degree-no-bachelor-s-degree: #8C8C8C;
+  --diverging-low: #5E3C99;
+  --diverging-mid: #FFFFFF;
+  --diverging-high: #E66101;
+  --ink: #222222;
+  --muted: #6B6B6B;
+  --grid: #E5E5E5;
+  --single-series: #0072B2;
+}
