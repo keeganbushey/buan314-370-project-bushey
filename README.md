@@ -1,6 +1,6 @@
 # Who Has Retirement Savings? Describing and Predicting US Households' Retirement Accounts from the 2025 Survey of Consumer Finances
 
-**Author:** [YOUR FIRST NAME] Bushey
+**Author:** Keegan Bushey
 **Course:** BUAN 314-370, Descriptive Analytics
 
 A fully reproducible exploratory and predictive analysis in R. Every number, table and figure comes from the scripts in `scripts/`, starting from the untouched files in `data/raw/`. One command rebuilds all of it.
@@ -17,9 +17,9 @@ Both predictive models are ordinary linear regressions weighted by the survey we
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | [LINK TO STATIC REPORT] |
+| Static report (PDF) | Not yet published; it will be in `report/static/` |
 | Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ |
-| Video recording | [LINK TO RECORDING] |
+| Video recording | Not yet recorded; the link will be in `presentation/README.md` |
 
 ## Data: source, license and how to obtain it
 
@@ -139,4 +139,8 @@ What each script does, what it reads and what it writes. The "Reads" column come
 
 ## AI-use statement
 
-[YOUR AI-USE STATEMENT]
+I used Claude Code (Anthropic's Claude, model Claude Opus 5.5), running in the Claude desktop app, as a coding and documentation assistant throughout this project.
+
+- **What the AI did.** It wrote and ran all of the R code in `scripts/`, drafted the documentation files, drew the figures, and checked its own work with scripted checks (25 validation checks, title-number checks in the figure script, and hand-worked predictions that must equal the models' predictions). It also proposed candidate predictors with evidence, drafted the expected-direction sentences (after the models were fitted, as labelled in `predictive_problem.md`) and drafted the interpretation of the model estimates, which I reviewed and adopted.
+- **What I decided.** I wrote the problem statements, chose the data set, approved or rejected each cleaning step, chose to weight all results by the survey weight, chose the predictors for both models and the three scenario cases, set the rules for how results are reported (counts beside every statistic, no causal wording, no interpretation in figure titles), and approved every commit and push.
+- **How I checked it.** Every number, table and figure comes from a script that anyone can rerun with one command; nothing was typed in by hand. Every request I made and what came back is recorded in [prompt_log.md](documentation/prompt_log.md), and my assessment of the AI as a partner is in [postmortem.md](documentation/postmortem.md).
