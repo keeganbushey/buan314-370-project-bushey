@@ -18,7 +18,7 @@ Both predictive models are ordinary linear regressions weighted by the survey we
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | Not yet published; it will be in `report/static/` |
-| Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ |
+| Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ (in progress: the page is a placeholder for now) |
 | Video recording | Not yet recorded; the link will be in `presentation/README.md` |
 
 ## Data: source, license and how to obtain it
@@ -38,7 +38,7 @@ Full record, with the publisher's own wording for every claim: [data_provenance.
 
 | Software | Version used | Notes |
 |---|---|---|
-| R | 4.6.1 | R 4.3 or newer should work. https://cran.r-project.org |
+| R | 4.6.1 | Tested only on 4.6.1; use it if you can. https://cran.r-project.org |
 | RStudio Desktop | any recent version | https://posit.co/download/rstudio-desktop/ |
 | dplyr | 1.2.1 | locked in `renv.lock` |
 | readr | 2.2.0 | locked in `renv.lock` |
@@ -67,7 +67,7 @@ The master script runs each numbered script in its own fresh R session, with `se
 
 **Expected run time:** about 30–35 seconds once packages are installed (including the version check). That was measured on 2026-12-19 on an Apple-silicon Mac, from a fresh copy with every output deleted. The slowest step is `03_profile_data.R` (about 8 s). Add a few minutes on the first run for package installation.
 
-**How to tell it worked.** Step 6 must pass, because the run stops otherwise. These key numbers should match:
+**How to tell it worked.** The run reaches `All done` only if `06_validate.R` passes its 25 data checks; it stops otherwise. These key numbers should match:
 
 | Result | Expected | File |
 |---|---|---|
@@ -76,7 +76,7 @@ The master script runs each numbered script in its own fresh R session, with `se
 | Linear probability model R² (weighted) | 0.328 | `output/tables/lpm_fit.csv` |
 | Share classified correctly vs always guessing "yes" (weighted) | 76.2% vs 54.5% | `output/tables/lpm_fit.csv` |
 
-On Windows or Linux, the PDF figures are drawn with R's built-in `pdf()` device, so their fonts may differ slightly. The numbers and PNG figures are unaffected.
+If you compare your files with the ones in this repository: tables, data files and PNG figures should be identical byte for byte; each PDF figure stores the time it was made, so PDFs differ in that stamp only. On Windows or Linux, the PDF figures are drawn with R's built-in `pdf()` device, so their fonts may differ slightly. The numbers and PNG figures are unaffected.
 
 ## Folder map
 
