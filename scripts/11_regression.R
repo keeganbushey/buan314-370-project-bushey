@@ -160,7 +160,8 @@ pdf_device <- function(filename, ...) {
   else grDevices::pdf(file = filename, ..., encoding = "WinAnsi.enc")
 }
 save_png_pdf <- function(plot, stem, height = 5) {
-  ggsave(file.path("output/figures", paste0(stem, ".png")), plot, width = 6.5, height = height, dpi = 300, bg = "white")
+  ggsave(file.path("output/figures", paste0(stem, ".png")), plot, width = 6.5, height = height, dpi = 300, bg = "white",
+         device = ragg::agg_png)   # PNGs drawn with ragg, named so its version is recorded
   ggsave(file.path("output/figures", paste0(stem, ".pdf")), plot, width = 6.5, height = height, device = pdf_device, bg = "white")
   message("Saved output/figures/", stem, ".png and .pdf")
 }

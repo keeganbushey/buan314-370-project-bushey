@@ -194,7 +194,8 @@ p09 <- ggplot(pl, aes(x = p, weight = w_panel, fill = hret)) +
   theme_project(11)
 for (ext in c("png", "pdf")) {
   f <- file.path("output/figures", paste0("fig09_lpm_predicted_probability.", ext))
-  if (ext == "png") ggsave(f, p09, width = 6.5, height = 5.6, dpi = 300, bg = "white")
+  if (ext == "png") ggsave(f, p09, width = 6.5, height = 5.6, dpi = 300, bg = "white",
+                          device = ragg::agg_png)   # PNGs drawn with ragg, named so its version is recorded
   else ggsave(f, p09, width = 6.5, height = 5.6, device = pdf_device, bg = "white")
 }
 message("Saved output/figures/fig09_lpm_predicted_probability.png and .pdf")

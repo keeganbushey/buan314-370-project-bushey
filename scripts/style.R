@@ -170,6 +170,6 @@ fig_size <- list(report = c(width = 6.5, height = 4.5),
 save_fig <- function(plot, name, size = "report") {
   ggsave(file.path("output/figures", name), plot,
          width = fig_size[[size]][["width"]], height = fig_size[[size]][["height"]],
-         dpi = 300, bg = "white")
+         dpi = 300, bg = "white", device = ragg::agg_png)
   message("Saved output/figures/", name)
 }

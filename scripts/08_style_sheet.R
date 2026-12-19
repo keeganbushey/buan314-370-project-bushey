@@ -145,5 +145,6 @@ p <- ggplot(sw, aes(x = order, y = row)) +
                         "ColorBrewer single-hue ramps for ordered groups). Simulation: colorspace package.")) +
   theme_project(10) +
   theme(panel.grid = element_blank(), legend.position = "none")
-ggsave("output/figures/style_palette.png", p, width = 10, height = 13, dpi = 300, bg = "white")
+ggsave("output/figures/style_palette.png", p, width = 10, height = 13, dpi = 300, bg = "white",
+       device = ragg::agg_png)   # PNGs drawn with ragg, named so its version is recorded
 message("Saved output/figures/style_palette.png")

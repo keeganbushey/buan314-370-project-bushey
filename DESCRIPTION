@@ -1,0 +1,19 @@
+Type: Project
+Title: Retirement savings of US households, 2025 Survey of Consumer Finances
+Description: Not an R package. Imports lists every package the scripts in
+    scripts/ load or call (checked by scripts/15_package_record.R); renv locks
+    these and their dependencies in renv.lock. ragg is listed because ggsave()
+    draws the PNG figures with it.
+Imports:
+    colorspace,
+    dplyr,
+    ggplot2,
+    jsonlite,
+    openssl,
+    ragg,
+    readr,
+    renv,
+    scales,
+    stringr,
+    tibble,
+    tidyr

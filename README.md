@@ -40,27 +40,32 @@ Full record, with the publisher's own wording for every claim: [data_provenance.
 |---|---|---|
 | R | 4.6.1 | R 4.3 or newer should work. https://cran.r-project.org |
 | RStudio Desktop | any recent version | https://posit.co/download/rstudio-desktop/ |
-| tidyverse (dplyr, readr, tidyr, stringr, tibble, ggplot2) | 2.0.0 (ggplot2 4.0.3) | installed automatically |
-| scales | 1.4.0 | installed automatically |
-| janitor | 2.2.1 | installed automatically |
-| knitr | 1.51 | installed automatically |
-| openssl | 2.4.2 | installed automatically |
-| colorspace | 2.1-4 | installed automatically |
-| jsonlite | 2.0.0 | installed automatically |
+| dplyr | 1.2.1 | locked in `renv.lock` |
+| readr | 2.2.0 | locked in `renv.lock` |
+| tidyr | 1.3.2 | locked in `renv.lock` |
+| stringr | 1.6.0 | locked in `renv.lock` |
+| tibble | 3.3.1 | locked in `renv.lock` |
+| ggplot2 | 4.0.3 | locked in `renv.lock` |
+| ragg | 1.5.2 | locked in `renv.lock` (draws the PNG figures) |
+| scales | 1.4.0 | locked in `renv.lock` |
+| colorspace | 2.1-4 | locked in `renv.lock` |
+| jsonlite | 2.0.0 | locked in `renv.lock` |
+| openssl | 2.4.2 | locked in `renv.lock` |
+| renv | 1.3.1 | installs itself on first run (needs internet) |
 
-The exact versions from the last run are in `output/session_info.txt`. The first run needs internet access to install packages.
+**Exact versions are locked.** Package updates can change results, so `renv.lock` records the exact version of all 49 packages the analysis uses: the 12 above, which the scripts load (found by reading the scripts), plus the 37 they depend on, all from CRAN, for R 4.6.1. A plain-text copy, with the scripts that use each package and a check that none is missing, is in [package_versions.txt](documentation/package_versions.txt). When you run the master script, the [renv](https://rstudio.github.io/renv/) package installs any package that is missing or at a different version, at the locked version, into `renv/library/` inside this folder. Your other R projects are not touched. The script then checks all 49 versions and stops if any differs. The first run needs internet access and can take several minutes. On Windows, a package version that is no longer the newest may need [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to install. If your R version is not 4.6.1, the script says so; package versions are still matched. The versions loaded in the last run are in `output/session_info.txt`.
 
 ## How to run everything (R and RStudio only)
 
 1. **Download.** On https://github.com/keeganbushey/buan314-370-project-bushey, click the green **Code** button, choose **Download ZIP**, and unzip it.
 2. **Open the project.** In the unzipped folder, double-click `buan314-370-project-bushey.Rproj`. RStudio opens with the project folder as its working folder.
 3. **Start clean.** In RStudio's menu choose **Session → Restart R**.
-4. **Run.** In the RStudio **Console**, type `source("scripts/00_run_all.R")` and press Enter. On the first run, missing packages are installed first, which takes a few minutes.
-5. **Check.** Each step prints a line like `[ 9/14] done  09_figures.R  2.7 s  18 file(s) written`, followed by the files that step wrote. The run ends with `All done: 14 scripts in … seconds`. Results are in `output/`, and the full list of files written is in `output/run_report.csv`.
+4. **Run.** In the RStudio **Console**, type `source("scripts/00_run_all.R")` and press Enter. On the first run, renv installs the exact package versions in `renv.lock` before the analysis starts, which can take several minutes.
+5. **Check.** The run first prints `All 49 packages match renv.lock.` Then each step prints a line like `[ 9/15] done  09_figures.R  2.7 s  18 file(s) written`, followed by the files that step wrote. The run ends with `All done: 15 scripts in … seconds`. Results are in `output/`, and the full list of files written is in `output/run_report.csv`.
 
 The master script runs each numbered script in its own fresh R session, with `set.seed(314)`. No script can depend on anything left in memory by an earlier one. If a step fails, the run stops at that step and prints the last lines of its log (`output/run_logs/`).
 
-**Expected run time:** about 25 seconds once packages are installed. That was measured on 2026-12-19 on an Apple-silicon Mac, from a fresh copy with every output deleted. The slowest step is `03_profile_data.R` (about 8 s). Add a few minutes on the first run for package installation.
+**Expected run time:** about 30–35 seconds once packages are installed (including the version check). That was measured on 2026-12-19 on an Apple-silicon Mac, from a fresh copy with every output deleted. The slowest step is `03_profile_data.R` (about 8 s). Add a few minutes on the first run for package installation.
 
 **How to tell it worked.** Step 6 must pass, because the run stops otherwise. These key numbers should match:
 
@@ -79,12 +84,15 @@ On Windows or Linux, the PDF figures are drawn with R's built-in `pdf()` device,
 buan314-370-project-bushey/
 ├── README.md                          this file
 ├── buan314-370-project-bushey.Rproj   open this in RStudio
+├── renv.lock                          exact versions of all 49 R packages used (reinstallable)
+├── .Rprofile, renv/                   switch on the locked package library (renv/library/ is not tracked)
+├── DESCRIPTION                        list of packages renv locks (not an R package)
 ├── CLAUDE.md                          standing rules given to the AI assistant
 ├── .gitignore                         files Git never tracks
 ├── data/
 │   ├── raw/                           files exactly as downloaded; never edited
 │   └── processed/                     analysis file and the two fitted models (.rds)
-├── scripts/                           00_run_all.R, numbered steps 01–14, and style.R
+├── scripts/                           00_run_all.R, numbered steps 01–15, and style.R
 ├── output/
 │   ├── tables/                        every summary table (CSV) and model equation (TXT)
 │   ├── figures/                       figures 1–9 and the palette sheet (PNG 300 dpi + PDF)
@@ -104,7 +112,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
-| `00_run_all.R` | Runs 01–14 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
+| `00_run_all.R` | Installs and checks the exact package versions in `renv.lock`; runs 01–15 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/`, `renv.lock` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
 | `01_download_data.R` | Downloads the raw files only if missing, checks their SHA-256 fingerprints, never overwrites; writes the download record | Federal Reserve website (only for missing files) | `data/raw/*` (only if missing); download record in `documentation/data_provenance.md` |
 | `02_check_unit.R` | Tests that one raw row is one family in one of five imputed versions, and that `Y1` identifies each row | `data/raw/SCFP2025.csv` | `output/tables/unit_checks.csv` |
 | `03_profile_data.R` | Profiles every raw column and lists the problems found (report only) | `data/raw/SCFP2025.csv`, `bulletin.macro.txt`, `unit_checks.csv` | `documentation/data_audit.md` |
@@ -119,6 +127,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 | `12_lpm.R` | Weighted linear probability model of `HRETQLIQ` (1 = yes); predictions not trimmed; share outside 0–1; two-by-two table at 0.5; share correct vs majority guess | processed file, `style.R` | `data/processed/model_lpm.rds`; `output/tables/lpm_estimates.csv`, `_equation.txt`, `_fit.csv`, `_two_by_two.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figure 9 |
 | `13_scenarios.R` | Both models' predictions for the owner's three intake-form cases; range check of every predictor value; case 2 worked by hand | both `.rds` models, processed file | `output/tables/scenario_predictions.csv`, `scenario_range_check.csv`, `scenario_worked_case2.csv` |
 | `14_direction_check.R` | Expected (one-at-a-time) vs fitted direction of every slope; facts behind the reversals | processed file, both `.rds` models | `output/tables/slope_direction_check.csv`, `slope_direction_support.csv` |
+| `15_package_record.R` | Reads the scripts to find every package they load or call; compares with `renv.lock`; lists any missing; writes the plain-text version record | `scripts/*.R`, `renv.lock`, `DESCRIPTION` | `documentation/package_versions.txt`, `output/tables/package_record.csv` |
 | `style.R` | Shared labels, colours, theme and caption (not a numbered step; loaded by figure scripts) | — | — |
 
 ## Documentation
@@ -134,6 +143,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 | [style_guide.md](documentation/style_guide.md) | Colours, labels and figure conventions |
 | [interactive_plan.md](documentation/interactive_plan.md) | Plan for the interactive report |
 | [predictive_problem.md](documentation/predictive_problem.md) | Predictive question, predictor choices, expected directions, interpretation |
+| [package_versions.txt](documentation/package_versions.txt) | R version and every package version used, how to restore them, and renv.lock word for word |
 | [prompt_log.md](documentation/prompt_log.md) | Every request to the AI assistant and what was kept or changed |
 | [postmortem.md](documentation/postmortem.md) | Assessment of the AI assistant as a partner |
 

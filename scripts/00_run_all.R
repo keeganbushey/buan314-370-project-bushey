@@ -13,6 +13,7 @@
 #           documentation/ files written by scripts 01, 03, 05,
 #           output/run_report.csv (one row per file written: step, file, size),
 #           output/session_info.txt (R and package versions used)
+# Packages: exact versions in renv.lock, installed by renv into renv/library/
 # =============================================================================
 
 # --- 1. Make sure we are in the project root ---------------------------------
@@ -22,13 +23,36 @@ if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
 }
 run_start <- Sys.time()
 
-# --- 2. Packages the project needs (add new ones here) -----------------------
-packages <- c("tidyverse", "janitor", "knitr", "openssl", "colorspace", "jsonlite")
+# --- 2. Exact package versions (renv.lock) -----------------------------------
+# renv.lock lists every package the project uses, with the exact version the
+# owner used (the packages the scripts load, plus their dependencies; all from CRAN). renv
+# installs those versions into renv/library/ inside this folder, separate from
+# the reader's other R work, and the check below stops the run if any loaded
+# version differs. To add a package: add it to `packages`, install it, then
+# list it under Imports in DESCRIPTION, run renv::snapshot() and commit
+# renv.lock.
+packages <- c("colorspace", "dplyr", "ggplot2", "jsonlite", "openssl", "ragg", "readr",
+              "scales", "stringr", "tibble", "tidyr")   # same list as Imports in DESCRIPTION
 
-missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing) > 0) {
-  message("Installing missing packages: ", paste(missing, collapse = ", "))
-  install.packages(missing, repos = "https://cloud.r-project.org")
+if (Sys.getenv("RENV_PROJECT") == "") source(".Rprofile")   # e.g. run with --vanilla
+message("Checking package versions against renv.lock (first run installs them; this can take several minutes) ...")
+renv::restore(prompt = FALSE)
+
+lock <- jsonlite::fromJSON("renv.lock", simplifyVector = FALSE)
+wanted <- vapply(lock$Packages, function(p) p$Version, character(1))
+have   <- vapply(names(wanted), function(p)
+  tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_),   # the copy R will load
+  character(1))
+same <- mapply(function(h, w) !is.na(h) && package_version(h) == package_version(w), have, wanted)
+bad  <- names(wanted)[!same]
+if (length(bad) > 0) {
+  stop("These packages are not at the version in renv.lock:\n",
+       paste0("  ", bad, ": have ", have[bad], ", need ", wanted[bad], collapse = "\n"))
+}
+message(sprintf("All %d packages match renv.lock.", length(wanted)))
+if (as.character(getRversion()) != lock$R$Version) {
+  message("Note: this is R ", getRversion(), "; the results were produced with R ",
+          lock$R$Version, ". Package versions match; R itself differs.")
 }
 
 # --- 3. Make sure output folders exist ---------------------------------------
@@ -57,9 +81,11 @@ for (i in seq_along(scripts)) {
   before <- snapshot()
   t0 <- Sys.time()
   log_file <- file.path(log_dir, sub("\\.R$", ".log", basename(s)))
-  # A new R process: starts empty, sets the seed, runs the script, ends.
+  # A new R process: starts empty (no saved workspace), loads only the
+  # project's .Rprofile (which switches on the locked package library),
+  # sets the seed, runs the script, ends.
   status <- system2(rscript,
-                    c("--no-save", "--no-restore", "--no-init-file", "-e",
+                    c("--no-save", "--no-restore", "-e",
                       shQuote(sprintf("set.seed(314); source('%s', echo = FALSE)", s))),
                     stdout = log_file, stderr = log_file)
   secs <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
@@ -90,7 +116,7 @@ writeLines(capture.output(sessionInfo()), "output/session_info.txt")
 # between the marker lines at the bottom of .gitignore.
 size_limit <- 50 * 1024^2
 all_files  <- list.files(".", recursive = TRUE, all.files = TRUE, no.. = TRUE)
-all_files  <- all_files[!grepl("^\\.git/", all_files)]
+all_files  <- all_files[!grepl("^\\.git/|^renv/(library|root)/", all_files)]
 big_files  <- sort(all_files[file.size(all_files) > size_limit])
 
 gi        <- readLines(".gitignore")

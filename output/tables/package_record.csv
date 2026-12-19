@@ -1,0 +1,51 @@
+role,package,version,source,used_by
+loaded by the scripts,colorspace,2.1-4,CRAN,08_style_sheet.R
+loaded by the scripts,dplyr,1.2.1,CRAN,"02_check_unit.R, 03_profile_data.R, 04_clean_data.R, 05_write_codebook.R, 06_validate.R, 07_explore.R, 08_style_sheet.R, 09_figures.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 13_scenarios.R, 14_direction_check.R, 15_package_record.R"
+loaded by the scripts,ggplot2,4.0.3,CRAN,"08_style_sheet.R, 09_figures.R, 11_regression.R, 12_lpm.R, style.R"
+loaded by the scripts,jsonlite,2.0.0,CRAN,"00_run_all.R, 08_style_sheet.R, 15_package_record.R"
+loaded by the scripts,openssl,2.4.2,CRAN,01_download_data.R
+loaded by the scripts,ragg,1.5.2,CRAN,"08_style_sheet.R, 09_figures.R, 11_regression.R, 12_lpm.R, style.R"
+loaded by the scripts,readr,2.2.0,CRAN,"01_download_data.R, 02_check_unit.R, 03_profile_data.R, 04_clean_data.R, 05_write_codebook.R, 06_validate.R, 07_explore.R, 08_style_sheet.R, 09_figures.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 13_scenarios.R, 14_direction_check.R, 15_package_record.R"
+loaded by the scripts,renv,1.3.1,CRAN,"00_run_all.R, 15_package_record.R"
+loaded by the scripts,scales,1.4.0,CRAN,"09_figures.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 14_direction_check.R"
+loaded by the scripts,stringr,1.6.0,CRAN,"08_style_sheet.R, 09_figures.R, 11_regression.R, 12_lpm.R, style.R"
+loaded by the scripts,tibble,3.3.1,CRAN,"02_check_unit.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 13_scenarios.R"
+loaded by the scripts,tidyr,1.3.2,CRAN,"07_explore.R, 08_style_sheet.R, 09_figures.R, 10_predictor_candidates.R"
+loaded by the scripts (ships with R),grDevices,4.6.1,part of R,"09_figures.R, 11_regression.R, 12_lpm.R"
+dependency (installed with the packages above),R6,2.6.1,CRAN,
+dependency (installed with the packages above),RColorBrewer,1.1-3,CRAN,
+dependency (installed with the packages above),S7,0.2.2,CRAN,
+dependency (installed with the packages above),askpass,1.2.1,CRAN,
+dependency (installed with the packages above),base64enc,0.1-6,CRAN,
+dependency (installed with the packages above),bit,4.6.0,CRAN,
+dependency (installed with the packages above),bit64,4.8.6,CRAN,
+dependency (installed with the packages above),cli,3.6.6,CRAN,
+dependency (installed with the packages above),clipr,0.8.1,CRAN,
+dependency (installed with the packages above),cpp11,0.5.5,CRAN,
+dependency (installed with the packages above),crayon,1.5.3,CRAN,
+dependency (installed with the packages above),farver,2.1.2,CRAN,
+dependency (installed with the packages above),generics,0.1.4,CRAN,
+dependency (installed with the packages above),glue,1.8.1,CRAN,
+dependency (installed with the packages above),gtable,0.3.6,CRAN,
+dependency (installed with the packages above),hms,1.1.4,CRAN,
+dependency (installed with the packages above),isoband,0.3.0,CRAN,
+dependency (installed with the packages above),labeling,0.4.3,CRAN,
+dependency (installed with the packages above),lifecycle,1.0.5,CRAN,
+dependency (installed with the packages above),magrittr,2.0.5,CRAN,
+dependency (installed with the packages above),pillar,1.11.1,CRAN,
+dependency (installed with the packages above),pkgconfig,2.0.3,CRAN,
+dependency (installed with the packages above),prettyunits,1.2.0,CRAN,
+dependency (installed with the packages above),progress,1.2.3,CRAN,
+dependency (installed with the packages above),purrr,1.2.2,CRAN,
+dependency (installed with the packages above),rlang,1.3.0,CRAN,
+dependency (installed with the packages above),stringi,1.8.9,CRAN,
+dependency (installed with the packages above),sys,3.4.3,CRAN,
+dependency (installed with the packages above),systemfonts,1.3.2,CRAN,
+dependency (installed with the packages above),textshaping,1.0.5,CRAN,
+dependency (installed with the packages above),tidyselect,1.2.1,CRAN,
+dependency (installed with the packages above),tzdb,0.5.0,CRAN,
+dependency (installed with the packages above),utf8,1.2.6,CRAN,
+dependency (installed with the packages above),vctrs,0.7.3,CRAN,
+dependency (installed with the packages above),viridisLite,0.4.3,CRAN,
+dependency (installed with the packages above),vroom,1.7.1,CRAN,
+dependency (installed with the packages above),withr,3.0.3,CRAN,

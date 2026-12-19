@@ -65,3 +65,9 @@ id_ed25519*
 # Do not edit between the markers by hand.
 # >>> large files (auto-generated) >>>
 # <<< large files (auto-generated) <<<
+
+# --- renv (exact package versions) ------------------------------------------
+# renv.lock, .Rprofile, renv/activate.R and renv/settings.json are tracked;
+# the installed packages and renv's working folders are not.
+renv/root/
+renv/library/
