@@ -1,5 +1,7 @@
 # Who Has Retirement Savings? Describing and Predicting US Households' Retirement Accounts from the 2025 Survey of Consumer Finances
 
+**Interactive report (live):** https://keeganbushey.github.io/buan314-370-project-bushey/
+
 **Author:** Keegan Bushey
 **Course:** BUAN 314-370, Descriptive Analytics
 
@@ -17,7 +19,7 @@ Both predictive models are ordinary linear regressions weighted by the survey we
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | Not yet published; it will be in `report/static/` |
+| Static report (PDF) | [`report/report_overleaf.pdf`](report/report_overleaf.pdf), compiled on Overleaf from the LaTeX source in `report/static/` |
 | Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ (one self-contained file, `docs/index.html`, written by hand; `scripts/17_page_data.R` writes its data into a marked block. It opens offline by double-clicking. Every figure and table of the static report is drawn by the page itself, plus a segment explorer) |
 | Video recording | Not yet recorded; the link will be in `presentation/README.md` |
 
