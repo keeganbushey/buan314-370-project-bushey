@@ -1,0 +1,15 @@
+% sections/03_data_preparation.tex -- part of the static report; loaded by main.tex.
+\section{Data preparation}
+\label{sec:prep}
+
+The raw file has \RawRows{} rows. Only the decisions below change what the analysis can say; the full step-by-step log is Appendix~\ref{app:wrangling}.
+% Claude: the next sentence was added by Claude so that the wrangling-log table is referred to in the text.
+Table~\ref{tab:wrangling} lists every step.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Keep one version of each household.} \emph{Reason:} both problem statements are about households, so each household should count once. \emph{Effect:} \RawRows{} $\rightarrow$ \Households{} rows (\RowsRemoved{} removed). The cost is that the analysis ignores the small differences between the \ImplicatesWord{} versions, so it slightly understates uncertainty.
+  \item \textbf{Keep extreme balances and incomes.} \emph{Reason:} the very large values are real households, which the survey samples on purpose, not errors. \emph{Effect:} no rows removed. Medians and multiplying (logarithmic) scales are used so that these values do not dominate the summaries.
+  \item \textbf{No missing values to handle.} \emph{Reason:} the published file already has missing answers filled in, and a check found none left. \emph{Effect:} no rows removed.
+  \item \textbf{Recode and label.} Yes/no answers recoded to 1/0 and category codes replaced by the Federal Reserve's own labels, so that they can be used in correlations and models. \emph{Effect:} no rows removed.
+  \item \textbf{Use the survey weights throughout.} \emph{Reason:} the sample over-represents wealthy households; unweighted results would overstate how much Americans have saved. \emph{Effect:} no rows removed; every percentage, median and model is weighted.
+\end{enumerate}

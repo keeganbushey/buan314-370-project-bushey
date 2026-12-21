@@ -1,14 +1,15 @@
 % =============================================================================
 % main.tex -- Static report for BUAN 314-370 (compile on Overleaf with pdfLaTeX)
 %
-% Every number in this file comes from numbers.tex, and the appendices from
-% appendix_*.tex; all are written by scripts/16_report_assets.R from the
-% analysis outputs and the project's documentation. Every figure comes from
-% scripts/09_figures.R, 11_regression.R and 12_lpm.R. Do not type numbers into
-% this file: rerun scripts/00_run_all.R and upload the new files.
-%
-% Yellow boxes marked "Draft by Claude" hold interpretation, reasons and
-% recommendations drafted by the AI assistant for the author to rewrite.
+% This main file holds the layout; the text is in sections/ (one file per
+% section). Written by scripts/16_report_assets.R, never by hand:
+%   numbers.tex  -- every number quoted in the text
+%   tables/      -- every table, built from the files in output/tables/
+%   appendices/  -- codebook, wrangling log and AI-use statement
+%   figures/     -- copies of the figures in output/figures/
+% references.bib holds the bibliography, including the data citation.
+% Do not type numbers into the text: rerun scripts/00_run_all.R and upload
+% the new files.
 % =============================================================================
 \documentclass[11pt,letterpaper]{article}
 
@@ -26,7 +27,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
 
 \graphicspath{{figures/}{./}}
@@ -37,16 +38,12 @@
 \newcommand{\InteractiveURL}{\url{https://keeganbushey.github.io/buan314-370-project-bushey/}}
 \newcommand{\RecordingURL}{\textcolor{red}{[recording link: add when recorded]}}
 
-% Box for the parts the author must rewrite in their own words
-\newtcolorbox{draftbox}{colback=yellow!8, colframe=orange!75!black, boxrule=0.6pt,
-  arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, fonttitle=\small\bfseries,
-  title={Draft by Claude -- rewrite in your own words before submitting}}
-
 \setlist{itemsep=2pt, topsep=4pt}
 \setlength{\parskip}{4pt}
 \newcommand{\figw}{0.86\linewidth}
 
 \begin{document}
+
 
 % =============================================================================
 \begin{titlepage}
@@ -54,7 +51,7 @@
 \vspace*{3cm}
 {\LARGE\bfseries Who Has Retirement Savings?\par}
 \vspace{0.4cm}
-{\large Describing and Predicting US Households' Retirement Savings\\ from the 2025 Survey of Consumer Finances\par}
+{\large Describing and Predicting US Households' Retirement Savings\\ from the \SurveyYear{} Survey of Consumer Finances\par}
 \vspace{1.5cm}
 {\large Keegan Bushey\par}
 \vspace{0.3cm}
@@ -71,412 +68,47 @@ Recording: & \RecordingURL \\
 \end{titlepage}
 
 % =============================================================================
-\section*{Executive summary}
-\addcontentsline{toc}{section}{Executive summary}
-
-\begin{draftbox}
-A wealth management firm's business development manager wants to know which US households already hold retirement savings the firm could manage, which hold none, and whether a prospect's intake form can tell the two apart.
-
-Using the Federal Reserve's 2025 Survey of Consumer Finances (\Households{} households, weighted to represent all US households), three findings stand out:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Nearly half have nothing.} \NoAcctPct{} of households have no retirement savings at all.
-  \item \textbf{The money is concentrated.} The top 10\% of earners hold \TopTenDollarPct{} of all retirement dollars; the bottom 40\% hold \BottomFortyDollarPct. Among savers, the median balance is \HolderMedian.
-  \item \textbf{Education, homeownership and work status divide households.} \EduBachelorHas{} of college-educated households have savings, against \EduNoDiplomaHas{} without a diploma; homeowners lead non-owners by \OwnerGapMin{} to \OwnerGapMax{} points at every age; the self-employed more often have nothing, but savers among them hold the most.
-\end{enumerate}
-
-Using only the seven intake-form answers, a simple model classifies \LpmCorrect{} of households correctly as having savings or not (always guessing ``yes'' gets \LpmMajority). It cannot predict how much a household holds: the balance model's typical error, \RegRMSE, exceeds the average balance.
-
-\textbf{Recommendation:} target balance-management outreach at higher-income, college-educated homeowners aged 45--74; build a separate offer for the self-employed; use the intake model to sort prospects, not to forecast dollars; and add a question about workplace retirement plans to the form.
-\end{draftbox}
+\input{sections/00_executive_summary}
 
 \newpage
 \tableofcontents
 \newpage
 
-% =============================================================================
-\section{Introduction}
-\label{sec:intro}
-
-\textbf{Setting and decision-maker.} The decision-maker is the business development manager of a wealth management firm. The firm earns fees on the assets it manages, so the manager wants to find two kinds of prospects: households that \emph{already} hold retirement savings that could be moved to the firm, and households with \emph{no} retirement savings yet, who might open their first account. Before a first meeting, the manager knows only what the prospect wrote on the firm's intake form.
-
-\textbf{Problem statements.} The project set out three problem statements.
-
-\textbf{1. Descriptive.} ``For this project, I'm looking at retirement savings from the point of view of a business development manager at a wealth management firm. Using the Federal Reserve's 2025 Survey of Consumer Finances, where each row is one US household, I want to see how much households have in retirement accounts (in US dollars) and what percent have no retirement account at all. I'll break this down by age, income, education, work status, marital status, and homeownership. This would show the manager which groups already hold retirement balances the firm could manage and which groups have no retirement account yet.''
-
-\textbf{2. Predictive.} ``When a new prospective client fills out the firm's intake form, the business development manager only knows their age, income, education, work status, marital status, number of children, and whether they own a home. Using the 2025 Survey of Consumer Finances, where each row is one US household, I want to use just those variables to predict two things. The regression problem is how much the household has in retirement accounts (in US dollars), and the classification problem is whether the household has a retirement account or not (yes or no). I'm leaving out net worth on purpose, because it already includes retirement savings and would leak the answer into the predictors. This would let the manager rank new prospects by their predicted retirement balance before the first meeting.''
-
-\textbf{3. Prescriptive.}
-\begin{draftbox}
-Each month the business development manager can hold only a limited number of first meetings. Using the predicted chance that a prospect has retirement savings and the predicted size of those savings, which prospects on the intake list should the manager meet first, to bring the most retirement assets under management within the available advisor hours?
-\end{draftbox}
-
-\textbf{This report takes up the first two}: the descriptive statement (Section~\ref{sec:eda}) and the predictive statement (Section~\ref{sec:models}). The prescriptive statement needs data the survey does not have, such as the firm's own success rates with prospects; Section~\ref{sec:next} describes what it would take.
+\input{sections/01_introduction}
+\input{sections/02_data}
+\input{sections/03_data_preparation}
+\input{sections/04_exploratory_analysis}
+\input{sections/05_predictive_models}
+\input{sections/06_discussion}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
 
 % =============================================================================
-\section{Data}
-\label{sec:data}
-
-\textbf{Source and provenance.} The data are the Federal Reserve Board's \emph{2025 Survey of Consumer Finances} (SCF), Summary Extract Public Data \cite{scf2025}, downloaded on 2026-12-09 from the Federal Reserve's website together with its data dictionary \cite{scfdict}. The SCF is a survey of US families that the Federal Reserve normally runs every three years; \Interviewed{} families were interviewed for 2025. To capture wealth well, part of the sample is drawn from tax records and deliberately over-represents wealthy families; survey weights correct for this. The files are in the public domain, and the download script checks each file's digital fingerprint, so the raw data used here are exactly as published. Every statement about the source is recorded with the publisher's own words in the project's provenance file \cite{repo}.
-
-\textbf{What one row is.} In the analysis file, one row is one US household (the Federal Reserve's ``family'': the person or couple who head the household's finances and those who depend on them). The public file stores each household five times, with slightly different filled-in values for answers that were missing; this analysis keeps the first of the five versions.
-
-\textbf{Size and coverage.} The analysis file has \Households{} rows and \ColumnsKept{} columns. With the survey weights, the households represent about \WeightedMillions{} million US households in 2025. Balances are in 2025 US dollars; income is the household's total income in 2024. By design, the survey leaves out the 400 wealthiest Americans on the Forbes list.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Key variables (full definitions in Appendix~\ref{app:codebook}).}
-\label{tab:vars}
-\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X l}
-\toprule
-Variable & Meaning & Values \\
-\midrule
-RETQLIQ & Retirement savings: IRAs and Keogh accounts, workplace plans such as 401(k)s, and the value of pensions & US dollars \\
-HRETQLIQ & Has any retirement savings (RETQLIQ above \$0) & 1 = yes, 0 = no \\
-AGE / AGECL & Age of the head of household / six age groups & years / groups \\
-INCOME / INCCAT & Household income in 2024 / six income groups by percentile & US dollars / groups \\
-EDCL & Education of the head of household & 4 levels \\
-OCCAT1 & Work status of the head of household & 4 groups \\
-MARRIED & Married or living with a partner & 1 = yes, 0 = no \\
-KIDS & Number of children in the household & count \\
-HOUSECL & Owns a home & 1 = yes, 0 = no \\
-WGT & Survey weight: how many US households each row stands for & weight \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-% =============================================================================
-\section{Data preparation}
-\label{sec:prep}
-
-The raw file has \RawRows{} rows. Only the decisions below change what the analysis can say; the full step-by-step log is Appendix~\ref{app:wrangling}.
-
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Keep one version of each household.} \emph{Reason:} both problem statements are about households, so each household should count once. \emph{Effect:} \RawRows{} $\rightarrow$ \Households{} rows (\RowsRemoved{} removed). The cost is that the analysis ignores the small differences between the five versions, so it slightly understates uncertainty.
-  \item \textbf{Keep extreme balances and incomes.} \emph{Reason:} the very large values are real households, which the survey samples on purpose, not errors. \emph{Effect:} no rows removed. Medians and multiplying (logarithmic) scales are used so that these values do not dominate the summaries.
-  \item \textbf{No missing values to handle.} \emph{Reason:} the published file already has missing answers filled in, and a check found none left. \emph{Effect:} no rows removed.
-  \item \textbf{Recode and label.} Yes/no answers recoded to 1/0 and category codes replaced by the Federal Reserve's own labels, so that they can be used in correlations and models. \emph{Effect:} no rows removed.
-  \item \textbf{Use the survey weights throughout.} \emph{Reason:} the sample over-represents wealthy households; unweighted results would overstate how much Americans have saved. \emph{Effect:} no rows removed; every percentage, median and model is weighted.
-\end{enumerate}
-
-% =============================================================================
-\section{Exploratory analysis}
-\label{sec:eda}
-
-This section answers the descriptive statement one sub-question at a time. Table~\ref{tab:groups} gathers the main numbers for every group; the figures then look closer at the most important comparisons. Groups based on fewer than 30 surveyed households are flagged.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Share of households with no retirement savings, and median balance among households that have some (weighted).}
-\label{tab:groups}
-\begin{tabular}{llrrr}
-\toprule
-Characteristic & Group & No savings & Median (savers) & Surveyed \\
-\midrule
-Age & Under 35 & \AgeUnderThirtyFiveNoAcct & \AgeUnderThirtyFiveMedian & \AgeUnderThirtyFiveRows \\
-    & 35--44 & \AgeThirtyFiveNoAcct & \AgeThirtyFiveMedian & \AgeThirtyFiveRows \\
-    & 45--54 & \AgeFortyFiveNoAcct & \AgeFortyFiveMedian & \AgeFortyFiveRows \\
-    & 55--64 & \AgeFiftyFiveNoAcct & \AgeFiftyFiveMedian & \AgeFiftyFiveRows \\
-    & 65--74 & \AgeSixtyFiveNoAcct & \AgeSixtyFiveMedian & \AgeSixtyFiveRows \\
-    & 75 and older & \AgeSeventyFiveNoAcct & \AgeSeventyFiveMedian & \AgeSeventyFiveRows \\
-\midrule
-Income & Bottom 20\% & \IncBottomNoAcct & \IncBottomMedian & \IncBottomRows \\
-       & 20--40th percentile & \IncSecondNoAcct & \IncSecondMedian & \IncSecondRows \\
-       & 40--60th percentile & \IncMiddleNoAcct & \IncMiddleMedian & \IncMiddleRows \\
-       & 60--80th percentile & \IncFourthNoAcct & \IncFourthMedian & \IncFourthRows \\
-       & 80--90th percentile & \IncNinetyNoAcct & \IncNinetyMedian & \IncNinetyRows \\
-       & Top 10\% & \IncTopNoAcct & \IncTopMedian & \IncTopRows \\
-\midrule
-Education & No high school diploma & \EduNoDiplomaNoAcct & \EduNoDiplomaMedian & \EduNoDiplomaRows \\
-          & High school diploma & \EduHighSchoolNoAcct & \EduHighSchoolMedian & \EduHighSchoolRows \\
-          & Some college & \EduSomeCollegeNoAcct & \EduSomeCollegeMedian & \EduSomeCollegeRows \\
-          & Bachelor's degree or higher & \EduBachelorNoAcct & \EduBachelorMedian & \EduBachelorRows \\
-\midrule
-Work status & Works for someone else & \WorkEmployeeNoAcct & \WorkEmployeeMedian & \WorkEmployeeRows \\
-            & Self-employed & \WorkSelfEmpNoAcct & \WorkSelfEmpMedian & \WorkSelfEmpRows \\
-            & Retired, or not working and 65+ & \WorkRetiredNoAcct & \WorkRetiredMedian & \WorkRetiredRows \\
-            & Other not working (mainly under 65) & \WorkNotWorkingNoAcct & \WorkNotWorkingMedian & \WorkNotWorkingRows \\
-\midrule
-Marital status & Married or living with partner & \MarMarriedNoAcct & \MarMarriedMedian & \MarMarriedRows \\
-               & Not married & \MarSingleNoAcct & \MarSingleMedian & \MarSingleRows \\
-\midrule
-Homeownership & Owns home & \HomeOwnerNoAcct & \HomeOwnerMedian & \HomeOwnerRows \\
-              & Does not own & \HomeRenterNoAcct & \HomeRenterMedian & \HomeRenterRows \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{How many households have no retirement savings, and how much do savers hold?}
-
-\NoAcctPct{} of US households (about \NoAcctMillions{} million) have no retirement savings; \HasAcctPct{} (about \HasAcctMillions{} million) have some. Among the \Holders{} surveyed households with savings, a quarter hold less than \HolderPTwentyFive, half less than \HolderMedian, and three-quarters less than \HolderPSeventyFive; the top tenth hold more than \HolderPNinety. The average, \HolderMean, is \HolderMeanOverMedian{} times the median: a few very large balances pull it up, so the median is the better guide to a ``typical'' saver.
-
-\subsection{How do savings change with age?}
-
-The share with no savings is lowest in mid-career (\AgeFortyFiveNoAcct{} at 45--54 and \AgeFiftyFiveNoAcct{} at 55--64) and higher among the youngest (\AgeUnderThirtyFiveNoAcct) and the oldest (\AgeSeventyFiveNoAcct{} at 75 and older), as Table~\ref{tab:groups} shows. Typical balances rise steeply with age, from \AgeUnderThirtyFiveMedian{} under 35 to \AgeFiftyFiveMedian{} at 55--64.
-
-\subsection{How do savings change with income, and where are the dollars?}
-
-The share with no savings falls at every step up the income ladder, from \IncBottomNoAcct{} in the bottom fifth to \IncTopNoAcct{} in the top tenth, while the median balance of savers rises from \IncBottomMedian{} to \IncTopMedian. Figure~\ref{fig:conc} compares each income group's share of households with its share of all retirement dollars.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig02_dollar_concentration_by_income.pdf}
-\caption{Share of all households and share of all retirement dollars, by income group (weighted; \Households{} surveyed households).}
-\label{fig:conc}
-\end{figure}
-
-\noindent\textbf{What it shows.} The bottom 40\% of households by income (\BottomFortyHouseholdPct{} of households) hold only \BottomFortyDollarPct{} of retirement dollars. The top 10\% hold \TopTenDollarPct, about \TopTenDollarRatio{} times their share of households, and the top 20\% together hold \TopTwentyDollarPct. Combining age and income, the largest typical balances are among households aged \AgeIncTopAge{} in the \AgeIncTopInc{} of income (median \AgeIncTopMedian; \AgeIncTopRows{} surveyed savers), while the largest group with no savings is households \NoAcctBiggestAge{} in the \NoAcctBiggestInc{} of income: \NoAcctBiggestPct{} of them, about \NoAcctBiggestMillions{} million households, have none.
-
-\subsection{Do more-educated households have savings more often, and more of it?}
-
-Figure~\ref{fig:edu} shows the share with retirement savings at each level of education.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig03_education_retirement_share.pdf}
-\caption{Share of households with retirement savings, by education (weighted).}
-\label{fig:edu}
-\end{figure}
-
-\noindent\textbf{What it shows.} The share rises at every step: \EduNoDiplomaHas{} without a high school diploma, \EduHighSchoolHas{} with a diploma, \EduSomeCollegeHas{} with some college, and \EduBachelorHas{} with a bachelor's degree or more, a gap of \EduHasGap{} percentage points. Figure~\ref{fig:dist} turns to the size of balances among savers.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig04_balance_distribution_by_degree.pdf}
-\caption{Distribution of retirement balances among households with savings, by college degree (weighted). The horizontal axis multiplies by ten at each step.}
-\label{fig:dist}
-\end{figure}
-
-\noindent\textbf{What it shows.} The whole distribution for college graduates sits to the right. Their median balance is \DegreeMedian{} (\DegreeHolderRows{} surveyed) against \NoDegreeMedian{} for others (\NoDegreeHolderRows{} surveyed), \DegreeMedianRatio{} times as much.
-
-\subsection{How do savings differ by work status?}
-
-Self-employed households cannot rely on an employer's 401(k) plan. In Table~\ref{tab:groups}, \WorkSelfEmpNoAcct{} of them have no savings against \WorkEmployeeNoAcct{} of employees, yet self-employed savers hold a median of \WorkSelfEmpMedian{} against \WorkEmployeeMedian. Figure~\ref{fig:work} checks whether the gap in having savings holds at every working age.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig06_no_balance_age_by_work_status.pdf}
-\caption{Share of households with no retirement savings, by age group and work status, households under 65 (weighted). Open circles: fewer than 30 surveyed households.}
-\label{fig:work}
-\end{figure}
-
-\noindent\textbf{What it shows.} In every age group under 65, the self-employed are more often without savings than employees. At 55--64, \FiftyFiveSelfEmpNoAcct{} of self-employed households have none (\FiftyFiveSelfEmpRows{} surveyed) against \FiftyFiveEmployeeNoAcct{} of employees (\FiftyFiveEmployeeRows{} surveyed). Households not working are the most likely to have nothing, though some of these groups are small.
-
-\subsection{Do married households differ?}
-
-Married or partnered households are much less often without savings (\MarMarriedNoAcct{} against \MarSingleNoAcct{} for others), and their savers hold a median of \MarMarriedMedian{} against \MarSingleMedian{} (Table~\ref{tab:groups}). Part of this gap may reflect two incomes and two workplace plans rather than marriage itself.
-
-\subsection{Do homeowners differ, at every age?}
-
-Homeowners are much less often without savings (\HomeOwnerNoAcct{} against \HomeRenterNoAcct). But homeowners are also older on average (\OwnerMeanAge{} against \RenterMeanAge{} years), so Figure~\ref{fig:agehome} compares owners and non-owners within each age group.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig05_age_homeownership_retirement_share.pdf}
-\caption{Share of households with retirement savings, by age group and homeownership (weighted).}
-\label{fig:agehome}
-\end{figure}
-
-\noindent\textbf{What it shows.} Owners lead non-owners in every age group, by \OwnerGapMin{} to \OwnerGapMax{} percentage points. At 55--64, \FiftyFiveOwnerHas{} of owners have savings (\FiftyFiveOwnerRows{} surveyed) against \FiftyFiveRenterHas{} of non-owners (\FiftyFiveRenterRows{} surveyed). The gap is not just an age difference.
-
-\subsection{Which characteristics are most closely related to retirement savings?}
-
-The characteristics above overlap: older households own homes more often; higher earners more often have degrees. Figure~\ref{fig:corr} shows the correlation matrix: how strongly each pair moves together, from $-1$ (one rises as the other falls) through 0 (no straight-line relationship) to $+1$ (they rise together).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\linewidth]{fig01_correlation_heatmap.pdf}
-\caption{Correlation matrix of household characteristics and retirement savings (weighted). Stars mark pairs built from one another.}
-\label{fig:corr}
-\end{figure}
-
-\noindent\textbf{What it shows.} Income group is the characteristic most closely related both to having savings (correlation \IncGroupCorrHas) and to the size of the balance (\IncGroupCorrBal). Starred pairs, such as a balance and the yes/no indicator made from it, are related by construction and are not findings. Because the characteristics overlap, the one-at-a-time comparisons in this section partly double-count; the models in the next section look at all of them together.
-
-% =============================================================================
-\section{Predictive models}
-\label{sec:models}
-
-The predictive statement poses two problems: a \textbf{regression problem} (how many dollars of retirement savings a prospect has) and a \textbf{classification problem} (whether they have any). Both use only the seven intake-form answers, and both are fitted to all \Households{} surveyed households with the survey weights; no household was dropped for missing answers. Education is compared with ``no high school diploma'' and work status with ``works for someone else''.
-
-\textbf{Why these predictors.} They are exactly what the intake form records, so a prediction can be made before the first meeting. Net worth was left out on purpose because it contains retirement savings and would leak the answer.
-
-\begin{draftbox}
-Each predictor was expected to matter for a reason. \textbf{Age}: older households have had more years to save. \textbf{Income}: more income leaves more to put aside. \textbf{Education}: more-educated workers more often hold jobs that offer retirement plans. \textbf{Work status}: employees can join a workplace plan; the self-employed must set one up themselves. \textbf{Marriage}: two partners can mean two incomes and two plans. \textbf{Children}: children compete with saving. \textbf{Homeownership}: owners tend to be more financially established. Of the \SlopesTotal{} fitted slopes in the two models, \SlopesAsExpected{} point the same way as the one-at-a-time evidence; the \SlopesReversed{} exceptions are explained below.
-\end{draftbox}
-
-\subsection{Regression problem: how much does a prospect hold?}
-
-\textbf{Target:} retirement savings in US dollars (RETQLIQ). \textbf{Predictors:} age (years), income (US dollars), education, work status, married, number of children, owns home.
-
-\textbf{Fitted equation.}
-\begin{multline*}
-\text{Predicted balance} = \RegIntercept + \RegAge \times \text{age} + \RegIncomePerDollar \times \text{income} \\
-+ \RegHighSchool \times \text{high school} + \RegSomeCollege \times \text{some college} + \RegBachelor \times \text{bachelor's} \\
-+ \RegSelfEmp \times \text{self-employed} - \RegRetired \times \text{retired} + \RegNotWorking \times \text{other not working} \\
-+ \RegMarried \times \text{married} - \RegKids \times \text{children} + \RegHome \times \text{owns home}
-\end{multline*}
-
-\textbf{What each slope means.} Holding the other answers fixed, each extra year of age goes with \RegAge{} more predicted savings, and each extra \$10,000 of income with \RegIncomeTenK{} more. Compared with no diploma, a high school diploma goes with \RegHighSchool{} more, some college with \RegSomeCollege{} more, and a bachelor's degree with \RegBachelor{} more. Compared with employees, self-employment goes with \RegSelfEmp{} more, being retired with \RegRetired{} less, and other not working with \RegNotWorking{} more. Being married goes with \RegMarried{} more, each child with \RegKids{} less, and owning a home with \RegHome{} more. These are associations, not effects of changing an answer.
-
-\textbf{Slopes that run against the one-at-a-time comparisons.} Retired households have larger typical balances than employees in Table~\ref{tab:groups} but are much older; once age is held fixed, being retired goes with a slightly lower prediction. The ``other not working'' group is younger, earns less and less often has a degree; once those are held fixed, its prediction is higher than employees'.
-
-\textbf{How well it fits.} The model explains \RegRsqPct{} of the differences in balances (R-squared \RegRsq). Its typical error (root mean squared error) is \RegRMSE, larger than the average balance of all households (\RegMean) and far larger than the median (\RegMedian). It predicts an impossible negative balance for \RegNegative{} surveyed households. Figures~\ref{fig:predact} and~\ref{fig:resid} show why.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.66\linewidth]{fig07_reg_predicted_vs_actual.pdf}
-\caption{Regression: predicted against actual retirement balance. Points on the dashed line would be perfect predictions.}
-\label{fig:predact}
-\end{figure}
-
-\noindent\textbf{What it shows.} Most households sit far from the dashed line: many with \$0 are predicted to have savings, and the largest balances are predicted far too low.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig08_reg_errors_vs_predicted.pdf}
-\caption{Regression: prediction errors (actual minus predicted) against predicted balance.}
-\label{fig:resid}
-\end{figure}
-
-\noindent\textbf{What it shows.} The errors spread wider as predictions grow, and they run into the millions of dollars: a straight line cannot follow balances that range from \$0 to tens of millions.
-
-\subsection{Classification problem: does a prospect have any savings?}
-
-\textbf{Target:} has retirement savings (HRETQLIQ: 1 = yes, 0 = no). \textbf{Predictors:} the same seven answers, except that income enters as its logarithm (the natural log of 1 + income), so that doubling income has the same effect at every income level. The model is a straight-line regression of the yes/no target, called a linear probability model; its prediction is read as a probability, and a prospect at 0.5 or more is classed as ``has savings''.
-
-\textbf{Fitted equation.}
-\begin{multline*}
-\text{Predicted probability} = \LpmIntercept - \LpmCoefAge \times \text{age} + \LpmLogIncome \times \text{log income} \\
-+ \LpmCoefHighSchool \times \text{high school} + \LpmCoefSomeCollege \times \text{some college} + \LpmCoefBachelor \times \text{bachelor's} \\
-- \LpmCoefSelfEmp \times \text{self-employed} - \LpmCoefRetired \times \text{retired} - \LpmCoefNotWorking \times \text{other not working} \\
-+ \LpmCoefMarried \times \text{married} - \LpmCoefKids \times \text{children} + \LpmCoefHome \times \text{owns home}
-\end{multline*}
-
-\textbf{What each slope means} (in percentage points, holding the other answers fixed). Each year of age goes with \LpmAge{} points lower; doubling income with \LpmDoubleIncome{} points higher. Compared with no diploma, a high school diploma goes with \LpmHighSchool{} points higher, some college \LpmSomeCollege, a bachelor's degree \LpmBachelor. Compared with employees, self-employment goes with \LpmSelfEmp{} points lower, being retired \LpmRetired{} lower, other not working \LpmNotWorking{} lower. Being married goes with \LpmMarried{} points higher, each child \LpmKids{} lower, owning a home \LpmHome{} higher. Children run against the one-at-a-time comparison, which is close to zero: households with children are more often married, and once marriage is held fixed, children go with a lower probability.
-
-\textbf{How well it fits.} R-squared is \LpmRsq. Table~\ref{tab:confusion} is the classification table at the 0.5 cut-off.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Classification table: predicted against actual at 0.5. Shares of all US households (weighted); surveyed households in brackets.}
-\label{tab:confusion}
-\begin{tabular}{lrr}
-\toprule
- & Predicted: has savings & Predicted: no savings \\
-\midrule
-Actually has savings & \LpmYesYesPct{} (\LpmYesYesRows) & \LpmYesNoPct{} (\LpmYesNoRows) \\
-Actually has none    & \LpmNoYesPct{} (\LpmNoYesRows) & \LpmNoNoPct{} (\LpmNoNoRows) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The model classifies \LpmCorrect{} of households correctly, against \LpmMajority{} by always guessing ``has savings''. Because it is a straight line, some predictions fall outside 0 to 1: predicted probabilities range from \LpmMin{} to \LpmMax, and \LpmOutsideRows{} of the \Households{} surveyed households (\LpmOutsideRowPct{} of rows; \LpmOutsideWeightedPct{} of US households after weighting) get a prediction below 0 or above 1. Figure~\ref{fig:lpm} shows the predictions for each actual outcome.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\figw]{fig09_lpm_predicted_probability.pdf}
-\caption{Classification: predicted probability for households that actually have savings (top) and those that do not (bottom).}
-\label{fig:lpm}
-\end{figure}
-
-\noindent\textbf{What it shows.} Most households with savings are predicted above 0.5 and most without are predicted below it, but the two groups overlap around the cut-off, which is where the errors in Table~\ref{tab:confusion} come from.
-
-\subsection{Predictions for the cases the manager cares about}
-
-Table~\ref{tab:cases} applies both models to three realistic prospects. Every answer lies within the range seen in the survey.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Predictions for three example prospects. ``Similar surveyed'': surveyed households with the same education, work status, marital status, homeownership and age group.}
-\label{tab:cases}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X r r r}
-\toprule
-Prospect & Predicted balance & Chance of savings & Similar surveyed \\
-\midrule
-\textbf{1. Young professional:} age \CaseOneAge, income \CaseOneIncome, bachelor's degree, employee, single, no children, rents & \CaseOneBalance & \CaseOneProb & \CaseOneRows \\
-\textbf{2. Mid-career family:} age \CaseTwoAge, income \CaseTwoIncome, bachelor's degree, employee, married, two children, owns home & \CaseTwoBalance & \CaseTwoProb & \CaseTwoRows \\
-\textbf{3. Self-employed pre-retiree:} age \CaseThreeAge, income \CaseThreeIncome, high school diploma, self-employed, married, no children, owns home & \CaseThreeBalance & \CaseThreeProb & \CaseThreeRows{} (fewer than 30) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The models disagree on the third prospect: a substantial predicted balance but a chance of savings below 50\%, because self-employment lowers the chance of having an account while raising the expected balance. Only \CaseThreeRows{} surveyed households resemble this prospect, so both predictions rest on thin data.
-
-% =============================================================================
-\section{Discussion}
-\label{sec:discussion}
-
-\begin{draftbox}
-\textbf{Answer to the descriptive statement.} Nearly half of US households (\NoAcctPct) have no retirement savings, and the dollars that exist are concentrated: the top 10\% of earners hold \TopTenDollarPct{} of them. The groups that already hold balances the firm could manage are higher-income, college-educated, married homeowners in mid- to late career; the groups with no savings yet are the young, the lowest-income, those without a diploma, renters and the self-employed.
-
-\textbf{What the models add.} The models confirm that these differences remain when all intake answers are considered together: education, homeownership and income still matter when the others are held fixed. They also show the limit of the intake form. It separates savers from non-savers about three times in four, but it cannot estimate how much a prospect holds: the dollar predictions are off by more than the average balance.
-
-\textbf{What the manager should do next.} Use the yes/no prediction to sort incoming prospects into ``likely has savings to manage'' and ``likely needs a first account'', and route them to different offers. Do not quote or plan revenue around the dollar prediction; ask about existing accounts at the first meeting instead. Give the self-employed their own offer, since many have nothing yet but savers among them hold the most. Finally, add a question to the intake form about whether the prospect's employer offers a retirement plan.
-\end{draftbox}
-
-% =============================================================================
-\section{Limitations}
-\label{sec:limits}
-
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Coverage.} The data describe US households in 2025 only. The weights in this file add up to about \WeightedMillions{} million households, while the Federal Reserve's codebook states \PublisherMillions{} million; the reason is not documented, so household counts in millions are approximate (percentages and medians are not affected by a uniform difference).
-  \item \textbf{Who is missing.} The 400 wealthiest Americans (the Forbes list) are excluded by design; families who refused the survey are represented only through the weights. The public file has \Households{} of the \Interviewed{} families interviewed.
-  \item \textbf{Measurement.} All amounts are what households reported. ``Retirement savings'' includes the value of pensions, even pensions already being paid, which a firm cannot manage, so it overstates the assets that could move to the firm. Using one of the five filled-in versions slightly understates uncertainty.
-  \item \textbf{What description cannot establish.} The comparisons are associations in one year. They do not show that buying a home, marrying or getting a degree would raise a household's savings; other differences between groups may explain the gaps.
-  \item \textbf{Judged on the rows used to fit.} Each model was judged on the same \Households{} households it was fitted to, so its accuracy is likely overstated for new prospects. The regression also predicts impossible negative balances, and the classification model gives probabilities outside 0 to 1.
-\end{itemize}
-
-% =============================================================================
-\section{Next steps}
-\label{sec:next}
-
-\textbf{Testing and improving the predictions (BUAN 381).} The first step is an honest test: set aside part of the households (or use repeated splits, called cross-validation), fit on the rest, and measure accuracy only on the households the model has not seen. The next SCF, expected for 2028, would allow a test on a later year. To improve the models: predict the yes/no outcome with a logistic regression, which keeps probabilities between 0 and 1; predict the dollar amount on a logarithmic scale or in two steps (first whether a household has savings, then how much if it does), which suits balances that range from \$0 to tens of millions; and compare these with more flexible methods such as decision trees.
-
-\textbf{The prescriptive statement again.}
-\begin{draftbox}
-\textbf{Decision:} which prospects on the intake list the manager should meet first each month. \textbf{Objective:} bring the most retirement assets under management, combining each prospect's predicted chance of having savings with their predicted amount. \textbf{Constraint:} a fixed number of advisor meeting hours each month. \textbf{Further data needed:} the firm's own records of which prospects became clients and how much they moved (the survey says what households hold, not whether they would switch firms), the fee earned per dollar managed, the cost of a meeting, and whether each prospect's employer offers a retirement plan.
-\end{draftbox}
-
-% =============================================================================
-\begin{thebibliography}{9}
+\clearpage
+\phantomsection
 \addcontentsline{toc}{section}{References}
-\bibitem{scf2025}
-Board of Governors of the Federal Reserve Board (2026). \emph{2025 Survey of Consumer Finances} [Data set]. Board of Governors of the Federal Reserve System. \url{https://www.federalreserve.gov/econres/scfindex.htm}
-\bibitem{scfart}
-Board of Governors of the Federal Reserve System (2026). Changes in U.S. family finances from 2022 to 2025: Evidence from the Survey of Consumer Finances. \emph{Federal Reserve Bulletin}. \url{https://doi.org/10.17016/8799.1}
-\bibitem{scfdict}
-Board of Governors of the Federal Reserve System (2026). \emph{SAS macro: variable definitions for the Summary Extract} (bulletin.macro.txt). \url{https://www.federalreserve.gov/econres/files/bulletin.macro.txt}
-\bibitem{repo}
-Bushey, K. (2026). \emph{buan314-370-project-bushey} [R scripts, data and documentation for this report]. \url{https://github.com/keeganbushey/buan314-370-project-bushey}
-\bibitem{rcore}
-R Core Team (2026). \emph{R: A language and environment for statistical computing} (version 4.6.1). R Foundation for Statistical Computing. \url{https://www.R-project.org/}
-\bibitem{tidyverse}
-Wickham, H., et al. (2019). Welcome to the tidyverse. \emph{Journal of Open Source Software}, 4(43), 1686. \url{https://doi.org/10.21105/joss.01686}
-\bibitem{claude}
-Anthropic (2026). \emph{Claude Code} [AI coding assistant; model Claude Opus 5.5]. Used as described in Appendix~\ref{app:ai}.
-\end{thebibliography}
+\nocite{*}   % list every source relied on, also those not cited in the text
+\bibliographystyle{plainnat}
+\bibliography{references}
 
 % =============================================================================
-\newpage
+\clearpage
 \appendix
 \section{Codebook}
 \label{app:codebook}
-Written from the project's codebook (\texttt{documentation/codebook.md}), which quotes the Federal Reserve's data dictionary.
+Table~\ref{tab:codebook} is written from the project's codebook (\texttt{documentation/codebook.md}), which quotes the Federal Reserve's data dictionary.
 
-\input{appendix_codebook.tex}
+\input{appendices/codebook}
 
 \section{Wrangling log}
 \label{app:wrangling}
-Written from the project's wrangling log (\texttt{documentation/wrangling\_log.md}), produced by the cleaning script.
+Table~\ref{tab:wrangling} is written from the project's wrangling log (\texttt{documentation/wrangling\_log.md}), produced by the cleaning script.
 
-\input{appendix_wrangling.tex}
+\input{appendices/wrangling}
 
 \section{AI-use statement}
 \label{app:ai}
 
-\input{appendix_ai.tex}
+\input{appendices/ai_use}
 
 \end{document}

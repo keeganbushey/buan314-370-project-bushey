@@ -16,6 +16,8 @@
 #           output/figures/fig03_education_retirement_share         .png/.pdf (plan row 5)
 #           output/figures/fig04_balance_distribution_by_degree     .png/.pdf (plan rows 5, 2)
 #           output/figures/fig05_age_homeownership_retirement_share .png/.pdf (plan row 13)
+#           output/tables/fig04_median_by_degree.csv, output/tables/fig05_mean_age_by_homeownership.csv
+#           (numbers the report quotes about Figures 4 and 5)
 #           output/figures/fig06_no_balance_age_by_work_status      .png/.pdf (plan row 12)
 #           output/tables/figNN_..._data.csv, one per figure
 # =============================================================================
@@ -236,6 +238,11 @@ save_table(bins4 %>% transmute(Education = degree, `Balance from ($)` = round(lo
                                `% of the group's households with a balance (weighted)` = round(pct, 2)),
            "fig04_balance_distribution_by_degree")
 message("Weighted medians among holders:"); print(as.data.frame(med4), row.names = FALSE)
+# Medians behind Figure 4's title, saved so the report can quote them from a table
+write_csv(med4 %>% transmute(Education = degree, `Households with a balance (rows)` = rows,
+                             `Median balance among them, US dollars (weighted)` = median,
+                             `Ratio of the first median to the second` = round(ratio4, 2)),
+          "output/tables/fig04_median_by_degree.csv")
 
 med4 <- med4 %>% mutate(lab = paste0("median ", money(median), "\n(n=", scales::comma(rows), " households)"))
 p04 <- ggplot(bins4) +
@@ -276,6 +283,12 @@ stopifnot(own55$households == 657, round(own55$pct_weighted, 1) == 72.5,
           not55$households == 184, round(not55$pct_weighted, 1) == 34.3,
           all(gaps05$gap > 0), round(min(gaps05$gap)) == 19, round(max(gaps05$gap)) == 38,
           sum(f05$households) == nrow(d), nrow(f05) == 12)
+# Average age of owners and non-owners (why Figure 5 compares them within age groups)
+age05 <- d %>% mutate(home = as_cat(HOUSECL, "HOUSECL")) %>% group_by(home) %>%
+  summarise(rows = n(), mean_age = weighted.mean(AGE, WGT), .groups = "drop")
+write_csv(age05 %>% transmute(`Homeownership (HOUSECL)` = home, `Households (rows)` = rows,
+                              `Average age of the reference person, years (weighted)` = round(mean_age, 2)),
+          "output/tables/fig05_mean_age_by_homeownership.csv")
 save_table(f05 %>% left_join(select(gaps05, age, gap), by = "age") %>%
              transmute(`Age group (AGECL)` = age, `Homeownership (HOUSECL)` = home,
                        `Households (rows)` = households, `Households with HRETQLIQ = 1 (rows)` = with_balance,

@@ -1,0 +1,11 @@
+% sections/07_limitations.tex -- part of the static report; loaded by main.tex.
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Coverage.} The data describe US households in \SurveyYear{} only. The weights in this file add up to about \WeightedMillions{} million households, while the Federal Reserve's codebook states \PublisherMillions{} million; the reason is not documented, so household counts in millions are approximate (percentages and medians are not affected by a uniform difference).
+  \item \textbf{Who is missing.} The \ForbesExcluded{} wealthiest Americans (the Forbes list) are excluded by design; families who refused the survey are represented only through the weights. The public file has \Households{} of the \Interviewed{} families interviewed.
+  \item \textbf{Measurement.} All amounts are what households reported. ``Retirement savings'' includes the value of pensions, even pensions already being paid, which a firm cannot manage, so it overstates the assets that could move to the firm. Using one of the \ImplicatesWord{} filled-in versions slightly understates uncertainty.
+  \item \textbf{What description cannot establish.} The comparisons are associations in one year. They do not show that buying a home, marrying or getting a degree would raise a household's savings; other differences between groups may explain the gaps.
+  \item \textbf{Judged on the rows used to fit.} Each model was judged on the same \Households{} households it was fitted to, so its accuracy is likely overstated for new prospects. The regression also predicts impossible negative balances, and the classification model gives probabilities outside 0 to 1.
+\end{itemize}

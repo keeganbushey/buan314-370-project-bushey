@@ -136,7 +136,7 @@ None. Every field is supported by a publisher quote or by a project record [P]. 
 ## Download record
 
 *Written automatically by `scripts/01_download_data.R`; do not edit by hand.*
-*Last run: 2026-12-19 11:28:53 PST.*
+*Last run: 2026-12-20 17:23:14 PST.*
 
 | File (in data/raw/) | Address | Obtained (date and time) | Size (bytes) | SHA-256 checksum |
 |---|---|---|---|---|

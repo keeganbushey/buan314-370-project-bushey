@@ -1,0 +1,13 @@
+% sections/02_data.tex -- part of the static report; loaded by main.tex.
+\section{Data}
+\label{sec:data}
+
+\textbf{Source and provenance.} The data are the Federal Reserve Board's \emph{\SurveyYear{} Survey of Consumer Finances} (SCF), Summary Extract Public Data \cite{scf2025}, downloaded on \DownloadDate{} from the Federal Reserve's website together with its data dictionary \cite{scfdict}. The SCF is a survey of US families that the Federal Reserve normally runs every \SurveyEveryWord{} years; \Interviewed{} families were interviewed for \SurveyYear{}. To capture wealth well, part of the sample is drawn from tax records and deliberately over-represents wealthy families; survey weights correct for this. The files are in the public domain, and the download script checks each file's digital fingerprint, so the raw data used here are exactly as published. Every statement about the source is recorded with the publisher's own words in the project's provenance file \cite{repo}.
+
+\textbf{What one row is.} In the analysis file, one row is one US household (the Federal Reserve's ``family'': the person or couple who head the household's finances and those who depend on them). The public file stores each household \ImplicatesWord{} times, with slightly different filled-in values for answers that were missing; this analysis keeps the first of the \ImplicatesWord{} versions.
+
+\textbf{Size and coverage.} The analysis file has \Households{} rows and \ColumnsKept{} columns. With the survey weights, the households represent about \WeightedMillions{} million US households in \SurveyYear{}. Balances are in \SurveyYear{} US dollars; income is the household's total income in \IncomeYear{}. By design, the survey leaves out the \ForbesExcluded{} wealthiest Americans on the Forbes list.
+% Claude: the next sentence was added by Claude so that the key-variables and codebook tables are referred to in the text.
+Table~\ref{tab:vars} lists the variables this report uses; Table~\ref{tab:codebook} in Appendix~\ref{app:codebook} defines every variable in the file.
+
+\input{tables/key_variables}

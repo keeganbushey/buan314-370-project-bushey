@@ -1,7 +1,11 @@
-% appendix_codebook.tex -- written by scripts/16_report_assets.R from documentation/codebook.md. Do not edit.
+% appendices/codebook.tex -- written by scripts/16_report_assets.R from documentation/codebook.md. Do not edit.
 {\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
-\toprule Variable & Label (Federal Reserve's words) & Type & Units & Values in the analysis file & Missing \\ \midrule \endhead
+\caption{Codebook: every variable in the analysis file (from documentation/codebook.md).}\label{tab:codebook} \\
+\toprule Variable & Label (Federal Reserve's words) & Type & Units & Values in the analysis file & Missing \\ \midrule
+\endfirsthead
+\toprule Variable & Label (Federal Reserve's words) & Type & Units & Values in the analysis file & Missing \\ \midrule
+\endhead
 YY1 & Owner's label: "random identification number for the family" (source: publisher's codebook, quoted in data\_provenance.md) & whole number & none (identifier) & 1 to 4,379 & 0.0\% (0 of 4,360) \\
 Y1 & Owner's label: "case ID number times 10, plus the number of the implicate" (source: publisher's codebook, quoted in data\_provenance.md) & whole number & none (identifier) & 11 to 43,791 & 0.0\% (0 of 4,360) \\
 WGT & "divide weight by 5 so totals estimated on the 5 implicates jointly are correct;" & decimal number & UNDOCUMENTED in the dictionary (households represented; see notes) & 3.489977 to 32,396.71 & 0.0\% (0 of 4,360) \\
@@ -21,7 +25,7 @@ RETQLIQ\_LOG1P & Owner's label: "Retirement balance on a log scale: natural log 
 \bottomrule\end{longtable}}
 {\small
 Counts are rows of the processed file (4,360 rows in all). Written as a list, not a table, because \texttt{06\_validate.R} reads the one table above.\par
-\noindent\textbullet\ \textbf{HRETQLIQ}: 1 = RETQLIQ above \$0 (dictionary: \texttt{HRETQLIQ=(RETQLIQ>0);}, "1=yes"); 0 = RETQLIQ equal to \$0 ("0=no"). Coding unchanged from the dictionary. Rows: 0 = 1,736, 1 = 2,624.\par
+\noindent\textbullet\ \textbf{HRETQLIQ}: 1 = RETQLIQ above \$0 (dictionary: "1=yes"); 0 = RETQLIQ equal to \$0 ("0=no"). Coding unchanged from the dictionary. Rows: 0 = 1,736, 1 = 2,624.\par
 \noindent\textbullet\ \textbf{MARRIED}: 1 = married/living with partner (dictionary code 1, unchanged); 0 = neither married nor living with partner (dictionary code 2, recoded to 0 by \texttt{04\_clean\_data.R} step 4). Rows: 0 = 1,647, 1 = 2,713.\par
 \noindent\textbullet\ \textbf{HOUSECL}: 1 = owns ranch/farm/mobile home/house/condo/coop/etc. (dictionary code 1, unchanged); 0 = otherwise (dictionary code 2, recoded to 0 by \texttt{04\_clean\_data.R} step 4). Rows: 0 = 1,438, 1 = 2,922.\par
 \paragraph{Indicator variables made inside the regression (11\_regression.R)}

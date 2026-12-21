@@ -1,0 +1,8 @@
+fact,value,publisher_words
+survey_year,2025,"""Name 2025 Survey of Consumer Finances"""
+income_year,2024,"""How much was the total income you (and your family living here) received in 2024 from all sources, before taxes and other deductions were made?"""
+years_between_surveys,3,"""The Survey of Consumer Finances (SCF) is normally a triennial cross-sectional survey of U.S. families."""
+families_interviewed,4367,"""for the 4,367 families interviewed for the survey, there are 21,835 records in the data set."""
+households_per_implicate_millions,128.6,"""the population defined by the weights for *each implicate* (see above) is 128.6 million households"""
+forbes_list_excluded,400,"""By design, the SCF sample excludes people who are included in the Forbes Magazine list of the 400 wealthiest people in the U.S."""
+download_date,2026-12-09,download record in data_provenance.md section 6

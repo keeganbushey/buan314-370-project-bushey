@@ -1,0 +1,13 @@
+Variable,Meaning,Units
+RETQLIQ,"Retirement savings: IRAs and Keogh accounts, workplace plans such as 401(k)s, and the value of pensions",US dollars
+HRETQLIQ,Has any retirement savings (RETQLIQ above $0),"1 = yes, 0 = no"
+AGE,Age of the head of household,years
+AGECL,Age group of the head of household,6 groups
+INCOME,Household income in 2024,US dollars
+INCCAT,"Income group, by percentile of income",6 groups
+EDCL,Education of the head of household,4 levels
+OCCAT1,Work status of the head of household,4 groups
+MARRIED,Married or living with a partner,"1 = yes, 0 = no"
+KIDS,Number of children in the household,count
+HOUSECL,Owns a home,"1 = yes, 0 = no"
+WGT,Survey weight: how many US households each row stands for (times 5),weight

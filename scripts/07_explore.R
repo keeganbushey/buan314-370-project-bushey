@@ -179,7 +179,9 @@ q02 <- tibble(
                 "mean divided by median"),
   value   = c(round(wq(h$RETQLIQ, h$WGT, p)),
               round(weighted.mean(h$RETQLIQ, h$WGT)),
-              round(weighted.mean(h$RETQLIQ, h$WGT) / wq(h$RETQLIQ, h$WGT, 0.5), 2)),
+              # 3 decimals (4.349), so that rounding this cell to 1 decimal gives the
+              # same 4.3 as the unrounded ratio (2 decimals gave 4.35, which rounds to 4.4)
+              round(weighted.mean(h$RETQLIQ, h$WGT) / wq(h$RETQLIQ, h$WGT, 0.5), 3)),
   units   = c(rep("US dollars (weighted)", 7), "ratio"),
   n_rows  = nrow(h),
   est_hh  = round(sum(h$WGT) * 5 / 1e6, 2)

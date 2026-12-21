@@ -1,0 +1,11 @@
+% sections/08_next_steps.tex -- part of the static report; loaded by main.tex.
+\section{Next steps}
+\label{sec:next}
+
+\textbf{Testing and improving the predictions (BUAN 381).} The first step is an honest test: set aside part of the households (or use repeated splits, called cross-validation), fit on the rest, and measure accuracy only on the households the model has not seen. The next SCF, expected for \NextSurveyYear{}, would allow a test on a later year. To improve the models: predict the yes/no outcome with a logistic regression, which keeps probabilities between 0 and 1; predict the dollar amount on a logarithmic scale or in two steps (first whether a household has savings, then how much if it does), which suits balances that range from \$0 to tens of millions; and compare these with more flexible methods such as decision trees.
+
+\textbf{The prescriptive statement again.}
+% Written by the author (2026-12-20).
+Each month, the business development manager decides which prospects to meet first. The goal is to bring the most assets under management. The limit is advisor time: there are only so many meetings each advisor can take in a month. To make that choice well, the firm would need information the survey can't give it, mainly whether a prospect would actually move their money to the firm and how much.
+
+To choose between two prospects, the firm would need to know: whether past prospects actually became clients and how much they moved; the fee earned per dollar managed; the cost of a meeting or an hour of advisor time; and whether each prospect's employer offers a retirement plan.

@@ -1,0 +1,92 @@
+% sections/05_predictive_models.tex -- part of the static report; loaded by main.tex.
+\section{Predictive models}
+\label{sec:models}
+
+The predictive statement poses two problems: a \textbf{regression problem} (how many dollars of retirement savings a prospect has) and a \textbf{classification problem} (whether they have any). Both use only the \IntakeAnswersWord{} intake-form answers, and both are fitted to all \Households{} surveyed households with the survey weights; no household was dropped for missing answers. Education is compared with ``no high school diploma'' and work status with ``works for someone else''.
+
+\textbf{Why these predictors.} They are exactly what the intake form records, so a prediction can be made before the first meeting. Net worth was left out on purpose because it contains retirement savings and would leak the answer.
+
+% Written by the author (2026-12-20).
+\textbf{Expectations before fitting.}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Age:} older households have had more years to save.
+  \item \textbf{Income:} higher income leaves more money left over to save.
+  \item \textbf{Education:} more education often means jobs that come with retirement plans.
+  \item \textbf{Work status:} employees can join a workplace plan; self-employed people have to set one up themselves.
+  \item \textbf{Marriage:} two incomes, and possibly two workplace plans.
+  \item \textbf{Children:} kids compete with saving for the same money.
+  \item \textbf{Homeownership:} owning a home is a sign of being more financially settled.
+\end{itemize}
+
+\subsection{Regression problem: how much does a prospect hold?}
+
+\textbf{Target:} retirement savings in US dollars (RETQLIQ). \textbf{Predictors:} age (years), income (US dollars), education, work status, married, number of children, owns home.
+
+\textbf{Fitted equation.}
+\begin{multline*}
+\text{Predicted balance} = \RegIntercept + \RegAge \times \text{age} + \RegIncomePerDollar \times \text{income} \\
++ \RegHighSchool \times \text{high school} + \RegSomeCollege \times \text{some college} + \RegBachelor \times \text{bachelor's} \\
++ \RegSelfEmp \times \text{self-employed} - \RegRetired \times \text{retired} + \RegNotWorking \times \text{other not working} \\
++ \RegMarried \times \text{married} - \RegKids \times \text{children} + \RegHome \times \text{owns home}
+\end{multline*}
+
+\textbf{What each slope means.} Holding the other answers fixed, each extra year of age goes with \RegAge{} more predicted savings, and each extra \IncomeStep{} of income with \RegIncomeTenK{} more. Compared with no diploma, a high school diploma goes with \RegHighSchool{} more, some college with \RegSomeCollege{} more, and a bachelor's degree with \RegBachelor{} more. Compared with employees, self-employment goes with \RegSelfEmp{} more, being retired with \RegRetired{} less, and other not working with \RegNotWorking{} more. Being married goes with \RegMarried{} more, each child with \RegKids{} less, and owning a home with \RegHome{} more. These are associations, not effects of changing an answer.
+
+\textbf{Slopes that run against the one-at-a-time comparisons.} Retired households have larger typical balances than employees in Table~\ref{tab:groups} but are much older; once age is held fixed, being retired goes with a slightly lower prediction. The ``other not working'' group is younger, earns less and less often has a degree; once those are held fixed, its prediction is higher than employees'.
+
+\textbf{How well it fits.} The model explains \RegRsqPct{} of the differences in balances (R-squared \RegRsq). Its typical error (root mean squared error) is \RegRMSE, larger than the average balance of all households (\RegMean) and far larger than the median (\RegMedian). It predicts an impossible negative balance for \RegNegative{} surveyed households. Figures~\ref{fig:predact} and~\ref{fig:resid} show why.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{fig07_reg_predicted_vs_actual.pdf}
+\caption{Regression: predicted against actual retirement balance. Points on the dashed line would be perfect predictions.}
+\label{fig:predact}
+\end{figure}
+
+\noindent\textbf{What it shows.} Most households sit far from the dashed line: many households with \$0 are given a predicted balance above \$0, and the largest balances are predicted far too low.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig08_reg_errors_vs_predicted.pdf}
+\caption{Regression: prediction errors (actual minus predicted) against predicted balance.}
+\label{fig:resid}
+\end{figure}
+
+\noindent\textbf{What it shows.} The errors spread wider as predictions grow, and they run into the millions of dollars: a straight line cannot follow balances that range from \$0 to tens of millions.
+
+\subsection{Classification problem: does a prospect have any savings?}
+
+\textbf{Target:} has retirement savings (HRETQLIQ: 1 = yes, 0 = no). \textbf{Predictors:} the same \IntakeAnswersWord{} answers, except that income enters as its logarithm (the natural log of 1 + income), so that doubling income has the same effect at every income level. The model is a straight-line regression of the yes/no target, called a linear probability model; its prediction is read as a probability, and a prospect at \Cutoff{} or more is classed as ``has savings''.
+
+\textbf{Fitted equation.}
+\begin{multline*}
+\text{Predicted probability} = \LpmIntercept - \LpmCoefAge \times \text{age} + \LpmLogIncome \times \text{log income} \\
++ \LpmCoefHighSchool \times \text{high school} + \LpmCoefSomeCollege \times \text{some college} + \LpmCoefBachelor \times \text{bachelor's} \\
+- \LpmCoefSelfEmp \times \text{self-employed} - \LpmCoefRetired \times \text{retired} - \LpmCoefNotWorking \times \text{other not working} \\
++ \LpmCoefMarried \times \text{married} - \LpmCoefKids \times \text{children} + \LpmCoefHome \times \text{owns home}
+\end{multline*}
+
+\textbf{What each slope means} (in percentage points, holding the other answers fixed). Each year of age goes with \LpmAge{} points lower; doubling income with \LpmDoubleIncome{} points higher. Compared with no diploma, a high school diploma goes with \LpmHighSchool{} points higher, some college \LpmSomeCollege, a bachelor's degree \LpmBachelor. Compared with employees, self-employment goes with \LpmSelfEmp{} points lower, being retired \LpmRetired{} lower, other not working \LpmNotWorking{} lower. Being married goes with \LpmMarried{} points higher, each child \LpmKids{} lower, owning a home \LpmHome{} higher. Children run against the one-at-a-time comparison: on its own, the number of children is almost unrelated to having savings (Figure~\ref{fig:corr}), but households with children are more often married, and once marriage is held fixed, children go with a lower probability.
+
+\textbf{How well it fits.} R-squared is \LpmRsq. Table~\ref{tab:confusion} is the classification table at the \Cutoff{} cut-off.
+
+\input{tables/confusion}
+
+The model classifies \LpmCorrect{} of households correctly, against \LpmMajority{} by always guessing ``has savings''. Because it is a straight line, some predictions fall outside 0 to 1: predicted probabilities range from \LpmMin{} to \LpmMax, and \LpmOutsideRows{} of the \Households{} surveyed households (\LpmOutsideRowPct{} of rows; \LpmOutsideWeightedPct{} of US households after weighting) get a prediction below 0 or above 1. Figure~\ref{fig:lpm} shows the predictions for each actual outcome.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig09_lpm_predicted_probability.pdf}
+\caption{Classification: predicted probability for households that actually have savings (top) and those that do not (bottom).}
+\label{fig:lpm}
+\end{figure}
+
+\noindent\textbf{What it shows.} Most households with savings are predicted above \Cutoff{} and most without are predicted below it, but the two groups overlap around the cut-off, which is where the errors in Table~\ref{tab:confusion} come from.
+
+\subsection{Predictions for the cases the manager cares about}
+
+Table~\ref{tab:cases} applies both models to three realistic prospects. Every answer lies within the range seen in the survey.
+
+\input{tables/cases}
+
+The models disagree on the third prospect: a predicted balance of \CaseThreeBalance{} but a chance of savings of \CaseThreeProb{}, below \CutoffPct{}, because self-employment lowers the chance of having an account while raising the expected balance. Only \CaseThreeRows{} surveyed households resemble this prospect, so both predictions rest on thin data.

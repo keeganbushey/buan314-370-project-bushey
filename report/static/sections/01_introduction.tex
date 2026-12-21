@@ -1,0 +1,17 @@
+% sections/01_introduction.tex -- part of the static report; loaded by main.tex.
+\section{Introduction}
+\label{sec:intro}
+
+\textbf{Setting and decision-maker.} The decision-maker is the business development manager of a wealth management firm. The firm earns fees on the assets it manages, so the manager wants to find two kinds of prospects: households that \emph{already} hold retirement savings that could be moved to the firm, and households with \emph{no} retirement savings yet, who might open their first account. Before a first meeting, the manager knows only what the prospect wrote on the firm's intake form.
+
+\textbf{Problem statements.} The project set out three problem statements.
+
+\textbf{1. Descriptive.} ``For this project, I'm looking at retirement savings from the point of view of a business development manager at a wealth management firm. Using the Federal Reserve's \SurveyYear{} Survey of Consumer Finances, where each row is one US household, I want to see how much households have in retirement accounts (in US dollars) and what percent have no retirement account at all. I'll break this down by age, income, education, work status, marital status, and homeownership. This would show the manager which groups already hold retirement balances the firm could manage and which groups have no retirement account yet.''
+
+\textbf{2. Predictive.} ``When a new prospective client fills out the firm's intake form, the business development manager only knows their age, income, education, work status, marital status, number of children, and whether they own a home. Using the \SurveyYear{} Survey of Consumer Finances, where each row is one US household, I want to use just those variables to predict two things. The regression problem is how much the household has in retirement accounts (in US dollars), and the classification problem is whether the household has a retirement account or not (yes or no). I'm leaving out net worth on purpose, because it already includes retirement savings and would leak the answer into the predictors. This would let the manager rank new prospects by their predicted retirement balance before the first meeting.''
+
+\textbf{3. Prescriptive.}
+% Written by the author (2026-12-20).
+Each month, the business development manager decides which prospects to meet first. The goal is to bring the most assets under management. The limit is advisor time: there are only so many meetings each advisor can take in a month. To make that choice well, the firm would need information the survey can't give it, mainly whether a prospect would actually move their money to the firm and how much.
+
+\textbf{This report takes up the first two}: the descriptive statement (Section~\ref{sec:eda}) and the predictive statement (Section~\ref{sec:models}). The prescriptive statement needs data the survey does not have, such as the firm's own success rates with prospects; Section~\ref{sec:next} describes what it would take.

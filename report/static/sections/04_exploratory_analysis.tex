@@ -1,0 +1,93 @@
+% sections/04_exploratory_analysis.tex -- part of the static report; loaded by main.tex.
+\section{Exploratory analysis}
+\label{sec:eda}
+
+This section answers the descriptive statement one sub-question at a time. Table~\ref{tab:groups} gathers the main numbers for every group; the figures then look closer at the most important comparisons. Groups based on fewer than \MinRows{} surveyed households are flagged.
+
+\input{tables/groups}
+
+\subsection{How many households have no retirement savings, and how much do savers hold?}
+
+\NoAcctPct{} of US households (about \NoAcctMillions{} million) have no retirement savings; \HasAcctPct{} (about \HasAcctMillions{} million) have some. Among the \Holders{} surveyed households with savings, a quarter hold less than \HolderPTwentyFive, half less than \HolderMedian, and three-quarters less than \HolderPSeventyFive; the top tenth hold more than \HolderPNinety. The average, \HolderMean, is \HolderMeanOverMedian{} times the median: a few very large balances pull it up, so the median is the better guide to a ``typical'' saver.
+
+\subsection{How do savings change with age?}
+
+The share with no savings is lowest in mid-career (\AgeFortyFiveNoAcct{} at \AgeBandFortyFive{} and \AgeFiftyFiveNoAcct{} at \AgeBandFiftyFive{}) and higher among the youngest (\AgeUnderThirtyFiveNoAcct) and the oldest (\AgeSeventyFiveNoAcct{} at \AgeOldCut{} and older), as Table~\ref{tab:groups} shows. Typical balances rise steeply with age, from \AgeUnderThirtyFiveMedian{} under \AgeYoungCut{} to \AgeFiftyFiveMedian{} at \AgeBandFiftyFive{}.
+
+\subsection{How do savings change with income, and where are the dollars?}
+
+The share with no savings falls at every step up the income ladder, from \IncBottomNoAcct{} in the bottom fifth to \IncTopNoAcct{} in the top tenth, while the median balance of savers rises from \IncBottomMedian{} to \IncTopMedian. Figure~\ref{fig:conc} compares each income group's share of households with its share of all retirement dollars.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig02_dollar_concentration_by_income.pdf}
+\caption{Share of all households and share of all retirement dollars, by income group (weighted; \Households{} surveyed households).}
+\label{fig:conc}
+\end{figure}
+
+\noindent\textbf{What it shows.} The bottom \IncBottomTwoShare{} of households by income (\BottomFortyHouseholdPct{} of households) hold only \BottomFortyDollarPct{} of retirement dollars. The top \IncTopShare{} hold \TopTenDollarPct, about \TopTenDollarRatio{} times their share of households, and the top \IncTopTwoShare{} together hold \TopTwentyDollarPct. Combining age and income, the largest typical balances are among households aged \AgeIncTopAge{} in the \AgeIncTopInc{} of income (median \AgeIncTopMedian; \AgeIncTopRows{} surveyed savers), while the largest group with no savings is households \NoAcctBiggestAge{} in the \NoAcctBiggestInc{} of income: \NoAcctBiggestPct{} of them, about \NoAcctBiggestMillions{} million households, have none.
+
+\subsection{Do more-educated households have savings more often, and more of it?}
+
+Figure~\ref{fig:edu} shows the share with retirement savings at each level of education.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig03_education_retirement_share.pdf}
+\caption{Share of households with retirement savings, by education (weighted).}
+\label{fig:edu}
+\end{figure}
+
+\noindent\textbf{What it shows.} The share rises at every step: \EduNoDiplomaHas{} without a high school diploma, \EduHighSchoolHas{} with a diploma, \EduSomeCollegeHas{} with some college, and \EduBachelorHas{} with a bachelor's degree or more, a gap of \EduHasGap{} percentage points. Figure~\ref{fig:dist} turns to the size of balances among savers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig04_balance_distribution_by_degree.pdf}
+\caption{Distribution of retirement balances among households with savings, by college degree (weighted). The horizontal axis multiplies by ten at each step.}
+\label{fig:dist}
+\end{figure}
+
+\noindent\textbf{What it shows.} The whole distribution for college graduates sits to the right. Their median balance is \DegreeMedian{} (\DegreeHolderRows{} surveyed) against \NoDegreeMedian{} for others (\NoDegreeHolderRows{} surveyed), \DegreeMedianRatio{} times as much.
+
+\subsection{How do savings differ by work status?}
+
+Self-employed households cannot rely on an employer's 401(k) plan. In Table~\ref{tab:groups}, \WorkSelfEmpNoAcct{} of them have no savings against \WorkEmployeeNoAcct{} of employees, yet self-employed savers hold a median of \WorkSelfEmpMedian{} against \WorkEmployeeMedian. Figure~\ref{fig:work} checks whether the gap in having savings holds at every working age.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig06_no_balance_age_by_work_status.pdf}
+\caption{Share of households with no retirement savings, by age group and work status, households under \RetireAge{} (weighted). Open circles: fewer than \MinRows{} surveyed households.}
+\label{fig:work}
+\end{figure}
+
+\noindent\textbf{What it shows.} In every age group under \RetireAge{}, the self-employed are more often without savings than employees. At \AgeBandFiftyFive{}, \FiftyFiveSelfEmpNoAcct{} of self-employed households have none (\FiftyFiveSelfEmpRows{} surveyed) against \FiftyFiveEmployeeNoAcct{} of employees (\FiftyFiveEmployeeRows{} surveyed). In the age groups below \AgeBandFiftyFive{}, households not working are the most likely to have nothing; at \AgeBandFiftyFive{} the self-employed are. The open circles mark the retired groups in the youngest age groups, each with fewer than \MinRows{} surveyed households, so their shares are less certain.
+
+\subsection{Do married households differ?}
+
+Married or partnered households are much less often without savings (\MarMarriedNoAcct{} against \MarSingleNoAcct{} for others), and their savers hold a median of \MarMarriedMedian{} against \MarSingleMedian{} (Table~\ref{tab:groups}). Part of this gap may reflect two incomes and two workplace plans rather than marriage itself.
+
+\subsection{Do homeowners differ, at every age?}
+
+Homeowners are much less often without savings (\HomeOwnerNoAcct{} against \HomeRenterNoAcct). But homeowners are also older on average (\OwnerMeanAge{} against \RenterMeanAge{} years), so Figure~\ref{fig:agehome} compares owners and non-owners within each age group.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figw]{fig05_age_homeownership_retirement_share.pdf}
+\caption{Share of households with retirement savings, by age group and homeownership (weighted).}
+\label{fig:agehome}
+\end{figure}
+
+\noindent\textbf{What it shows.} Owners lead non-owners in every age group, by \OwnerGapMin{} to \OwnerGapMax{} percentage points. At \AgeBandFiftyFive{}, \FiftyFiveOwnerHas{} of owners have savings (\FiftyFiveOwnerRows{} surveyed) against \FiftyFiveRenterHas{} of non-owners (\FiftyFiveRenterRows{} surveyed). The gap is not just an age difference.
+
+\subsection{Which characteristics are most closely related to retirement savings?}
+
+The characteristics above overlap: older households own homes more often; higher earners more often have degrees. Figure~\ref{fig:corr} shows the correlation matrix: how strongly each pair moves together, from $-1$ (one rises as the other falls) through 0 (no straight-line relationship) to $+1$ (they rise together).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{fig01_correlation_heatmap.pdf}
+\caption{Correlation matrix of household characteristics and retirement savings (weighted). Stars mark pairs built from one another.}
+\label{fig:corr}
+\end{figure}
+
+\noindent\textbf{What it shows.} Of the characteristics in the matrix, income group is the one most closely related both to having savings (correlation \IncGroupCorrHas) and to the size of the balance (\IncGroupCorrBal). Starred pairs, such as a balance and the yes/no indicator made from it, are related by construction and are not findings. Education and work status are not in the matrix, so this comparison covers only the characteristics shown. Because the characteristics overlap, the one-at-a-time comparisons in this section partly double-count; the models in the next section look at all of them together.

@@ -9,10 +9,9 @@ loaded by the scripts,readr,2.2.0,CRAN,"01_download_data.R, 02_check_unit.R, 03_
 loaded by the scripts,renv,1.3.1,CRAN,"00_run_all.R, 15_package_record.R"
 loaded by the scripts,scales,1.4.0,CRAN,"09_figures.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 14_direction_check.R"
 loaded by the scripts,stringr,1.6.0,CRAN,"08_style_sheet.R, 09_figures.R, 11_regression.R, 12_lpm.R, style.R"
-loaded by the scripts,tibble,3.3.1,CRAN,"02_check_unit.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 13_scenarios.R"
+loaded by the scripts,tibble,3.3.1,CRAN,"02_check_unit.R, 10_predictor_candidates.R, 11_regression.R, 12_lpm.R, 13_scenarios.R, 16_report_assets.R"
 loaded by the scripts,tidyr,1.3.2,CRAN,"07_explore.R, 08_style_sheet.R, 09_figures.R, 10_predictor_candidates.R"
 loaded by the scripts (ships with R),grDevices,4.6.1,part of R,"09_figures.R, 11_regression.R, 12_lpm.R"
-loaded by the scripts (ships with R),utils,4.6.1,part of R,16_report_assets.R
 dependency (installed with the packages above),R6,2.6.1,CRAN,
 dependency (installed with the packages above),RColorBrewer,1.1-3,CRAN,
 dependency (installed with the packages above),S7,0.2.2,CRAN,
