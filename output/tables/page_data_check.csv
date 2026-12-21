@@ -1,0 +1,10 @@
+view,quantity,in_data_file,in_output_tables,table_cell,digits,match
+fig01_correlation,average of the 45 correlations between different variables,0.2142933333333333,0.21429434224311364,"correlation_matrix_unrounded.csv, all cells above the diagonal (average)",3,TRUE
+fig02_dollars_by_income,total % of retirement dollars over the six income groups,100,100,"fig02_dollar_concentration_by_income_data.csv, column '% of all retirement dollars (weighted)' (sum)",1,TRUE
+fig03_education,total households with a balance (rows),2624,2624,"fig03_education_retirement_share_data.csv, column 'Households with HRETQLIQ = 1 (rows)' (sum)",0,TRUE
+fig04_balances,total households with a balance (rows),2624,2624,"fig04_balance_distribution_by_degree_data.csv, column 'Rows in bin' (sum)",0,TRUE
+fig05_age_home,average owner-minus-non-owner gap over the six age groups (points),30.616666666666667,30.616666666666667,"fig05_age_homeownership_retirement_share_data.csv, column 'Owners minus non-owners', the six 'Owns' rows (average)",1,TRUE
+fig06_age_work,total households under 65 (rows),3080,3080,"fig06_no_balance_age_by_work_status_data.csv, column 'Households (rows)' (sum)",0,TRUE
+fig07_08_regression,total households with a predicted balance below $0,783,783,"regression_fit.csv, row 'Rows with a predicted balance below $0'",0,TRUE
+fig09_classification,total households in the 'actual yes' panel (rows),2624,2624,"lpm_two_by_two.csv, column 'rows', the two 'Actual yes (1)' rows (sum)",0,TRUE
+explorer,"% of households with a retirement balance, all ages and all income groups",54.5,54.5,"q01_no_balance_overall.csv, row HRETQLIQ = 1, column '% of households (weighted)'",1,TRUE

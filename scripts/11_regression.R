@@ -176,6 +176,13 @@ lims <- range(c(m$RETQLIQ, m$predicted))
 cap  <- function(extra) caption_text(nrow(m), width = 95, extra = paste(extra,
   "Model: linear regression of RETQLIQ on AGE, INCOME, EDCL, OCCAT1, MARRIED, KIDS and HOUSECL, weighted by WGT."))
 
+title_07 <- sprintf("Predicted against actual retirement balance: R-squared = %.3f, %s households",
+                    r2, scales::comma(nobs(fit)))
+title_08 <- sprintf("Prediction errors against predicted retirement balance: root mean squared error = %s, %s households",
+                    paste0("$", scales::comma(round(rmse_w))), scales::comma(nobs(fit)))
+record_title("fig07_reg_predicted_vs_actual", title_07)   # for the HTML report
+record_title("fig08_reg_errors_vs_predicted", title_08)
+
 # Predicted against actual, same scale on both axes so the 45-degree line is at 45 degrees
 p07 <- ggplot(m, aes(x = RETQLIQ, y = predicted)) +
   geom_abline(slope = 1, intercept = 0, colour = ink, linetype = "dashed", linewidth = 0.5) +
@@ -183,8 +190,7 @@ p07 <- ggplot(m, aes(x = RETQLIQ, y = predicted)) +
   scale_x_continuous(trans = slog, breaks = brk, labels = brk_lab) +
   scale_y_continuous(trans = slog, breaks = brk, labels = brk_lab) +
   coord_equal(xlim = lims, ylim = lims) +
-  labs(title = stringr::str_wrap(sprintf("Predicted against actual retirement balance: R-squared = %.3f, %s households",
-         r2, scales::comma(nobs(fit))), 70),
+  labs(title = stringr::str_wrap(title_07, 70),
        x = "Actual retirement balance (RETQLIQ, US dollars, signed log scale)",
        y = "Predicted retirement balance\n(US dollars, signed log scale)",
        caption = cap("One dot per household. Dashed 45-degree line = perfect prediction; below it, the model predicts too little.")) +
@@ -197,8 +203,7 @@ p08 <- ggplot(m, aes(x = predicted, y = error)) +
   geom_point(alpha = 0.25, size = 0.8, colour = single_series) +
   scale_x_continuous(trans = slog, breaks = brk, labels = brk_lab) +
   scale_y_continuous(trans = slog, breaks = brk, labels = brk_lab) +
-  labs(title = stringr::str_wrap(sprintf("Prediction errors against predicted retirement balance: root mean squared error = %s, %s households",
-         paste0("$", scales::comma(round(rmse_w))), scales::comma(nobs(fit))), 70),
+  labs(title = stringr::str_wrap(title_08, 70),
        x = "Predicted retirement balance (US dollars, signed log scale)",
        y = "Prediction error: actual minus predicted\n(US dollars, signed log scale)",
        caption = cap("One dot per household. Above the dashed line: holds more than predicted. The straight diagonal edge is the households with $0 (error = minus the prediction).")) +

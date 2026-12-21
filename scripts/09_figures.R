@@ -374,3 +374,9 @@ p06 <- ggplot(f06, aes(x = age, y = pct_no, colour = work)) +
 save_png_pdf(p06, "fig06_no_balance_age_by_work_status", height = 5.4)
 
 message("\n09_figures.R: six figures written to output/figures.")
+
+# Record each figure's title for the interactive page (docs/index.html)
+for (i in 1:6) record_title(c("fig01_correlation_heatmap", "fig02_dollar_concentration_by_income",
+                              "fig03_education_retirement_share", "fig04_balance_distribution_by_degree",
+                              "fig05_age_homeownership_retirement_share", "fig06_no_balance_age_by_work_status")[i],
+                            get(sprintf("title_%02d", i)))

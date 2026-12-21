@@ -121,7 +121,7 @@ for (i in seq_len(nrow(cb))) {
 # 5. Row accounting in the wrangling log
 # =============================================================================
 wl_lines <- readLines("documentation/wrangling_log.md", warn = FALSE)
-wl <- read_md_table(wl_lines)
+wl <- read_md_table(wl_lines[seq_len(grep("^## ", wl_lines)[1] - 1)])   # the cleaning-step table only (later sections hold other tables)
 before <- num(wl$`Rows before`); after <- num(wl$`Rows after`)
 raw_rows <- nrow(read_csv("data/raw/SCFP2025.csv", col_select = 1, show_col_types = FALSE))
 

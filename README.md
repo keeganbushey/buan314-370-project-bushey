@@ -18,7 +18,7 @@ Both predictive models are ordinary linear regressions weighted by the survey we
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | Not yet published; it will be in `report/static/` |
-| Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ (in progress: the page is a placeholder for now) |
+| Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ (one self-contained file, `docs/index.html`, written by hand; `scripts/17_page_data.R` writes its data into a marked block. It opens offline by double-clicking. Every figure and table of the static report is drawn by the page itself, plus a segment explorer) |
 | Video recording | Not yet recorded; the link will be in `presentation/README.md` |
 
 ## Data: source, license and how to obtain it
@@ -92,7 +92,7 @@ buan314-370-project-bushey/
 ├── data/
 │   ├── raw/                           files exactly as downloaded; never edited
 │   └── processed/                     analysis file and the two fitted models (.rds)
-├── scripts/                           00_run_all.R, numbered steps 01–16, and style.R
+├── scripts/                           00_run_all.R, numbered steps 01–17, and style.R
 ├── output/
 │   ├── tables/                        every summary table (CSV) and model equation (TXT)
 │   ├── figures/                       figures 1–9 and the palette sheet (PNG 300 dpi + PDF)
@@ -100,7 +100,7 @@ buan314-370-project-bushey/
 │   ├── run_logs/                      one log per step (not tracked by Git)
 │   └── session_info.txt               R and package versions of the last run
 ├── documentation/                     provenance, audit, codebook, wrangling log, plans, prompt log
-├── docs/                              interactive report and shared palette (GitHub Pages)
+├── docs/                              index.html (the interactive report, hand-written, served by GitHub Pages), data/page_data.json (its data) and the shared palette
 ├── report/static/                     LaTeX source of the static report for Overleaf: main.tex, sections/, tables/, appendices/, figures/, numbers.tex, references.bib
 ├── presentation/                      slides and link to the recording
 └── scratch/                           quick trials; not tracked, not part of the analysis
@@ -112,7 +112,7 @@ What each script does, what it reads and what it writes. The "Reads" column come
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
-| `00_run_all.R` | Installs and checks the exact package versions in `renv.lock`; runs 01–16 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/`, `renv.lock` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
+| `00_run_all.R` | Installs and checks the exact package versions in `renv.lock`; runs 01–17 in order, each in a fresh R session; reports time and files per step; records software versions; keeps files over 50 MB out of Git | `scripts/`, `renv.lock` | `output/run_report.csv`, `output/run_logs/`, `output/session_info.txt` |
 | `01_download_data.R` | Downloads the raw files only if missing, checks their SHA-256 fingerprints, never overwrites; writes the download record | Federal Reserve website (only for missing files) | `data/raw/*` (only if missing); download record in `documentation/data_provenance.md` |
 | `02_check_unit.R` | Tests that one raw row is one family in one of five imputed versions, and that `Y1` identifies each row | `data/raw/SCFP2025.csv` | `output/tables/unit_checks.csv` |
 | `03_profile_data.R` | Profiles every raw column and lists the problems found (report only) | `data/raw/SCFP2025.csv`, `bulletin.macro.txt`, `unit_checks.csv` | `documentation/data_audit.md` |
@@ -121,14 +121,15 @@ What each script does, what it reads and what it writes. The "Reads" column come
 | `06_validate.R` | 25 checks: unique IDs, 4,360 rows, values within codebook ranges and categories, row accounting; stops if any fail | processed file, codebook, wrangling log, raw CSV | `output/tables/validation_results.csv` |
 | `07_explore.R` | Weighted summary table for each of the 12 EDA sub-questions, hand-check cells, weighted correlation matrix | processed file, codebook | `output/tables/q01_…`–`q12_…csv`, `hand_check_cells.csv`, `correlation_*.csv` (17 files) |
 | `08_style_sheet.R` | Checks every category has a label and colour; exports colours for the HTML report; colour-vision check | `scripts/style.R`, processed file | `output/tables/category_colors.csv`, `color_contrast_check.csv`, `output/figures/style_palette.png`, `docs/assets/palette.json`, `palette.css` |
-| `09_figures.R` | Report figures 1–6, each with its data table; stops if a number in a title does not match the data | processed file, `style.R`, correlation tables | `output/figures/fig01`–`fig06` (.png, .pdf), `output/tables/fig01`–`fig06_…_data.csv`, `fig04_median_by_degree.csv`, `fig05_mean_age_by_homeownership.csv` |
+| `09_figures.R` | Report figures 1–6, each with its data table; stops if a number in a title does not match the data | processed file, `style.R`, correlation tables | `output/figures/fig01`–`fig06` (.png, .pdf), `output/tables/fig01`–`fig06_…_data.csv`, `fig04_median_by_degree.csv`, `fig05_mean_age_by_homeownership.csv`, `figure_titles.csv` (titles of figures 1–6) |
 | `10_predictor_candidates.R` | Evidence for each candidate predictor of each target, with flags (not known at intake, version of target, pairs above 0.8); fits nothing | processed file, `style.R` | `output/tables/predictor_candidates.csv`, `predictor_candidate_groups.csv`, `predictor_candidate_pairs.csv` |
-| `11_regression.R` | Weighted linear regression of `RETQLIQ` (US dollars) on the owner's 7 predictors, all rows; fit, baselines, missing rows, three worked rows | processed file, `style.R` | `data/processed/model_regression.rds`; `output/tables/regression_estimates.csv`, `_equation.txt`, `_fit.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figures 7–8 |
-| `12_lpm.R` | Weighted linear probability model of `HRETQLIQ` (1 = yes); predictions not trimmed; share outside 0–1; two-by-two table at 0.5; share correct vs majority guess | processed file, `style.R` | `data/processed/model_lpm.rds`; `output/tables/lpm_estimates.csv`, `_equation.txt`, `_fit.csv`, `_two_by_two.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figure 9 |
+| `11_regression.R` | Weighted linear regression of `RETQLIQ` (US dollars) on the owner's 7 predictors, all rows; fit, baselines, missing rows, three worked rows | processed file, `style.R` | `data/processed/model_regression.rds`; `output/tables/regression_estimates.csv`, `_equation.txt`, `_fit.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figures 7–8; their titles in `figure_titles.csv` |
+| `12_lpm.R` | Weighted linear probability model of `HRETQLIQ` (1 = yes); predictions not trimmed; share outside 0–1; two-by-two table at 0.5; share correct vs majority guess | processed file, `style.R` | `data/processed/model_lpm.rds`; `output/tables/lpm_estimates.csv`, `_equation.txt`, `_fit.csv`, `_two_by_two.csv`, `_baselines.csv`, `_missing_rows.csv`, `_worked_rows.csv`; figure 9; its title in `figure_titles.csv` |
 | `13_scenarios.R` | Both models' predictions for the owner's three intake-form cases; range check of every predictor value; case 2 worked by hand | both `.rds` models, processed file | `output/tables/scenario_predictions.csv`, `scenario_range_check.csv`, `scenario_worked_case2.csv` |
 | `14_direction_check.R` | Expected (one-at-a-time) vs fitted direction of every slope; facts behind the reversals | processed file, both `.rds` models | `output/tables/slope_direction_check.csv`, `slope_direction_support.csv` |
 | `15_package_record.R` | Reads the scripts to find every package they load or call; compares with `renv.lock`; lists any missing; writes the plain-text version record | `scripts/*.R`, `renv.lock`, `DESCRIPTION` | `documentation/package_versions.txt`, `output/tables/package_record.csv` |
 | `16_report_assets.R` | Copies the nine report figures into the LaTeX report folder; writes every number the report quotes as a LaTeX command, each read from a file in `output/tables/` or from the wrangling log; builds the report's tables from the files in `output/tables/`; writes Appendices A–C (codebook, wrangling log, AI-use statement) from the documentation; zips the report for Overleaf | `output/figures/fig01`–`fig09` (.pdf), `output/tables/*.csv`, processed file (variable names only), `documentation/codebook.md`, `documentation/wrangling_log.md`, `documentation/data_provenance.md`, `README.md` | `report/static/figures/`, `report/static/numbers.tex`, `report/static/tables/`, `report/static/appendices/`, `output/tables/key_variables.csv`, `output/tables/source_facts.csv`, `output/report_overleaf.zip` |
+| `17_page_data.R` | Builds, from the processed data, exactly the data each view of the interactive page needs (`documentation/interactive_plan.md`) and saves them as one file, and writes the same data, with the report's numbers (`numbers.tex`) and colours (`palette.css`), into the marked data block of the hand-written `docs/index.html` (nothing else in the page is touched); codebook names and labels on every variable and category; no identifiers (row-level views keep only plotted values, shuffled); records each summary and rounding step in the wrangling log; compares one total or average per view with `output/tables/` and stops if any differs | processed file, both `.rds` models, `documentation/codebook.md`, `style.R`, `correlation_built_from.csv`, and for the comparison `correlation_matrix_unrounded.csv`, `fig02`/`fig03`/`fig04`/`fig05`/`fig06` data, `regression_fit.csv`, `lpm_two_by_two.csv`, `q01_no_balance_overall.csv`; `report/static/numbers.tex`, `docs/assets/palette.css` | `docs/data/page_data.json`, `output/tables/page_data_views.csv`, `page_data_check.csv`, section "Data for the interactive page" in `documentation/wrangling_log.md`, the data block in `docs/index.html` |
 | `style.R` | Shared labels, colours, theme and caption (not a numbered step; loaded by figure scripts) | — | — |
 
 ## Documentation

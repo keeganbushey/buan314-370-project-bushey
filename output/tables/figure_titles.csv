@@ -1,0 +1,10 @@
+figure,title
+fig01_correlation_heatmap,Income group is the household characteristic most closely related both to having a retirement balance (r = 0.54) and to its size (r = 0.42)
+fig02_dollar_concentration_by_income,"The top 10% of households by income hold 55.7% of all retirement dollars, while the bottom 40% hold 3.5%"
+fig03_education_retirement_share,"Households whose head has a bachelor's degree or higher are much more likely to have a retirement account than households without a high school diploma: 75.2% of college-degree households have one (2,127 surveyed), compared with 15.3% of households with no diploma (390 surveyed). The share rises at every education level in between."
+fig04_balance_distribution_by_degree,"Among households with a retirement balance, the typical (median) balance is $170,000 for those with a bachelor's degree or higher, 2.8 times the $60,000 of those without one"
+fig05_age_homeownership_retirement_share,"In every age group, homeowners are far more likely than non-owners to have a retirement account: among households aged 55–64, 72.5% of owners have one (657 surveyed) compared with 34.3% of non-owners (184 surveyed), and the gap is between 19 and 38 percentage points in every age group."
+fig06_no_balance_age_by_work_status,"In every age group under 65, self-employed households are more often without a retirement balance than employees: at ages 55–64, 54.0% vs 27.6%"
+fig07_reg_predicted_vs_actual,"Predicted against actual retirement balance: R-squared = 0.214, 4,360 households"
+fig08_reg_errors_vs_predicted,"Prediction errors against predicted retirement balance: root mean squared error = $656,022, 4,360 households"
+fig09_lpm_predicted_probability,"Predicted probability of having a retirement account, by actual outcome: 76.2% classified correctly at the 0.5 cut-off vs 54.5% by always guessing ""yes"" (weighted)"

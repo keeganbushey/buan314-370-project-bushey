@@ -172,6 +172,11 @@ pl <- m %>%
          hret = as_cat(target, "HRETQLIQ")) %>%
   group_by(actual) %>% mutate(w_panel = 100 * WGT / sum(WGT)) %>% ungroup()     # each panel sums to 100%
 n_panel <- table(pl$actual)
+title_09 <- sprintf(paste(
+  "Predicted probability of having a retirement account, by actual outcome: %.1f%% classified",
+  "correctly at the 0.5 cut-off vs %.1f%% by always guessing \"%s\" (weighted)"),
+  100 * correct_w, 100 * base_w, common_w)
+record_title("fig09_lpm_predicted_probability", title_09)   # for the HTML report
 p09 <- ggplot(pl, aes(x = p, weight = w_panel, fill = hret)) +
   geom_histogram(binwidth = 0.05, boundary = 0, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = 0.5, colour = ink, linetype = "dashed") +
@@ -182,10 +187,7 @@ p09 <- ggplot(pl, aes(x = p, weight = w_panel, fill = hret)) +
   scale_fill_cat("HRETQLIQ", guide = "none") +
   scale_x_continuous(breaks = c(-1.2, -0.8, -0.4, 0, 0.5, 1, 1.4, 1.8), labels = function(x) sprintf("%.1f", x)) +
   scale_y_continuous(labels = function(x) paste0(x, "%")) +
-  labs(title = stringr::str_wrap(sprintf(paste(
-         "Predicted probability of having a retirement account, by actual outcome: %.1f%% classified",
-         "correctly at the 0.5 cut-off vs %.1f%% by always guessing \"%s\" (weighted)"),
-         100 * correct_w, 100 * base_w, common_w), 70),
+  labs(title = stringr::str_wrap(title_09, 70),
        x = "Predicted probability (not trimmed or capped)",
        y = "Share of the panel's households\n(%, weighted)",
        caption = caption_text(nrow(m), width = 95, extra = paste(

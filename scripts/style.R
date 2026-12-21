@@ -173,3 +173,15 @@ save_fig <- function(plot, name, size = "report") {
          dpi = 300, bg = "white", device = ragg::agg_png)
   message("Saved output/figures/", name)
 }
+
+# --- Figure titles for the HTML report -------------------------------------------
+# Each figure script records the title it drew, so the interactive page
+# (docs/index.html) shows exactly the same finding sentence.
+# One row per figure in output/tables/figure_titles.csv; a rerun replaces the row.
+record_title <- function(figure, title) {
+  f <- "output/tables/figure_titles.csv"
+  old <- if (file.exists(f)) readr::read_csv(f, show_col_types = FALSE, col_types = "cc") else
+    tibble::tibble(figure = character(), title = character())
+  new <- dplyr::bind_rows(dplyr::filter(old, figure != !!figure), tibble::tibble(figure = figure, title = title))
+  readr::write_csv(dplyr::arrange(new, figure), f)
+}
