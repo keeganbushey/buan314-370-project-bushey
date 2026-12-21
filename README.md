@@ -2,6 +2,8 @@
 
 **Interactive report (live):** https://keeganbushey.github.io/buan314-370-project-bushey/
 
+**Static report (PDF):** [report/report_overleaf.pdf](report/report_overleaf.pdf)
+
 **Postmortem (assessment of the AI assistant as a partner):** [documentation/postmortem.md](documentation/postmortem.md), with the counts behind it in [postmortem_evidence.md](documentation/postmortem_evidence.md)
 
 **Author:** Keegan Bushey
@@ -13,17 +15,20 @@ A fully reproducible exploratory and predictive analysis in R. Every number, tab
 
 **1. Descriptive.** "For this project, I'm looking at retirement savings from the point of view of a business development manager at a wealth management firm. Using the Federal Reserve's 2025 Survey of Consumer Finances, where each row is one US household, I want to see how much households have in retirement accounts (in US dollars) and what percent have no retirement account at all. I'll break this down by age, income, education, work status, marital status, and homeownership. This would show the manager which groups already hold retirement balances the firm could manage and which groups have no retirement account yet."
 
-**2. Predictive: regression, and 3. Predictive: classification** (one statement defines both). "When a new prospective client fills out the firm's intake form, the business development manager only knows their age, income, education, work status, marital status, number of children, and whether they own a home. Using the 2025 Survey of Consumer Finances, where each row is one US household, I want to use just those variables to predict two things. The regression problem is how much the household has in retirement accounts (in US dollars), and the classification problem is whether the household has a retirement account or not (yes or no). I'm leaving out net worth on purpose, because it already includes retirement savings and would leak the answer into the predictors. This would let the manager rank new prospects by their predicted retirement balance before the first meeting."
+**2. Predictive** (one statement defines both the regression problem and the classification problem). "When a new prospective client fills out the firm's intake form, the business development manager only knows their age, income, education, work status, marital status, number of children, and whether they own a home. Using the 2025 Survey of Consumer Finances, where each row is one US household, I want to use just those variables to predict two things. The regression problem is how much the household has in retirement accounts (in US dollars), and the classification problem is whether the household has a retirement account or not (yes or no). I'm leaving out net worth on purpose, because it already includes retirement savings and would leak the answer into the predictors. This would let the manager rank new prospects by their predicted retirement balance before the first meeting."
 
 Both predictive models are ordinary linear regressions weighted by the survey weight `WGT`, fitted to and judged on all 4,360 households. Details: [predictive_problem.md](documentation/predictive_problem.md).
 
-## Reports and recording
+**3. Prescriptive.** "Each month, the business development manager decides which prospects to meet first. The goal is to bring the most assets under management. The limit is advisor time: there are only so many meetings each advisor can take in a month. To make that choice well, the firm would need information the survey can't give it, mainly whether a prospect would actually move their money to the firm and how much."
+
+The reports take up the first two statements; the prescriptive statement needs data the survey does not have, and the report's Next steps section describes what it would take.
+
+## Reports
 
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | [`report/report_overleaf.pdf`](report/report_overleaf.pdf), compiled on Overleaf from the LaTeX source in `report/static/` |
 | Interactive report (GitHub Pages) | https://keeganbushey.github.io/buan314-370-project-bushey/ (one self-contained file, `docs/index.html`, written by hand; `scripts/17_page_data.R` writes its data into a marked block. It opens offline by double-clicking. Every figure and table of the static report is drawn by the page itself, plus a segment explorer) |
-| Video recording | Not yet recorded; the link will be in `presentation/README.md` |
 
 ## Data: source, license and how to obtain it
 
@@ -106,7 +111,7 @@ buan314-370-project-bushey/
 ├── documentation/                     provenance, audit, codebook, wrangling log, plans, prompt log
 ├── docs/                              index.html (the interactive report, hand-written, served by GitHub Pages), data/page_data.json (its data) and the shared palette
 ├── report/static/                     LaTeX source of the static report for Overleaf: main.tex, sections/, tables/, appendices/, figures/, numbers.tex, references.bib
-├── presentation/                      slides and link to the recording
+├── presentation/                      placeholder only (no slides or recording are required)
 └── scratch/                           quick trials; not tracked, not part of the analysis
 ```
 
