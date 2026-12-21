@@ -2,6 +2,8 @@
 
 **Interactive report (live):** https://keeganbushey.github.io/buan314-370-project-bushey/
 
+**Postmortem (assessment of the AI assistant as a partner):** [documentation/postmortem.md](documentation/postmortem.md), with the counts behind it in [postmortem_evidence.md](documentation/postmortem_evidence.md)
+
 **Author:** Keegan Bushey
 **Course:** BUAN 314-370, Descriptive Analytics
 
@@ -150,6 +152,8 @@ What each script does, what it reads and what it writes. The "Reads" column come
 | [package_versions.txt](documentation/package_versions.txt) | R version and every package version used, how to restore them, and renv.lock word for word |
 | [prompt_log.md](documentation/prompt_log.md) | Every request to the AI assistant and what was kept or changed |
 | [postmortem.md](documentation/postmortem.md) | Assessment of the AI assistant as a partner |
+| [postmortem_evidence.md](documentation/postmortem_evidence.md) | Counts from the prompt log, wrangling log and commits behind the postmortem |
+| [assistant_self_assessment.md](documentation/assistant_self_assessment.md) | The assistant's own earlier 1-5 self-assessment |
 
 ## AI-use statement
 
